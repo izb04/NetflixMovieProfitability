@@ -1,701 +1,701 @@
-"movie_id","tmdb_id","title","release_year","selection_method"
-1,346698,"Barbie",2023,"intentional"
-2,872585,"Oppenheimer",2023,"intentional"
-3,666277,"Past Lives",2023,"intentional"
-4,777411,"Landscape with Invisible Hand",2023,"random"
-5,660360,"Noryang: Deadly Sea",2023,"random"
-6,594767,"Shazam! Fury of the Gods",2023,"random"
-7,977506,"The Crime is Mine",2023,"random"
-8,758323,"The Pope's Exorcist",2023,"random"
-9,693134,"Dune: Part Two",2024,"intentional"
-10,933260,"The Substance",2024,"intentional"
-11,1013850,"A Real Pain",2024,"random"
-12,843416,"Daddio",2024,"random"
-13,1137205,"Last Straw",2024,"random"
-14,1100782,"Smile 2",2024,"random"
-15,829402,"Ultraman: Rising",2024,"random"
-16,1319965,"All of You",2025,"random"
-17,324544,"In the Lost Lands",2025,"random"
-18,1379266,"Kokuho",2025,"random"
-19,1205229,"Night of the Zoopocalypse",2025,"random"
-20,975225,"Spinal Tap II: The End Continues",2025,"random"
-21,447365,"Guardians of the Galaxy Vol. 3",2023,"random_expansion"
-22,493529,"Dungeons & Dragons: Honor Among Thieves",2023,"random_expansion"
-23,507532,"Finestkind",2023,"random_expansion"
-24,516806,"Last Sentinel",2023,"random_expansion"
-25,520758,"Chicken Run: Dawn of the Nugget",2023,"random_expansion"
-26,553147,"Fool's Paradise",2023,"random_expansion"
-27,555285,"Are You There God? It's Me, Margaret.",2023,"random_expansion"
-28,565770,"Blue Beetle",2023,"random_expansion"
-29,569094,"Spider-Man: Across the Spider-Verse",2023,"random_expansion"
-30,572802,"Aquaman and the Lost Kingdom",2023,"random_expansion"
-31,614930,"Teenage Mutant Ninja Turtles: Mutant Mayhem",2023,"random_expansion"
-32,617882,"Soulmate",2023,"random_expansion"
-33,626332,"Flamin' Hot",2023,"random_expansion"
-34,631842,"Knock at the Cabin",2023,"random_expansion"
-35,640146,"Ant-Man and the Wasp: Quantumania",2023,"random_expansion"
-36,664341,"Eileen",2023,"random_expansion"
-37,675531,"Dark Harvest",2023,"random_expansion"
-38,703451,"Your Place or Mine",2023,"random_expansion"
-39,709631,"Cobweb",2023,"random_expansion"
-40,713704,"Evil Dead Rise",2023,"random_expansion"
-41,717930,"Kandahar",2023,"random_expansion"
-42,723347,"Robots",2023,"random_expansion"
-43,729854,"Concrete Utopia",2023,"random_expansion"
-44,734002,"The Peasants",2023,"random_expansion"
-45,739405,"Operation Fortune: Ruse de Guerre",2023,"random_expansion"
-46,739986,"True Spirit",2023,"random_expansion"
-47,746524,"Blood",2023,"random_expansion"
-48,753091,"The Moon",2023,"random_expansion"
-49,776835,"The Magician's Elephant",2023,"random_expansion"
-50,790493,"Spy Kids: Armageddon",2023,"random_expansion"
-51,798362,"The Marsh King's Daughter",2023,"random_expansion"
-52,804150,"Cocaine Bear",2023,"random_expansion"
-53,807172,"The Exorcist: Believer",2023,"random_expansion"
-54,812037,"Last Summer",2023,"random_expansion"
-55,813726,"A Tourist's Guide to Love",2023,"random_expansion"
-56,818721,"Visions",2023,"random_expansion"
-57,823452,"The Boys in the Boat",2023,"random_expansion"
-58,837335,"La Chimera",2023,"random_expansion"
-59,844409,"The Unlikely Pilgrimage of Harold Fry",2023,"random_expansion"
-60,844417,"Marlowe",2023,"random_expansion"
-61,848326,"Rebel Moon - Part One: A Child of Fire",2023,"random_expansion"
-62,849869,"Kill Boksoon",2023,"random_expansion"
-63,852445,"Acid",2023,"random_expansion"
-64,882569,"Guy Ritchie's The Covenant",2023,"random_expansion"
-65,890215,"You Hurt My Feelings",2023,"random_expansion"
-66,893723,"PAW Patrol: The Mighty Movie",2023,"random_expansion"
-67,895549,"NYAD",2023,"random_expansion"
-68,898713,"Rustin",2023,"random_expansion"
-69,900379,"Afire",2023,"random_expansion"
-70,901121,"Cobweb",2023,"random_expansion"
-71,917007,"Bed Rest",2023,"random_expansion"
-72,925263,"A Brighter Tomorrow",2023,"random_expansion"
-73,939335,"Muzzle",2023,"random_expansion"
-74,945937,"Fast Charlie",2023,"random_expansion"
-75,948050,"In His Shadow",2023,"random_expansion"
-76,956920,"There's Something in the Barn",2023,"random_expansion"
-77,976912,"Graphic Desires",2023,"random_expansion"
-78,977013,"Haunting of the Queen Mary",2023,"random_expansion"
-79,977177,"Home for Rent",2023,"random_expansion"
-80,980026,"The Promised Land",2023,"random_expansion"
-81,980489,"Gran Turismo",2023,"random_expansion"
-82,982271,"Book Club: The Next Chapter",2023,"random_expansion"
-83,982940,"Due Justice",2023,"random_expansion"
-84,984249,"Ruthless",2023,"random_expansion"
-85,985617,"Reality",2023,"random_expansion"
-86,986054,"Theater Camp",2023,"random_expansion"
-87,987917,"Old Dads",2023,"random_expansion"
-88,999644,"You Are So Not Invited to My Bat Mitzvah",2023,"random_expansion"
-89,1000492,"All Your Faces",2023,"random_expansion"
-90,1002185,"A Million Miles Away",2023,"random_expansion"
-91,1002338,"Operation Napoleon",2023,"random_expansion"
-92,1003579,"Batman: The Doom That Came to Gotham",2023,"random_expansion"
-93,1010826,"Killer Book Club",2023,"random_expansion"
-94,1016346,"MR-9: Do or Die",2023,"random_expansion"
-95,1022796,"Wish",2023,"random_expansion"
-96,1027073,"In the Land of Saints and Sinners",2023,"random_expansion"
-97,1044302,"Last Call for Istanbul",2023,"random_expansion"
-98,1046090,"The Pig, the Snake and the Pigeon",2023,"random_expansion"
-99,1050035,"Monster",2023,"random_expansion"
-100,1056360,"American Fiction",2023,"random_expansion"
-101,1058616,"20 Days in Mariupol",2023,"random_expansion"
-102,1058694,"Radical",2023,"random_expansion"
-103,1059811,"Flora and Son",2023,"random_expansion"
-104,1063879,"Infested",2023,"random_expansion"
-105,1067820,"Awareness",2023,"random_expansion"
-106,1070514,"Zom 100: Bucket List of the Dead",2023,"random_expansion"
-107,1070777,"One Day as a Lion",2023,"random_expansion"
-108,1075175,"How to Have Sex",2023,"random_expansion"
-109,1075519,"The Locksmith",2023,"random_expansion"
-110,1075794,"Leo",2023,"random_expansion"
-111,1081400,"The Mill",2023,"random_expansion"
-112,1081676,"Forgotten Love",2023,"random_expansion"
-113,1097150,"Deliver Us",2023,"random_expansion"
-114,1109237,"The Monk and the Gun",2023,"random_expansion"
-115,1113278,"It's a Wonderful Knife",2023,"random_expansion"
-116,1122932,"See You on Venus",2023,"random_expansion"
-117,1143319,"Puppy Love",2023,"random_expansion"
-118,1150394,"La Leyenda de los Chaneques",2023,"random_expansion"
-119,1160003,"Night of the Hunted",2023,"random_expansion"
-120,1160164,"TAYLOR SWIFT | THE ERAS TOUR",2023,"random_expansion"
-121,395817,"The Thicket",2024,"random_expansion"
-122,507241,"The Killer's Game",2024,"random_expansion"
-123,516729,"Paddington in Peru",2024,"random_expansion"
-124,533535,"Deadpool & Wolverine",2024,"random_expansion"
-125,539972,"Kraven the Hunter",2024,"random_expansion"
-126,560016,"Monkey Man",2024,"random_expansion"
-127,586353,"The Master and Margarita",2024,"random_expansion"
-128,618588,"Arthur the King",2024,"random_expansion"
-129,636706,"Spaceman",2024,"random_expansion"
-130,673593,"Mean Girls",2024,"random_expansion"
-131,704239,"The Union",2024,"random_expansion"
-132,762509,"Mufasa: The Lion King",2024,"random_expansion"
-133,790462,"I.S.S.",2024,"random_expansion"
-134,804406,"The Piano Lesson",2024,"random_expansion"
-135,826510,"Harold and the Purple Crayon",2024,"random_expansion"
-136,831815,"Saving Bikini Bottom: The Sandy Cheeks Movie",2024,"random_expansion"
-137,832964,"Lee",2024,"random_expansion"
-138,866398,"The Beekeeper",2024,"random_expansion"
-139,914215,"Humane",2024,"random_expansion"
-140,917496,"Beetlejuice Beetlejuice",2024,"random_expansion"
-141,923667,"Twilight of the Warriors: Walled In",2024,"random_expansion"
-142,931628,"A Sacrifice",2024,"random_expansion"
-143,931642,"Lights Out",2024,"random_expansion"
-144,932420,"Code 8 Part II",2024,"random_expansion"
-145,934632,"Rebel Moon - Part Two: The Scargiver",2024,"random_expansion"
-146,940139,"Here",2024,"random_expansion"
-147,956842,"Fly Me to the Moon",2024,"random_expansion"
-148,970347,"The Killer",2024,"random_expansion"
-149,970450,"Werewolves",2024,"random_expansion"
-150,972433,"Race for Glory: Audi vs. Lancia",2024,"random_expansion"
-151,974576,"Conclave",2024,"random_expansion"
-152,975056,"Cabrini",2024,"random_expansion"
-153,975773,"Wicked Little Letters",2024,"random_expansion"
-154,978592,"Sleeping Dogs",2024,"random_expansion"
-155,984324,"The Wages of Fear",2024,"random_expansion"
-156,989662,"A Different Man",2024,"random_expansion"
-157,993784,"Lisa Frankenstein",2024,"random_expansion"
-158,999582,"Babes",2024,"random_expansion"
-159,1012201,"HAIKYU!! The Dumpster Battle",2024,"random_expansion"
-160,1015634,"Sasquatch Sunset",2024,"random_expansion"
-161,1019404,"The Wasp",2024,"random_expansion"
-162,1019939,"Hundreds of Beavers",2024,"random_expansion"
-163,1023915,"2073",2024,"random_expansion"
-164,1025527,"The Chase",2024,"random_expansion"
-165,1032425,"The Dead Don't Hurt",2024,"random_expansion"
-166,1035048,"Elevation",2024,"random_expansion"
-167,1039773,"The American Society of Magical Negroes",2024,"random_expansion"
-168,1052280,"It's What's Inside",2024,"random_expansion"
-169,1059128,"Queer",2024,"random_expansion"
-170,1061990,"City Hunter",2024,"random_expansion"
-171,1066262,"The Convert",2024,"random_expansion"
-172,1072342,"Night Swim",2024,"random_expansion"
-173,1072876,"Self Reliance",2024,"random_expansion"
-174,1075676,"Uprising",2024,"random_expansion"
-175,1077782,"Old Guy",2024,"random_expansion"
-176,1078249,"Boundless",2024,"random_expansion"
-177,1082063,"Amelia’s Children",2024,"random_expansion"
-178,1082195,"The Order",2024,"random_expansion"
-179,1093995,"Chief of Station",2024,"random_expansion"
-180,1094274,"Y2K",2024,"random_expansion"
-181,1096342,"Beautiful Wedding",2024,"random_expansion"
-182,1109255,"Parthenope",2024,"random_expansion"
-183,1111873,"Abigail",2024,"random_expansion"
-184,1115395,"Colors of Evil: Red",2024,"random_expansion"
-185,1116490,"Cash Out",2024,"random_expansion"
-186,1128505,"My Dead Friend Zoe",2024,"random_expansion"
-187,1128559,"Super/Man: The Christopher Reeve Story",2024,"random_expansion"
-188,1128752,"Bird",2024,"random_expansion"
-189,1129598,"Prey",2024,"random_expansion"
-190,1141182,"Die Alone",2024,"random_expansion"
-191,1144911,"Skincare",2024,"random_expansion"
-192,1151244,"Vermiglio",2024,"random_expansion"
-193,1159477,"The King Tide",2024,"random_expansion"
-194,1166133,"Bramayugam",2024,"random_expansion"
-195,1167366,"Uranus 2324",2024,"random_expansion"
-196,1181548,"Heart of the Hunter",2024,"random_expansion"
-197,1186532,"The Forge",2024,"random_expansion"
-198,1187619,"Shaitaan",2024,"random_expansion"
-199,1203236,"Nutcrackers",2024,"random_expansion"
-200,1207830,"Gracie & Pedro: Pets to the Rescue",2024,"random_expansion"
-201,1214314,"One More Shot",2024,"random_expansion"
-202,1214509,"In a Violent Nature",2024,"random_expansion"
-203,1215918,"Blackwater Lane",2024,"random_expansion"
-204,1225377,"The Mouse Trap",2024,"random_expansion"
-205,1234811,"Our Little Secret",2024,"random_expansion"
-206,1239146,"Woody Woodpecker Goes to Camp",2024,"random_expansion"
-207,1241982,"Moana 2",2024,"random_expansion"
-208,1244244,"Cloud",2024,"random_expansion"
-209,1249423,"Black Dog",2024,"random_expansion"
-210,1267217,"Sugar Baby",2024,"random_expansion"
-211,1278101,"Big World",2024,"random_expansion"
-212,1278263,"The Seed of the Sacred Fig",2024,"random_expansion"
-213,1281826,"One Fast Move",2024,"random_expansion"
-214,1282138,"Justice",2024,"random_expansion"
-215,1290287,"Hot Frosty",2024,"random_expansion"
-216,1311844,"The Twisters",2024,"random_expansion"
-217,1329336,"The Bad Guys: Haunted Heist",2024,"random_expansion"
-218,1355755,"An Almost Christmas Story",2024,"random_expansion"
-219,1382406,"Striking Rescue",2024,"random_expansion"
-220,1399914,"The Simpsons: O C'mon All Ye Faithful",2024,"random_expansion"
-221,339849,"Not Without Hope",2025,"random_expansion"
-222,425274,"Now You See Me: Now You Don't",2025,"random_expansion"
-223,552524,"Lilo & Stitch",2025,"random_expansion"
-224,666154,"Kayara",2025,"random_expansion"
-225,749170,"Heads of State",2025,"random_expansion"
-226,798645,"The Running Man",2025,"random_expansion"
-227,804370,"Arco",2025,"random_expansion"
-228,822119,"Captain America: Brave New World",2025,"random_expansion"
-229,858024,"Hamnet",2025,"random_expansion"
-230,911430,"F1",2025,"random_expansion"
-231,931349,"Ash",2025,"random_expansion"
-232,933490,"Hot Milk",2025,"random_expansion"
-233,941109,"Play Dirty",2025,"random_expansion"
-234,961077,"The Little Sister",2025,"random_expansion"
-235,972533,"Last Breath",2025,"random_expansion"
-236,986056,"Thunderbolts*",2025,"random_expansion"
-237,993708,"The Threesome",2025,"random_expansion"
-238,997113,"Hedda",2025,"random_expansion"
-239,999075,"Left-Handed Girl",2025,"random_expansion"
-240,1022787,"Elio",2025,"random_expansion"
-241,1035259,"The Naked Gun",2025,"random_expansion"
-242,1061474,"Superman",2025,"random_expansion"
-243,1069905,"Jay Kelly",2025,"random_expansion"
-244,1078600,"Marked Men: Rule + Shaw",2025,"random_expansion"
-245,1082424,"Jane Austen Wrecked My Life",2025,"random_expansion"
-246,1083433,"I Know What You Did Last Summer",2025,"random_expansion"
-247,1083968,"Locked",2025,"random_expansion"
-248,1084242,"Zootopia 2",2025,"random_expansion"
-249,1086497,"The Penguin Lessons",2025,"random_expansion"
-250,1092506,"On Swift Horses",2025,"random_expansion"
-251,1097311,"Echo Valley",2025,"random_expansion"
-252,1106289,"The Pickup",2025,"random_expansion"
-253,1107325,"Witchboard",2025,"random_expansion"
-254,1125899,"Cleaner",2025,"random_expansion"
-255,1130022,"Sovereign",2025,"random_expansion"
-256,1140535,"Presence",2025,"random_expansion"
-257,1145221,"It Feeds",2025,"random_expansion"
-258,1151334,"Eenie Meanie",2025,"random_expansion"
-259,1155281,"Creation of the Gods II: Demon Force",2025,"random_expansion"
-260,1156594,"Our Fault",2025,"random_expansion"
-261,1175267,"The Thieving Magpie",2025,"random_expansion"
-262,1194963,"Noise",2025,"random_expansion"
-263,1195631,"William Tell",2025,"random_expansion"
-264,1196067,"Worldbreaker",2025,"random_expansion"
-265,1197306,"A Working Man",2025,"random_expansion"
-266,1205515,"Sorry, Baby",2025,"random_expansion"
-267,1208348,"Rental Family",2025,"random_expansion"
-268,1208983,"Neighborhood Watch",2025,"random_expansion"
-269,1212271,"Eleanor the Great",2025,"random_expansion"
-270,1212742,"The Rule of Jenny Pen",2025,"random_expansion"
-271,1212855,"Fight or Flight",2025,"random_expansion"
-272,1217483,"Treasure Hunters: On the Tracks of Khufu",2025,"random_expansion"
-273,1220564,"The Secret Agent",2025,"random_expansion"
-274,1236470,"The Lost Bus",2025,"random_expansion"
-275,1241436,"Warfare",2025,"random_expansion"
-276,1241624,"Ghost Train",2025,"random_expansion"
-277,1244975,"The Orphans",2025,"random_expansion"
-278,1245347,"Twinless",2025,"random_expansion"
-279,1246049,"Dracula",2025,"random_expansion"
-280,1254808,"Nouvelle Vague",2025,"random_expansion"
-281,1257009,"Primitive War",2025,"random_expansion"
-282,1261825,"Oh. What. Fun.",2025,"random_expansion"
-283,1263256,"Happy Gilmore 2",2025,"random_expansion"
-284,1267319,"Mantis",2025,"random_expansion"
-285,1272166,"Ballad of a Small Player",2025,"random_expansion"
-286,1275151,"She Walks in Darkness",2025,"random_expansion"
-287,1277884,"Leave One Day",2025,"random_expansion"
-288,1284120,"The Ugly Stepsister",2025,"random_expansion"
-289,1284460,"Alpha",2025,"random_expansion"
-290,1285965,"Dangerous Animals",2025,"random_expansion"
-291,1289936,"Downton Abbey: The Grand Finale",2025,"random_expansion"
-292,1290432,"A Private Life",2025,"random_expansion"
-293,1293286,"Gunslingers",2025,"random_expansion"
-294,1295026,"100 METERS",2025,"random_expansion"
-295,1295400,"The Last Viking",2025,"random_expansion"
-296,1299655,"Blue Moon",2025,"random_expansion"
-297,1302151,"Wedding Registry",2025,"random_expansion"
-298,1307078,"My Oxford Year",2025,"random_expansion"
-299,1312150,"Ricky Gervais: Mortality",2025,"random_expansion"
-300,1313211,"The Party's Over!",2025,"random_expansion"
-301,1317149,"I Swear",2025,"random_expansion"
-302,1321412,"Ride Away",2025,"random_expansion"
-303,1330421,"Bone Lake",2025,"random_expansion"
-304,1338799,"JUJUTSU KAISEN: Hidden Inventory / Premature Death - The Movie",2025,"random_expansion"
-305,1356039,"Counterattack",2025,"random_expansion"
-306,1365683,"Primavera",2025,"random_expansion"
-307,1379963,"Tell Me Softly",2025,"random_expansion"
-308,1388366,"Popeye the Slayer Man",2025,"random_expansion"
-309,1397832,"A Widow's Game",2025,"random_expansion"
-310,1401318,"A Merry Little Ex-Mas",2025,"random_expansion"
-311,1412113,"Squid Game: Making Season 2",2025,"random_expansion"
-312,1418522,"Delicious",2025,"random_expansion"
-313,1419826,"The World Will Tremble",2025,"random_expansion"
-314,1429348,"The Stranger",2025,"random_expansion"
-315,1433680,"The Dinner",2025,"random_expansion"
-316,1443940,"Truth & Treason",2025,"random_expansion"
-317,1456349,"It Was Just an Accident",2025,"random_expansion"
-318,1464374,"The Tigers",2025,"random_expansion"
-319,1477453,"Trainwreck: The Astroworld Tragedy",2025,"random_expansion"
-320,1539104,"JUJUTSU KAISEN: Execution",2025,"random_expansion"
-321,296271,"The Devil Conspiracy",2023,"random_expansion"
-322,467244,"The Zone of Interest",2023,"random_expansion"
-323,496450,"Miraculous: Ladybug & Cat Noir, The Movie",2023,"random_expansion"
-324,561717,"The Perfect Find",2023,"random_expansion"
-325,605886,"To Catch a Killer",2023,"random_expansion"
-326,609271,"Under the Boardwalk",2023,"random_expansion"
-327,646389,"Plane",2023,"random_expansion"
-328,677179,"Creed III",2023,"random_expansion"
-329,697843,"Extraction 2",2023,"random_expansion"
-330,726759,"Tetris",2023,"random_expansion"
-331,729120,"Cassandro",2023,"random_expansion"
-332,747188,"Asteroid City",2023,"random_expansion"
-333,768362,"Missing",2023,"random_expansion"
-334,805320,"Bird Box Barcelona",2023,"random_expansion"
-335,814776,"Bottoms",2023,"random_expansion"
-336,830721,"The Miracle Club",2023,"random_expansion"
-337,839369,"May December",2023,"random_expansion"
-338,843394,"Cat Person",2023,"random_expansion"
-339,843794,"JUNG_E",2023,"random_expansion"
-340,868759,"Ghosted",2023,"random_expansion"
-341,872906,"Jawan",2023,"random_expansion"
-342,891699,"Silent Night",2023,"random_expansion"
-343,899579,"There's Something Wrong with the Children",2023,"random_expansion"
-344,912916,"The Other Zoey",2023,"random_expansion"
-345,915523,"Wildflower",2023,"random_expansion"
-346,926393,"The Equalizer 3",2023,"random_expansion"
-347,927107,"The Bricklayer",2023,"random_expansion"
-348,931102,"Ride On",2023,"random_expansion"
-349,937020,"Jailer",2023,"random_expansion"
-350,937249,"57 Seconds",2023,"random_expansion"
-351,953365,"Moving On",2023,"random_expansion"
-352,955555,"The Roundup: No Way Out",2023,"random_expansion"
-353,964980,"Air",2023,"random_expansion"
-354,967585,"Alibi.com 2",2023,"random_expansion"
-355,970348,"The Old Oak",2023,"random_expansion"
-356,976893,"Perfect Days",2023,"random_expansion"
-357,986280,"Fallen Leaves",2023,"random_expansion"
-358,988402,"Humanist Vampire Seeking Consenting Suicidal Person",2023,"random_expansion"
-359,989672,"Just the Two of Us",2023,"random_expansion"
-360,996727,"The Price We Pay",2023,"random_expansion"
-361,998022,"The Teachers' Lounge",2023,"random_expansion"
-362,1001811,"My Big Fat Greek Wedding 3",2023,"random_expansion"
-363,1008048,"How to Blow Up a Pipeline",2023,"random_expansion"
-364,1032948,"V/H/S/85",2023,"random_expansion"
-365,1035982,"Hell House LLC Origins: The Carmichael Manor",2023,"random_expansion"
-366,1053600,"20,000 Species of Bees",2023,"random_expansion"
-367,1058696,"Rotting in the Sun",2023,"random_expansion"
-368,1060090,"The Collective",2023,"random_expansion"
-369,1061671,"Pamela, a love story",2023,"random_expansion"
-370,1071215,"Thanksgiving",2023,"random_expansion"
-371,1072371,"Jules",2023,"random_expansion"
-372,1076487,"Warhorse One",2023,"random_expansion"
-373,1077280,"Die Hart",2023,"random_expansion"
-374,1085103,"Clock",2023,"random_expansion"
-375,1093994,"One Ranger",2023,"random_expansion"
-376,1101582,"Good Burger 2",2023,"random_expansion"
-377,1109534,"The Dive",2023,"random_expansion"
-378,1115379,"Only the River Flows",2023,"random_expansion"
-379,1126577,"Til Death Do Us Part",2023,"random_expansion"
-380,1172676,"Poison",2023,"random_expansion"
-381,402431,"Wicked",2024,"random_expansion"
-382,413846,"1992",2024,"random_expansion"
-383,592831,"Megalopolis",2024,"random_expansion"
-384,636279,"Bogotá: City of the Lost",2024,"random_expansion"
-385,647245,"Reagan",2024,"random_expansion"
-386,704673,"Trigger Warning",2024,"random_expansion"
-387,746036,"The Fall Guy",2024,"random_expansion"
-388,823219,"Flow",2024,"random_expansion"
-389,840705,"Blink Twice",2024,"random_expansion"
-390,870360,"The Day the Earth Blew Up: A Looney Tunes Movie",2024,"random_expansion"
-391,929204,"Wallace & Gromit: Vengeance Most Fowl",2024,"random_expansion"
-392,938614,"Late Night with the Devil",2024,"random_expansion"
-393,948549,"Love Lies Bleeding",2024,"random_expansion"
-394,972614,"Knox Goes Away",2024,"random_expansion"
-395,973628,"A Normal Family",2024,"random_expansion"
-396,974036,"Ordinary Angels",2024,"random_expansion"
-397,992940,"The Critic",2024,"random_expansion"
-398,1014505,"OVERLORD: The Sacred Kingdom",2024,"random_expansion"
-399,1016848,"The Front Room",2024,"random_expansion"
-400,1029330,"Someone Like You",2024,"random_expansion"
-401,1039882,"My Name Is Loh Kiwan",2024,"random_expansion"
-402,1047373,"The Silent Hour",2024,"random_expansion"
-403,1063574,"Misericordia",2024,"random_expansion"
-404,1079091,"It Ends with Us",2024,"random_expansion"
-405,1086747,"The Watchers",2024,"random_expansion"
-406,1087388,"Sting",2024,"random_expansion"
-407,1087822,"Hellboy: The Crooked Man",2024,"random_expansion"
-408,1089123,"Daddy's Head",2024,"random_expansion"
-409,1094138,"Jackpot!",2024,"random_expansion"
-410,1104844,"BLUE LOCK THE MOVIE -EPISODE NAGI-",2024,"random_expansion"
-411,1113120,"Sons",2024,"random_expansion"
-412,1113583,"Oh, Canada",2024,"random_expansion"
-413,1114513,"Speak No Evil",2024,"random_expansion"
-414,1116465,"A Legend",2024,"random_expansion"
-415,1119550,"Love Boat",2024,"random_expansion"
-416,1127108,"A Part of You",2024,"random_expansion"
-417,1130276,"Succubus",2024,"random_expansion"
-418,1139566,"Through My Window 3: Looking at You",2024,"random_expansion"
-419,1139713,"The Radleys",2024,"random_expansion"
-420,1139829,"Orion and the Dark",2024,"random_expansion"
-421,1151949,"The Shadow Strays",2024,"random_expansion"
-422,1155828,"Sing Sing",2024,"random_expansion"
-423,1158915,"Dìdi (弟弟)",2024,"random_expansion"
-424,1158996,"Souleymane's Story",2024,"random_expansion"
-425,1159799,"My Penguin Friend",2024,"random_expansion"
-426,1165466,"Wake Up",2024,"random_expansion"
-427,1180629,"Kneecap",2024,"random_expansion"
-428,1180634,"The Children's Train",2024,"random_expansion"
-429,1208808,"Night Shift",2024,"random_expansion"
-430,1222248,"Number 24",2024,"random_expansion"
-431,1228682,"Dreams",2024,"random_expansion"
-432,1239251,"Megamind vs. the Doom Syndicate",2024,"random_expansion"
-433,1239511,"Lucky Baskhar",2024,"random_expansion"
-434,1242372,"Escape from the 21st Century",2024,"random_expansion"
-435,1253971,"Cunk on Life",2024,"random_expansion"
-436,1299372,"The Wailing",2024,"random_expansion"
-437,1300962,"The Beast Within",2024,"random_expansion"
-438,1306764,"Outside",2024,"random_expansion"
-439,1333100,"Attack on Titan: THE LAST ATTACK",2024,"random_expansion"
-440,1388694,"The Calendar Killer",2024,"random_expansion"
-441,541671,"Ballerina",2025,"random_expansion"
-442,628847,"Trap House",2025,"random_expansion"
-443,639988,"No Other Choice",2025,"random_expansion"
-444,765897,"The Unbreakable Boy",2025,"random_expansion"
-445,774100,"Alexander and the Terrible, Horrible, No Good, Very Bad Road Trip",2025,"random_expansion"
-446,774370,"Dog Man",2025,"random_expansion"
-447,842924,"The Life of Chuck",2025,"random_expansion"
-448,934456,"Americana",2025,"random_expansion"
-449,936108,"Smurfs",2025,"random_expansion"
-450,957119,"Sidelined: The QB and Me",2025,"random_expansion"
-451,986097,"HIM",2025,"random_expansion"
-452,1011477,"Karate Kid: Legends",2025,"random_expansion"
-453,1013482,"Borderline",2025,"random_expansion"
-454,1013601,"The Alto Knights",2025,"random_expansion"
-455,1054867,"One Battle After Another",2025,"random_expansion"
-456,1083637,"Kantara - A Legend: Chapter 1",2025,"random_expansion"
-457,1087891,"The Amateur",2025,"random_expansion"
-458,1125257,"Freakier Friday",2025,"random_expansion"
-459,1126915,"Tornado",2025,"random_expansion"
-460,1137350,"The Phoenician Scheme",2025,"random_expansion"
-461,1143973,"My Tennis Maestro",2025,"random_expansion"
-462,1165642,"Lost in Starlight",2025,"random_expansion"
-463,1166170,"You Found Me",2025,"random_expansion"
-464,1172265,"The Blue Trail",2025,"random_expansion"
-465,1175942,"The Bad Guys 2",2025,"random_expansion"
-466,1212142,"Kinda Pregnant",2025,"random_expansion"
-467,1228246,"Five Nights at Freddy's 2",2025,"random_expansion"
-468,1229730,"Carjackers",2025,"random_expansion"
-469,1233066,"Manitou's Canoe",2025,"random_expansion"
-470,1233069,"Exterritorial",2025,"random_expansion"
-471,1233575,"Black Bag",2025,"random_expansion"
-472,1241634,"Saiyaara",2025,"random_expansion"
-473,1241983,"Train Dreams",2025,"random_expansion"
-474,1242404,"Steve",2025,"random_expansion"
-475,1244944,"The Woman in the Yard",2025,"random_expansion"
-476,1255718,"Plainclothes",2025,"random_expansion"
-477,1259102,"Eternity",2025,"random_expansion"
-478,1266798,"Dog 51",2025,"random_expansion"
-479,1284496,"Cycle of Time",2025,"random_expansion"
-480,1288328,"The Illusion",2025,"random_expansion"
-481,1290879,"The Woman in Cabin 10",2025,"random_expansion"
-482,1297763,"Batman Ninja vs. Yakuza League",2025,"random_expansion"
-483,1300607,"Lucca's World",2025,"random_expansion"
-484,1303356,"Hearts on Fire",2025,"random_expansion"
-485,1313011,"When Mom Is Away... With the In-laws",2025,"random_expansion"
-486,1315702,"The Residence",2025,"random_expansion"
-487,1319895,"Hostile Takeover",2025,"random_expansion"
-488,1327862,"Regretting You",2025,"random_expansion"
-489,1339658,"Oh, Hi!",2025,"random_expansion"
-490,1356670,"Late Shift",2025,"random_expansion"
-491,1371185,"Song Sung Blue",2025,"random_expansion"
-492,1376434,"Predator: Killer of Killers",2025,"random_expansion"
-493,1397854,"The Love Scam",2025,"random_expansion"
-494,1400782,"The Perfect Neighbor",2025,"random_expansion"
-495,1405338,"Demon City",2025,"random_expansion"
-496,1419406,"The Shadow's Edge",2025,"random_expansion"
-497,1422096,"Good Boy",2025,"random_expansion"
-498,1429744,"Ziam",2025,"random_expansion"
-499,1437446,"The Twister: Caught in the Storm",2025,"random_expansion"
-500,1484253,"Trainwreck: Poop Cruise",2025,"random_expansion"
-501,353577,"Love at First Sight",2023,"random_expansion"
-502,459003,"Mavka: The Forest Song",2023,"random_expansion"
-503,502356,"The Super Mario Bros. Movie",2023,"random_expansion"
-504,558915,"The Color Purple",2023,"random_expansion"
-505,620705,"Crater",2023,"random_expansion"
-506,638974,"Murder Mystery 2",2023,"random_expansion"
-507,667717,"Deep Sea",2023,"random_expansion"
-508,670292,"The Creator",2023,"random_expansion"
-509,734253,"Adipurush",2023,"random_expansion"
-510,760245,"Foe",2023,"random_expansion"
-511,787699,"Wonka",2023,"random_expansion"
-512,792307,"Poor Things",2023,"random_expansion"
-513,798021,"Family Switch",2023,"random_expansion"
-514,800301,"What's Love Got to Do with It?",2023,"random_expansion"
-515,812225,"Black Clover: Sword of the Wizard King",2023,"random_expansion"
-516,829051,"About My Father",2023,"random_expansion"
-517,832502,"The Monkey King",2023,"random_expansion"
-518,843846,"Butcher's Crossing",2023,"random_expansion"
-519,845387,"maboroshi",2023,"random_expansion"
-520,848116,"Rocky Aur Rani Kii Prem Kahaani",2023,"random_expansion"
-521,850165,"The Iron Claw",2023,"random_expansion"
-522,852096,"We Have a Ghost",2023,"random_expansion"
-523,855263,"A Thousand and One",2023,"random_expansion"
-524,860278,"Stephen Curry: Underrated",2023,"random_expansion"
-525,864692,"Pathaan",2023,"random_expansion"
-526,866346,"The Retirement Plan",2023,"random_expansion"
-527,869612,"Master Gardener",2023,"random_expansion"
-528,878361,"Big George Foreman",2023,"random_expansion"
-529,884605,"No Hard Feelings",2023,"random_expansion"
-530,906221,"Magic Mike's Last Dance",2023,"random_expansion"
-531,921452,"Jeanne du Barry",2023,"random_expansion"
-532,921636,"The Out-Laws",2023,"random_expansion"
-533,923939,"The Wonderful Story of Henry Sugar",2023,"random_expansion"
-534,933419,"Champions",2023,"random_expansion"
-535,940721,"Godzilla Minus One",2023,"random_expansion"
-536,948713,"The Last Kingdom: Seven Kings Must Die",2023,"random_expansion"
-537,956262,"The Kitchen",2023,"random_expansion"
-538,957314,"The Passenger",2023,"random_expansion"
-539,958006,"The Kill Room",2023,"random_expansion"
-540,961323,"Nimona",2023,"random_expansion"
-541,963765,"Strange Way of Life",2023,"random_expansion"
-542,970284,"Shooting Stars",2023,"random_expansion"
-543,972230,"Maybe I Do",2023,"random_expansion"
-544,973778,"The End We Start From",2023,"random_expansion"
-545,980078,"Winnie the Pooh: Blood and Honey",2023,"random_expansion"
-546,988078,"Through My Window: Across the Sea",2023,"random_expansion"
-547,991708,"El Conde",2023,"random_expansion"
-548,1003580,"Legion of Super-Heroes",2023,"random_expansion"
-549,1006947,"Suitable Flesh",2023,"random_expansion"
-550,1008042,"Talk to Me",2023,"random_expansion"
-551,1010581,"My Fault",2023,"random_expansion"
-552,1010639,"The Sweet East",2023,"random_expansion"
-553,1020910,"Influencer",2023,"random_expansion"
-554,1023845,"Silver and the Book of Dreams",2023,"random_expansion"
-555,1024773,"It Lives Inside",2023,"random_expansion"
-556,1040148,"Ruby Gillman, Teenage Kraken",2023,"random_expansion"
-557,1056380,"The Coffee Table",2023,"random_expansion"
-558,1067950,"Girl You Know It's True",2023,"random_expansion"
-559,1075334,"The Girl Who Escaped: The Kara Robinson Story",2023,"random_expansion"
-560,1076364,"Carl's Date",2023,"random_expansion"
-561,1081662,"Appendage",2023,"random_expansion"
-562,1083862,"Resident Evil: Death Island",2023,"random_expansion"
-563,1139087,"Once Upon a Studio",2023,"random_expansion"
-564,1149947,"To End All War: Oppenheimer & the Atomic Bomb",2023,"random_expansion"
-565,1151534,"Nowhere",2023,"random_expansion"
-566,1153470,"The Last Spark of Hope",2023,"random_expansion"
-567,1163258,"12th Fail",2023,"random_expansion"
-568,365177,"Borderlands",2024,"random_expansion"
-569,558449,"Gladiator II",2024,"random_expansion"
-570,634492,"Madame Web",2024,"random_expansion"
-571,645757,"That Christmas",2024,"random_expansion"
-572,646683,"The Exorcism",2024,"random_expansion"
-573,661539,"A Complete Unknown",2024,"random_expansion"
-574,698687,"Transformers One",2024,"random_expansion"
-575,726139,"Project Silence",2024,"random_expansion"
-576,728949,"Nightbitch",2024,"random_expansion"
-577,748783,"The Garfield Movie",2024,"random_expansion"
-578,762441,"A Quiet Place: Day One",2024,"random_expansion"
-579,799766,"Better Man",2024,"random_expansion"
-580,823491,"Out of Darkness",2024,"random_expansion"
-581,827931,"Time Cut",2024,"random_expansion"
-582,831395,"Tuesday",2024,"random_expansion"
-583,835113,"Woman of the Hour",2024,"random_expansion"
-584,840889,"Stopmotion",2024,"random_expansion"
-585,844185,"Unfrosted",2024,"random_expansion"
-586,852247,"Problemista",2024,"random_expansion"
-587,882059,"Boy Kills World",2024,"random_expansion"
-588,895959,"Float",2024,"random_expansion"
-589,932086,"Horizon: An American Saga - Chapter 1",2024,"random_expansion"
-590,939243,"Sonic the Hedgehog 3",2024,"random_expansion"
-591,957452,"The Crow",2024,"random_expansion"
-592,1001274,"Night Call",2024,"random_expansion"
-593,1001311,"Under Paris",2024,"random_expansion"
-594,1007826,"The Underdoggs",2024,"random_expansion"
-595,1011082,"The Greatest Hits",2024,"random_expansion"
-596,1014661,"House of Spoils",2024,"random_expansion"
-597,1017633,"How to Date Billy Walsh",2024,"random_expansion"
-598,1033462,"Bureau 749",2024,"random_expansion"
-599,1034541,"Terrifier 3",2024,"random_expansion"
-600,1038263,"Maria",2024,"random_expansion"
-601,1048241,"My Spy The Eternal City",2024,"random_expansion"
-602,1051896,"Arcadian",2024,"random_expansion"
-603,1059064,"The Instigators",2024,"random_expansion"
-604,1062215,"Afraid",2024,"random_expansion"
-605,1064307,"Spermageddon",2024,"random_expansion"
-606,1088096,"Goodrich",2024,"random_expansion"
-607,1088514,"The Room Next Door",2024,"random_expansion"
-608,1090874,"Mea Culpa",2024,"random_expansion"
-609,1091181,"Family Pack",2024,"random_expansion"
-610,1093231,"Mother of the Bride",2024,"random_expansion"
-611,1098378,"Your Monster",2024,"random_expansion"
-612,1100099,"We Live in Time",2024,"random_expansion"
-613,1101448,"Unstoppable",2024,"random_expansion"
-614,1102938,"Jim's Story",2024,"random_expansion"
-615,1108566,"Killer Heat",2024,"random_expansion"
-616,1112466,"The Balconettes",2024,"random_expansion"
-617,1127166,"The Tearsmith",2024,"random_expansion"
-618,1130402,"Not Without My Shrink",2024,"random_expansion"
-619,1142518,"Freedom",2024,"random_expansion"
-620,1155058,"Watchmen: Chapter I",2024,"random_expansion"
-621,1160956,"Panda Plan",2024,"random_expansion"
-622,1171634,"When Fall Is Coming",2024,"random_expansion"
-623,1182387,"Armor",2024,"random_expansion"
-624,1184918,"The Wild Robot",2024,"random_expansion"
-625,1187417,"Rumours",2024,"random_expansion"
-626,1192209,"Noah's Ark",2024,"random_expansion"
-627,1196470,"Survive",2024,"random_expansion"
-628,1207898,"The Jack in the Box Rises",2024,"random_expansion"
-629,1212073,"Sixty Minutes",2024,"random_expansion"
-630,1226578,"Longlegs",2024,"random_expansion"
-631,1230393,"Monsters 103 Mercies Dragon Damnation",2024,"random_expansion"
-632,1241320,"Kingdom: Return of the Great General",2024,"random_expansion"
-633,1262983,"MadS",2024,"random_expansion"
-634,1299652,"Watchmen: Chapter II",2024,"random_expansion"
-635,257094,"Holland",2025,"random_expansion"
-636,507244,"Afterburn",2025,"random_expansion"
-637,668489,"Havoc",2025,"random_expansion"
-638,757725,"Shadow Force",2025,"random_expansion"
-639,777443,"The Electric State",2025,"random_expansion"
-640,784524,"Magazine Dreams",2025,"random_expansion"
-641,804862,"Bring Them Down",2025,"random_expansion"
-642,878608,"Resurrection",2025,"random_expansion"
-643,891584,"The History of Sound",2025,"random_expansion"
-644,926606,"The Home",2025,"random_expansion"
-645,979660,"Freaky Tales",2025,"random_expansion"
-646,982843,"The Great Flood",2025,"random_expansion"
-647,991494,"The SpongeBob Movie: Search for SquarePants",2025,"random_expansion"
-648,999243,"Hell of a Summer",2025,"random_expansion"
-649,1043197,"Dust Bunny",2025,"random_expansion"
-650,1072699,"Inside Furioza",2025,"random_expansion"
-651,1075456,"O'Dessa",2025,"random_expansion"
-652,1083420,"Adulthood",2025,"random_expansion"
-653,1088166,"Relay",2025,"random_expansion"
-654,1093237,"Hurry Up Tomorrow",2025,"random_expansion"
-655,1096642,"The Ties That Bind Us",2025,"random_expansion"
-656,1118848,"The Quiet Son",2025,"random_expansion"
-657,1119090,"I Am Frankelda",2025,"random_expansion"
-658,1122099,"The Ballad of Wallis Island",2025,"random_expansion"
-659,1124620,"The Monkey",2025,"random_expansion"
-660,1134463,"Dreams",2025,"random_expansion"
-661,1149504,"Honey Don't!",2025,"random_expansion"
-662,1203329,"The Witcher: Sirens of the Deep",2025,"random_expansion"
-663,1206008,"Ella McCay",2025,"random_expansion"
-664,1235304,"Colours of Time",2025,"random_expansion"
-665,1239193,"Deep Cover",2025,"random_expansion"
-666,1242898,"Predator: Badlands",2025,"random_expansion"
-667,1244953,"Trust",2025,"random_expansion"
-668,1249213,"Drop",2025,"random_expansion"
-669,1254786,"The Life List",2025,"random_expansion"
-670,1255775,"Merv",2025,"random_expansion"
-671,1258151,"Kraken",2025,"random_expansion"
-672,1261501,"Ad Vitam",2025,"random_expansion"
-673,1267905,"The Roses",2025,"random_expansion"
-674,1269644,"Amrum",2025,"random_expansion"
-675,1272149,"Bridget Jones: Mad About the Boy",2025,"random_expansion"
-676,1277882,"Out of Love",2025,"random_expansion"
-677,1278950,"The Ritual",2025,"random_expansion"
-678,1280450,"Stolen Girl",2025,"random_expansion"
-679,1287141,"Pillion",2025,"random_expansion"
-680,1291712,"The Tasters",2025,"random_expansion"
-681,1303613,"Deaf",2025,"random_expansion"
-682,1310830,"Fuori",2025,"random_expansion"
-683,1312946,"The Map That Leads to You",2025,"random_expansion"
-684,1313144,"The Piano Accident",2025,"random_expansion"
-685,1323784,"Bad Influence",2025,"random_expansion"
-686,1325678,"Sarah's Oil",2025,"random_expansion"
-687,1357305,"Detective Chinatown 1900",2025,"random_expansion"
-688,1364608,"Anemone",2025,"random_expansion"
-689,1371151,"Off the Grid",2025,"random_expansion"
-690,1371202,"iHostage",2025,"random_expansion"
-691,1374534,"Almost Cops",2025,"random_expansion"
-692,1386877,"I Am the End of the World",2025,"random_expansion"
-693,1387382,"Hunting Season",2025,"random_expansion"
-694,1408208,"Exit 8",2025,"random_expansion"
-695,1425045,"Brick",2025,"random_expansion"
-696,1425122,"A Very Jonas Christmas Movie",2025,"random_expansion"
-697,1433339,"Three Goodbyes",2025,"random_expansion"
-698,1441563,"My Secret Santa",2025,"random_expansion"
-699,1443576,"Sundays",2025,"random_expansion"
-700,1517772,"Unknown Number: The High School Catfish",2025,"random_expansion"
+"movie_id","tmdb_id","title","release_year","selection_method","us_theatrical_date","theatrical_status","us_theatrical_verified"
+1,346698,"Barbie",2023,"intentional","2023-07-21","Verified US theatrical",TRUE
+2,872585,"Oppenheimer",2023,"intentional","2023-07-21","Verified US theatrical",TRUE
+3,666277,"Past Lives",2023,"intentional","2023-06-02","Verified US theatrical",TRUE
+4,777411,"Landscape with Invisible Hand",2023,"random","2023-08-18","Verified US theatrical",TRUE
+5,660360,"Noryang: Deadly Sea",2023,"random","2023-12-22","Verified US theatrical",TRUE
+6,594767,"Shazam! Fury of the Gods",2023,"random","2023-03-17","Verified US theatrical",TRUE
+7,977506,"The Crime is Mine",2023,"random","2023-12-25","Verified US theatrical",TRUE
+8,758323,"The Pope's Exorcist",2023,"random","2023-04-14","Verified US theatrical",TRUE
+9,693134,"Dune: Part Two",2024,"intentional","2024-03-01","Verified US theatrical",TRUE
+10,933260,"The Substance",2024,"intentional","2024-09-20","Verified US theatrical",TRUE
+11,1013850,"A Real Pain",2024,"random","2024-11-01","Verified US theatrical",TRUE
+12,843416,"Daddio",2024,"random","2024-06-28","Verified US theatrical",TRUE
+13,1137205,"Last Straw",2024,"random","2024-09-20","Verified US theatrical",TRUE
+14,1100782,"Smile 2",2024,"random","2024-10-18","Verified US theatrical",TRUE
+15,829402,"Ultraman: Rising",2024,"random","2024-06-14","Verified US theatrical",TRUE
+16,1319965,"All of You",2025,"random","2025-09-26","Verified US theatrical",TRUE
+17,324544,"In the Lost Lands",2025,"random","2025-03-07","Verified US theatrical",TRUE
+18,1379266,"Kokuho",2025,"random","2025-11-14","Verified US theatrical",TRUE
+19,1205229,"Night of the Zoopocalypse",2025,"random","2025-03-07","Verified US theatrical",TRUE
+20,975225,"Spinal Tap II: The End Continues",2025,"random","2025-09-12","Verified US theatrical",TRUE
+21,447365,"Guardians of the Galaxy Vol. 3",2023,"random_expansion","2023-05-05","Verified US theatrical",TRUE
+22,493529,"Dungeons & Dragons: Honor Among Thieves",2023,"random_expansion","2023-03-31","Verified US theatrical",TRUE
+23,507532,"Finestkind",2023,"random_expansion",,"No US theatrical release found",FALSE
+24,516806,"Last Sentinel",2023,"random_expansion","2023-03-24","Verified US theatrical",TRUE
+25,520758,"Chicken Run: Dawn of the Nugget",2023,"random_expansion",,"No US theatrical release found",FALSE
+26,553147,"Fool's Paradise",2023,"random_expansion","2023-05-12","Verified US theatrical",TRUE
+27,555285,"Are You There God? It's Me, Margaret.",2023,"random_expansion","2023-04-28","Verified US theatrical",TRUE
+28,565770,"Blue Beetle",2023,"random_expansion","2023-08-18","Verified US theatrical",TRUE
+29,569094,"Spider-Man: Across the Spider-Verse",2023,"random_expansion","2023-06-02","Verified US theatrical",TRUE
+30,572802,"Aquaman and the Lost Kingdom",2023,"random_expansion","2023-12-22","Verified US theatrical",TRUE
+31,614930,"Teenage Mutant Ninja Turtles: Mutant Mayhem",2023,"random_expansion","2023-08-02","Verified US theatrical",TRUE
+32,617882,"Soulmate",2023,"random_expansion","2023-03-24","Verified US theatrical",TRUE
+33,626332,"Flamin' Hot",2023,"random_expansion",,"No US theatrical release found",FALSE
+34,631842,"Knock at the Cabin",2023,"random_expansion","2023-02-03","Verified US theatrical",TRUE
+35,640146,"Ant-Man and the Wasp: Quantumania",2023,"random_expansion","2023-02-17","Verified US theatrical",TRUE
+36,664341,"Eileen",2023,"random_expansion","2023-12-01","Verified US theatrical",TRUE
+37,675531,"Dark Harvest",2023,"random_expansion","2023-10-11","Verified US theatrical",TRUE
+38,703451,"Your Place or Mine",2023,"random_expansion","2023-02-10","Verified US theatrical",TRUE
+39,709631,"Cobweb",2023,"random_expansion","2023-07-21","Verified US theatrical",TRUE
+40,713704,"Evil Dead Rise",2023,"random_expansion","2023-04-21","Verified US theatrical",TRUE
+41,717930,"Kandahar",2023,"random_expansion","2023-05-26","Verified US theatrical",TRUE
+42,723347,"Robots",2023,"random_expansion","2023-05-19","Verified US theatrical",TRUE
+43,729854,"Concrete Utopia",2023,"random_expansion","2023-12-08","Verified US theatrical",TRUE
+44,734002,"The Peasants",2023,"random_expansion","2023-12-08","Verified US theatrical",TRUE
+45,739405,"Operation Fortune: Ruse de Guerre",2023,"random_expansion","2023-03-03","Verified US theatrical",TRUE
+46,739986,"True Spirit",2023,"random_expansion",,"No US theatrical release found",FALSE
+47,746524,"Blood",2023,"random_expansion","2023-01-27","Verified US theatrical",TRUE
+48,753091,"The Moon",2023,"random_expansion",,"No US theatrical release found",FALSE
+49,776835,"The Magician's Elephant",2023,"random_expansion","2023-03-10","Verified US theatrical",TRUE
+50,790493,"Spy Kids: Armageddon",2023,"random_expansion",,"No US theatrical release found",FALSE
+51,798362,"The Marsh King's Daughter",2023,"random_expansion","2023-11-03","Verified US theatrical",TRUE
+52,804150,"Cocaine Bear",2023,"random_expansion","2023-02-24","Verified US theatrical",TRUE
+53,807172,"The Exorcist: Believer",2023,"random_expansion","2023-10-06","Verified US theatrical",TRUE
+54,812037,"Last Summer",2023,"random_expansion","2024-06-28","Verified US theatrical",FALSE
+55,813726,"A Tourist's Guide to Love",2023,"random_expansion",,"No US theatrical release found",FALSE
+56,818721,"Visions",2023,"random_expansion",,"No US theatrical release found",FALSE
+57,823452,"The Boys in the Boat",2023,"random_expansion","2023-12-25","Verified US theatrical",TRUE
+58,837335,"La Chimera",2023,"random_expansion","2023-12-08","Verified US theatrical",TRUE
+59,844409,"The Unlikely Pilgrimage of Harold Fry",2023,"random_expansion",,"No US theatrical release found",FALSE
+60,844417,"Marlowe",2023,"random_expansion","2023-02-15","Verified US theatrical",TRUE
+61,848326,"Rebel Moon - Part One: A Child of Fire",2023,"random_expansion","2023-12-15","Verified US theatrical",TRUE
+62,849869,"Kill Boksoon",2023,"random_expansion",,"No US theatrical release found",FALSE
+63,852445,"Acid",2023,"random_expansion",,"No US theatrical release found",FALSE
+64,882569,"Guy Ritchie's The Covenant",2023,"random_expansion","2023-04-21","Verified US theatrical",TRUE
+65,890215,"You Hurt My Feelings",2023,"random_expansion","2023-05-26","Verified US theatrical",TRUE
+66,893723,"PAW Patrol: The Mighty Movie",2023,"random_expansion","2023-09-29","Verified US theatrical",TRUE
+67,895549,"NYAD",2023,"random_expansion","2023-10-20","Verified US theatrical",TRUE
+68,898713,"Rustin",2023,"random_expansion","2023-11-03","Verified US theatrical",TRUE
+69,900379,"Afire",2023,"random_expansion","2023-07-14","Verified US theatrical",TRUE
+70,901121,"Cobweb",2023,"random_expansion","2024-02-09","Verified US theatrical",FALSE
+71,917007,"Bed Rest",2023,"random_expansion","2023-07-14","Verified US theatrical",TRUE
+72,925263,"A Brighter Tomorrow",2023,"random_expansion",,"No US theatrical release found",FALSE
+73,939335,"Muzzle",2023,"random_expansion","2023-09-29","Verified US theatrical",TRUE
+74,945937,"Fast Charlie",2023,"random_expansion","2023-12-08","Verified US theatrical",TRUE
+75,948050,"In His Shadow",2023,"random_expansion",,"No US theatrical release found",FALSE
+76,956920,"There's Something in the Barn",2023,"random_expansion","2023-11-10","Verified US theatrical",TRUE
+77,976912,"Graphic Desires",2023,"random_expansion",,"No US theatrical release found",FALSE
+78,977013,"Haunting of the Queen Mary",2023,"random_expansion","2023-08-18","Verified US theatrical",TRUE
+79,977177,"Home for Rent",2023,"random_expansion",,"No US theatrical release found",FALSE
+80,980026,"The Promised Land",2023,"random_expansion","2024-02-02","Verified US theatrical",FALSE
+81,980489,"Gran Turismo",2023,"random_expansion","2023-08-11","Verified US theatrical",TRUE
+82,982271,"Book Club: The Next Chapter",2023,"random_expansion","2023-05-12","Verified US theatrical",TRUE
+83,982940,"Due Justice",2023,"random_expansion","2023-11-24","Verified US theatrical",TRUE
+84,984249,"Ruthless",2023,"random_expansion","2023-12-15","Verified US theatrical",TRUE
+85,985617,"Reality",2023,"random_expansion",,"No US theatrical release found",FALSE
+86,986054,"Theater Camp",2023,"random_expansion","2023-07-14","Verified US theatrical",TRUE
+87,987917,"Old Dads",2023,"random_expansion",,"No US theatrical release found",FALSE
+88,999644,"You Are So Not Invited to My Bat Mitzvah",2023,"random_expansion","2023-08-18","Verified US theatrical",TRUE
+89,1000492,"All Your Faces",2023,"random_expansion",,"No US theatrical release found",FALSE
+90,1002185,"A Million Miles Away",2023,"random_expansion","2023-09-08","Verified US theatrical",TRUE
+91,1002338,"Operation Napoleon",2023,"random_expansion",,"No US theatrical release found",FALSE
+92,1003579,"Batman: The Doom That Came to Gotham",2023,"random_expansion",,"No US theatrical release found",FALSE
+93,1010826,"Killer Book Club",2023,"random_expansion",,"No US theatrical release found",FALSE
+94,1016346,"MR-9: Do or Die",2023,"random_expansion","2023-08-25","Verified US theatrical",TRUE
+95,1022796,"Wish",2023,"random_expansion","2023-11-22","Verified US theatrical",TRUE
+96,1027073,"In the Land of Saints and Sinners",2023,"random_expansion","2024-03-29","Verified US theatrical",FALSE
+97,1044302,"Last Call for Istanbul",2023,"random_expansion",,"No US theatrical release found",FALSE
+98,1046090,"The Pig, the Snake and the Pigeon",2023,"random_expansion",,"No US theatrical release found",FALSE
+99,1050035,"Monster",2023,"random_expansion","2023-11-22","Verified US theatrical",TRUE
+100,1056360,"American Fiction",2023,"random_expansion","2023-12-15","Verified US theatrical",TRUE
+101,1058616,"20 Days in Mariupol",2023,"random_expansion","2023-07-14","Verified US theatrical",TRUE
+102,1058694,"Radical",2023,"random_expansion","2023-11-03","Verified US theatrical",TRUE
+103,1059811,"Flora and Son",2023,"random_expansion","2023-09-22","Verified US theatrical",TRUE
+104,1063879,"Infested",2023,"random_expansion","2024-04-19","Verified US theatrical",FALSE
+105,1067820,"Awareness",2023,"random_expansion",,"No US theatrical release found",FALSE
+106,1070514,"Zom 100: Bucket List of the Dead",2023,"random_expansion",,"No US theatrical release found",FALSE
+107,1070777,"One Day as a Lion",2023,"random_expansion","2023-04-04","Verified US theatrical",TRUE
+108,1075175,"How to Have Sex",2023,"random_expansion","2024-02-02","Verified US theatrical",FALSE
+109,1075519,"The Locksmith",2023,"random_expansion","2023-02-03","Verified US theatrical",TRUE
+110,1075794,"Leo",2023,"random_expansion","2023-11-17","Verified US theatrical",TRUE
+111,1081400,"The Mill",2023,"random_expansion",,"No US theatrical release found",FALSE
+112,1081676,"Forgotten Love",2023,"random_expansion",,"No US theatrical release found",FALSE
+113,1097150,"Deliver Us",2023,"random_expansion","2023-09-29","Verified US theatrical",TRUE
+114,1109237,"The Monk and the Gun",2023,"random_expansion","2024-02-09","Verified US theatrical",FALSE
+115,1113278,"It's a Wonderful Knife",2023,"random_expansion","2023-11-10","Verified US theatrical",TRUE
+116,1122932,"See You on Venus",2023,"random_expansion","2023-07-21","Verified US theatrical",TRUE
+117,1143319,"Puppy Love",2023,"random_expansion",,"No US theatrical release found",FALSE
+118,1150394,"La Leyenda de los Chaneques",2023,"random_expansion",,"No US theatrical release found",FALSE
+119,1160003,"Night of the Hunted",2023,"random_expansion",,"No US theatrical release found",FALSE
+120,1160164,"TAYLOR SWIFT | THE ERAS TOUR",2023,"random_expansion","2023-10-13","Verified US theatrical",TRUE
+121,395817,"The Thicket",2024,"random_expansion","2024-09-05","Verified US theatrical",TRUE
+122,507241,"The Killer's Game",2024,"random_expansion","2024-09-13","Verified US theatrical",TRUE
+123,516729,"Paddington in Peru",2024,"random_expansion","2025-02-14","Verified US theatrical",FALSE
+124,533535,"Deadpool & Wolverine",2024,"random_expansion","2024-07-26","Verified US theatrical",TRUE
+125,539972,"Kraven the Hunter",2024,"random_expansion","2024-12-13","Verified US theatrical",TRUE
+126,560016,"Monkey Man",2024,"random_expansion","2024-04-05","Verified US theatrical",TRUE
+127,586353,"The Master and Margarita",2024,"random_expansion","2026-09-18","Verified US theatrical",FALSE
+128,618588,"Arthur the King",2024,"random_expansion","2024-03-15","Verified US theatrical",TRUE
+129,636706,"Spaceman",2024,"random_expansion","2024-02-23","Verified US theatrical",TRUE
+130,673593,"Mean Girls",2024,"random_expansion","2024-01-12","Verified US theatrical",TRUE
+131,704239,"The Union",2024,"random_expansion",,"No US theatrical release found",FALSE
+132,762509,"Mufasa: The Lion King",2024,"random_expansion","2024-12-20","Verified US theatrical",TRUE
+133,790462,"I.S.S.",2024,"random_expansion","2024-01-19","Verified US theatrical",TRUE
+134,804406,"The Piano Lesson",2024,"random_expansion","2024-11-08","Verified US theatrical",TRUE
+135,826510,"Harold and the Purple Crayon",2024,"random_expansion","2024-08-02","Verified US theatrical",TRUE
+136,831815,"Saving Bikini Bottom: The Sandy Cheeks Movie",2024,"random_expansion",,"No US theatrical release found",FALSE
+137,832964,"Lee",2024,"random_expansion","2024-09-27","Verified US theatrical",TRUE
+138,866398,"The Beekeeper",2024,"random_expansion","2024-01-12","Verified US theatrical",TRUE
+139,914215,"Humane",2024,"random_expansion","2024-04-26","Verified US theatrical",TRUE
+140,917496,"Beetlejuice Beetlejuice",2024,"random_expansion","2024-09-06","Verified US theatrical",TRUE
+141,923667,"Twilight of the Warriors: Walled In",2024,"random_expansion",,"No US theatrical release found",FALSE
+142,931628,"A Sacrifice",2024,"random_expansion","2024-06-28","Verified US theatrical",TRUE
+143,931642,"Lights Out",2024,"random_expansion","2024-02-16","Verified US theatrical",TRUE
+144,932420,"Code 8 Part II",2024,"random_expansion",,"No US theatrical release found",FALSE
+145,934632,"Rebel Moon - Part Two: The Scargiver",2024,"random_expansion","2024-04-19","Verified US theatrical",TRUE
+146,940139,"Here",2024,"random_expansion","2024-11-01","Verified US theatrical",TRUE
+147,956842,"Fly Me to the Moon",2024,"random_expansion","2024-07-12","Verified US theatrical",TRUE
+148,970347,"The Killer",2024,"random_expansion",,"No US theatrical release found",FALSE
+149,970450,"Werewolves",2024,"random_expansion","2024-12-06","Verified US theatrical",TRUE
+150,972433,"Race for Glory: Audi vs. Lancia",2024,"random_expansion","2024-01-05","Verified US theatrical",TRUE
+151,974576,"Conclave",2024,"random_expansion","2024-10-25","Verified US theatrical",TRUE
+152,975056,"Cabrini",2024,"random_expansion","2024-03-08","Verified US theatrical",TRUE
+153,975773,"Wicked Little Letters",2024,"random_expansion","2024-03-29","Verified US theatrical",TRUE
+154,978592,"Sleeping Dogs",2024,"random_expansion","2024-03-21","Verified US theatrical",TRUE
+155,984324,"The Wages of Fear",2024,"random_expansion",,"No US theatrical release found",FALSE
+156,989662,"A Different Man",2024,"random_expansion","2024-09-20","Verified US theatrical",TRUE
+157,993784,"Lisa Frankenstein",2024,"random_expansion","2024-02-09","Verified US theatrical",TRUE
+158,999582,"Babes",2024,"random_expansion","2024-05-17","Verified US theatrical",TRUE
+159,1012201,"HAIKYU!! The Dumpster Battle",2024,"random_expansion","2024-05-31","Verified US theatrical",TRUE
+160,1015634,"Sasquatch Sunset",2024,"random_expansion","2024-04-12","Verified US theatrical",TRUE
+161,1019404,"The Wasp",2024,"random_expansion","2024-08-30","Verified US theatrical",TRUE
+162,1019939,"Hundreds of Beavers",2024,"random_expansion","2024-01-26","Verified US theatrical",TRUE
+163,1023915,"2073",2024,"random_expansion","2024-12-27","Verified US theatrical",TRUE
+164,1025527,"The Chase",2024,"random_expansion",,"No US theatrical release found",FALSE
+165,1032425,"The Dead Don't Hurt",2024,"random_expansion","2024-05-31","Verified US theatrical",TRUE
+166,1035048,"Elevation",2024,"random_expansion","2024-11-08","Verified US theatrical",TRUE
+167,1039773,"The American Society of Magical Negroes",2024,"random_expansion","2024-03-15","Verified US theatrical",TRUE
+168,1052280,"It's What's Inside",2024,"random_expansion",,"No US theatrical release found",FALSE
+169,1059128,"Queer",2024,"random_expansion","2024-11-27","Verified US theatrical",TRUE
+170,1061990,"City Hunter",2024,"random_expansion",,"No US theatrical release found",FALSE
+171,1066262,"The Convert",2024,"random_expansion","2024-07-12","Verified US theatrical",TRUE
+172,1072342,"Night Swim",2024,"random_expansion","2024-01-05","Verified US theatrical",TRUE
+173,1072876,"Self Reliance",2024,"random_expansion","2024-01-03","Verified US theatrical",TRUE
+174,1075676,"Uprising",2024,"random_expansion",,"No US theatrical release found",FALSE
+175,1077782,"Old Guy",2024,"random_expansion","2025-02-21","Verified US theatrical",FALSE
+176,1078249,"Boundless",2024,"random_expansion",,"No US theatrical release found",FALSE
+177,1082063,"Amelia’s Children",2024,"random_expansion","2024-03-01","Verified US theatrical",TRUE
+178,1082195,"The Order",2024,"random_expansion","2024-12-06","Verified US theatrical",TRUE
+179,1093995,"Chief of Station",2024,"random_expansion",,"No US theatrical release found",FALSE
+180,1094274,"Y2K",2024,"random_expansion","2024-12-06","Verified US theatrical",TRUE
+181,1096342,"Beautiful Wedding",2024,"random_expansion","2024-01-24","Verified US theatrical",TRUE
+182,1109255,"Parthenope",2024,"random_expansion","2025-02-07","Verified US theatrical",FALSE
+183,1111873,"Abigail",2024,"random_expansion","2024-04-19","Verified US theatrical",TRUE
+184,1115395,"Colors of Evil: Red",2024,"random_expansion",,"No US theatrical release found",FALSE
+185,1116490,"Cash Out",2024,"random_expansion","2024-04-26","Verified US theatrical",TRUE
+186,1128505,"My Dead Friend Zoe",2024,"random_expansion","2025-02-28","Verified US theatrical",FALSE
+187,1128559,"Super/Man: The Christopher Reeve Story",2024,"random_expansion","2024-09-21","Verified US theatrical",TRUE
+188,1128752,"Bird",2024,"random_expansion","2024-11-08","Verified US theatrical",TRUE
+189,1129598,"Prey",2024,"random_expansion","2024-03-15","Verified US theatrical",TRUE
+190,1141182,"Die Alone",2024,"random_expansion","2024-10-18","Verified US theatrical",TRUE
+191,1144911,"Skincare",2024,"random_expansion","2024-08-16","Verified US theatrical",TRUE
+192,1151244,"Vermiglio",2024,"random_expansion","2024-12-25","Verified US theatrical",TRUE
+193,1159477,"The King Tide",2024,"random_expansion","2024-08-16","Verified US theatrical",TRUE
+194,1166133,"Bramayugam",2024,"random_expansion",,"No US theatrical release found",FALSE
+195,1167366,"Uranus 2324",2024,"random_expansion",,"No US theatrical release found",FALSE
+196,1181548,"Heart of the Hunter",2024,"random_expansion",,"No US theatrical release found",FALSE
+197,1186532,"The Forge",2024,"random_expansion","2024-08-23","Verified US theatrical",TRUE
+198,1187619,"Shaitaan",2024,"random_expansion","2024-03-08","Verified US theatrical",TRUE
+199,1203236,"Nutcrackers",2024,"random_expansion",,"No US theatrical release found",FALSE
+200,1207830,"Gracie & Pedro: Pets to the Rescue",2024,"random_expansion","2024-10-08","Verified US theatrical",TRUE
+201,1214314,"One More Shot",2024,"random_expansion",,"No US theatrical release found",FALSE
+202,1214509,"In a Violent Nature",2024,"random_expansion","2024-05-31","Verified US theatrical",TRUE
+203,1215918,"Blackwater Lane",2024,"random_expansion","2024-06-21","Verified US theatrical",TRUE
+204,1225377,"The Mouse Trap",2024,"random_expansion",,"No US theatrical release found",FALSE
+205,1234811,"Our Little Secret",2024,"random_expansion",,"No US theatrical release found",FALSE
+206,1239146,"Woody Woodpecker Goes to Camp",2024,"random_expansion",,"No US theatrical release found",FALSE
+207,1241982,"Moana 2",2024,"random_expansion","2024-11-27","Verified US theatrical",TRUE
+208,1244244,"Cloud",2024,"random_expansion","2025-07-18","Verified US theatrical",FALSE
+209,1249423,"Black Dog",2024,"random_expansion","2024-11-22","Verified US theatrical",TRUE
+210,1267217,"Sugar Baby",2024,"random_expansion",,"No US theatrical release found",FALSE
+211,1278101,"Big World",2024,"random_expansion","2025-04-18","Verified US theatrical",FALSE
+212,1278263,"The Seed of the Sacred Fig",2024,"random_expansion","2024-11-27","Verified US theatrical",TRUE
+213,1281826,"One Fast Move",2024,"random_expansion",,"No US theatrical release found",FALSE
+214,1282138,"Justice",2024,"random_expansion",,"No US theatrical release found",FALSE
+215,1290287,"Hot Frosty",2024,"random_expansion",,"No US theatrical release found",FALSE
+216,1311844,"The Twisters",2024,"random_expansion","2024-06-28","Verified US theatrical",TRUE
+217,1329336,"The Bad Guys: Haunted Heist",2024,"random_expansion",,"No US theatrical release found",FALSE
+218,1355755,"An Almost Christmas Story",2024,"random_expansion",,"No US theatrical release found",FALSE
+219,1382406,"Striking Rescue",2024,"random_expansion","2024-12-06","Verified US theatrical",TRUE
+220,1399914,"The Simpsons: O C'mon All Ye Faithful",2024,"random_expansion",,"No US theatrical release found",FALSE
+221,339849,"Not Without Hope",2025,"random_expansion","2025-12-12","Verified US theatrical",TRUE
+222,425274,"Now You See Me: Now You Don't",2025,"random_expansion","2025-11-14","Verified US theatrical",TRUE
+223,552524,"Lilo & Stitch",2025,"random_expansion","2025-05-23","Verified US theatrical",TRUE
+224,666154,"Kayara",2025,"random_expansion","2025-03-30","Verified US theatrical",TRUE
+225,749170,"Heads of State",2025,"random_expansion",,"No US theatrical release found",FALSE
+226,798645,"The Running Man",2025,"random_expansion","2025-11-14","Verified US theatrical",TRUE
+227,804370,"Arco",2025,"random_expansion","2025-11-14","Verified US theatrical",TRUE
+228,822119,"Captain America: Brave New World",2025,"random_expansion","2025-02-14","Verified US theatrical",TRUE
+229,858024,"Hamnet",2025,"random_expansion","2025-11-26","Verified US theatrical",TRUE
+230,911430,"F1",2025,"random_expansion","2025-06-27","Verified US theatrical",TRUE
+231,931349,"Ash",2025,"random_expansion","2025-03-21","Verified US theatrical",TRUE
+232,933490,"Hot Milk",2025,"random_expansion","2025-06-27","Verified US theatrical",TRUE
+233,941109,"Play Dirty",2025,"random_expansion",,"No US theatrical release found",FALSE
+234,961077,"The Little Sister",2025,"random_expansion","2026-06-05","Verified US theatrical",FALSE
+235,972533,"Last Breath",2025,"random_expansion","2025-02-28","Verified US theatrical",TRUE
+236,986056,"Thunderbolts*",2025,"random_expansion","2025-05-02","Verified US theatrical",TRUE
+237,993708,"The Threesome",2025,"random_expansion","2025-09-05","Verified US theatrical",TRUE
+238,997113,"Hedda",2025,"random_expansion","2025-10-22","Verified US theatrical",TRUE
+239,999075,"Left-Handed Girl",2025,"random_expansion","2025-11-14","Verified US theatrical",TRUE
+240,1022787,"Elio",2025,"random_expansion","2025-06-20","Verified US theatrical",TRUE
+241,1035259,"The Naked Gun",2025,"random_expansion","2025-08-01","Verified US theatrical",TRUE
+242,1061474,"Superman",2025,"random_expansion","2025-07-11","Verified US theatrical",TRUE
+243,1069905,"Jay Kelly",2025,"random_expansion","2025-11-14","Verified US theatrical",TRUE
+244,1078600,"Marked Men: Rule + Shaw",2025,"random_expansion","2025-01-22","Verified US theatrical",TRUE
+245,1082424,"Jane Austen Wrecked My Life",2025,"random_expansion","2025-05-16","Verified US theatrical",TRUE
+246,1083433,"I Know What You Did Last Summer",2025,"random_expansion","2025-07-18","Verified US theatrical",TRUE
+247,1083968,"Locked",2025,"random_expansion","2025-03-21","Verified US theatrical",TRUE
+248,1084242,"Zootopia 2",2025,"random_expansion","2025-11-26","Verified US theatrical",TRUE
+249,1086497,"The Penguin Lessons",2025,"random_expansion","2025-03-28","Verified US theatrical",TRUE
+250,1092506,"On Swift Horses",2025,"random_expansion","2025-04-25","Verified US theatrical",TRUE
+251,1097311,"Echo Valley",2025,"random_expansion","2025-06-13","Verified US theatrical",TRUE
+252,1106289,"The Pickup",2025,"random_expansion",,"No US theatrical release found",FALSE
+253,1107325,"Witchboard",2025,"random_expansion","2025-08-15","Verified US theatrical",TRUE
+254,1125899,"Cleaner",2025,"random_expansion","2025-02-21","Verified US theatrical",TRUE
+255,1130022,"Sovereign",2025,"random_expansion","2025-07-11","Verified US theatrical",TRUE
+256,1140535,"Presence",2025,"random_expansion","2025-01-24","Verified US theatrical",TRUE
+257,1145221,"It Feeds",2025,"random_expansion","2025-04-18","Verified US theatrical",TRUE
+258,1151334,"Eenie Meanie",2025,"random_expansion",,"No US theatrical release found",FALSE
+259,1155281,"Creation of the Gods II: Demon Force",2025,"random_expansion","2025-01-29","Verified US theatrical",TRUE
+260,1156594,"Our Fault",2025,"random_expansion",,"No US theatrical release found",FALSE
+261,1175267,"The Thieving Magpie",2025,"random_expansion",,"No US theatrical release found",FALSE
+262,1194963,"Noise",2025,"random_expansion",,"No US theatrical release found",FALSE
+263,1195631,"William Tell",2025,"random_expansion","2025-04-04","Verified US theatrical",TRUE
+264,1196067,"Worldbreaker",2025,"random_expansion","2026-01-30","Verified US theatrical",FALSE
+265,1197306,"A Working Man",2025,"random_expansion","2025-03-28","Verified US theatrical",TRUE
+266,1205515,"Sorry, Baby",2025,"random_expansion","2025-06-27","Verified US theatrical",TRUE
+267,1208348,"Rental Family",2025,"random_expansion","2025-11-21","Verified US theatrical",TRUE
+268,1208983,"Neighborhood Watch",2025,"random_expansion","2025-04-25","Verified US theatrical",TRUE
+269,1212271,"Eleanor the Great",2025,"random_expansion","2025-09-26","Verified US theatrical",TRUE
+270,1212742,"The Rule of Jenny Pen",2025,"random_expansion","2025-03-07","Verified US theatrical",TRUE
+271,1212855,"Fight or Flight",2025,"random_expansion","2025-05-09","Verified US theatrical",TRUE
+272,1217483,"Treasure Hunters: On the Tracks of Khufu",2025,"random_expansion",,"No US theatrical release found",FALSE
+273,1220564,"The Secret Agent",2025,"random_expansion","2025-11-26","Verified US theatrical",TRUE
+274,1236470,"The Lost Bus",2025,"random_expansion","2025-09-19","Verified US theatrical",TRUE
+275,1241436,"Warfare",2025,"random_expansion","2025-04-11","Verified US theatrical",TRUE
+276,1241624,"Ghost Train",2025,"random_expansion",,"No US theatrical release found",FALSE
+277,1244975,"The Orphans",2025,"random_expansion",,"No US theatrical release found",FALSE
+278,1245347,"Twinless",2025,"random_expansion","2025-09-05","Verified US theatrical",TRUE
+279,1246049,"Dracula",2025,"random_expansion","2026-02-06","Verified US theatrical",FALSE
+280,1254808,"Nouvelle Vague",2025,"random_expansion","2025-10-31","Verified US theatrical",TRUE
+281,1257009,"Primitive War",2025,"random_expansion","2025-08-21","Verified US theatrical",TRUE
+282,1261825,"Oh. What. Fun.",2025,"random_expansion",,"No US theatrical release found",FALSE
+283,1263256,"Happy Gilmore 2",2025,"random_expansion","2025-07-25","Verified US theatrical",TRUE
+284,1267319,"Mantis",2025,"random_expansion",,"No US theatrical release found",FALSE
+285,1272166,"Ballad of a Small Player",2025,"random_expansion","2025-10-15","Verified US theatrical",TRUE
+286,1275151,"She Walks in Darkness",2025,"random_expansion",,"No US theatrical release found",FALSE
+287,1277884,"Leave One Day",2025,"random_expansion","2025-09-11","Verified US theatrical",TRUE
+288,1284120,"The Ugly Stepsister",2025,"random_expansion","2025-04-18","Verified US theatrical",TRUE
+289,1284460,"Alpha",2025,"random_expansion","2026-03-13","Verified US theatrical",FALSE
+290,1285965,"Dangerous Animals",2025,"random_expansion","2025-06-06","Verified US theatrical",TRUE
+291,1289936,"Downton Abbey: The Grand Finale",2025,"random_expansion","2025-09-12","Verified US theatrical",TRUE
+292,1290432,"A Private Life",2025,"random_expansion","2026-01-16","Verified US theatrical",FALSE
+293,1293286,"Gunslingers",2025,"random_expansion","2025-04-11","Verified US theatrical",TRUE
+294,1295026,"100 METERS",2025,"random_expansion","2025-10-08","Verified US theatrical",TRUE
+295,1295400,"The Last Viking",2025,"random_expansion","2026-05-29","Verified US theatrical",FALSE
+296,1299655,"Blue Moon",2025,"random_expansion","2025-10-17","Verified US theatrical",TRUE
+297,1302151,"Wedding Registry",2025,"random_expansion",,"No US theatrical release found",FALSE
+298,1307078,"My Oxford Year",2025,"random_expansion",,"No US theatrical release found",FALSE
+299,1312150,"Ricky Gervais: Mortality",2025,"random_expansion",,"No US theatrical release found",FALSE
+300,1313211,"The Party's Over!",2025,"random_expansion",,"No US theatrical release found",FALSE
+301,1317149,"I Swear",2025,"random_expansion","2026-04-24","Verified US theatrical",FALSE
+302,1321412,"Ride Away",2025,"random_expansion",,"No US theatrical release found",FALSE
+303,1330421,"Bone Lake",2025,"random_expansion","2025-10-03","Verified US theatrical",TRUE
+304,1338799,"JUJUTSU KAISEN: Hidden Inventory / Premature Death - The Movie",2025,"random_expansion","2025-07-16","Verified US theatrical",TRUE
+305,1356039,"Counterattack",2025,"random_expansion",,"No US theatrical release found",FALSE
+306,1365683,"Primavera",2025,"random_expansion",,"No US theatrical release found",FALSE
+307,1379963,"Tell Me Softly",2025,"random_expansion",,"No US theatrical release found",FALSE
+308,1388366,"Popeye the Slayer Man",2025,"random_expansion","2025-03-21","Verified US theatrical",TRUE
+309,1397832,"A Widow's Game",2025,"random_expansion",,"No US theatrical release found",FALSE
+310,1401318,"A Merry Little Ex-Mas",2025,"random_expansion",,"No US theatrical release found",FALSE
+311,1412113,"Squid Game: Making Season 2",2025,"random_expansion",,"No US theatrical release found",FALSE
+312,1418522,"Delicious",2025,"random_expansion",,"No US theatrical release found",FALSE
+313,1419826,"The World Will Tremble",2025,"random_expansion","2025-03-14","Verified US theatrical",TRUE
+314,1429348,"The Stranger",2025,"random_expansion","2026-04-03","Verified US theatrical",FALSE
+315,1433680,"The Dinner",2025,"random_expansion",,"No US theatrical release found",FALSE
+316,1443940,"Truth & Treason",2025,"random_expansion","2025-10-17","Verified US theatrical",TRUE
+317,1456349,"It Was Just an Accident",2025,"random_expansion","2025-10-15","Verified US theatrical",TRUE
+318,1464374,"The Tigers",2025,"random_expansion",,"No US theatrical release found",FALSE
+319,1477453,"Trainwreck: The Astroworld Tragedy",2025,"random_expansion",,"No US theatrical release found",FALSE
+320,1539104,"JUJUTSU KAISEN: Execution",2025,"random_expansion","2025-12-05","Verified US theatrical",TRUE
+321,296271,"The Devil Conspiracy",2023,"random_expansion","2023-01-13","Verified US theatrical",TRUE
+322,467244,"The Zone of Interest",2023,"random_expansion","2023-12-15","Verified US theatrical",TRUE
+323,496450,"Miraculous: Ladybug & Cat Noir, The Movie",2023,"random_expansion",,"No US theatrical release found",FALSE
+324,561717,"The Perfect Find",2023,"random_expansion",,"No US theatrical release found",FALSE
+325,605886,"To Catch a Killer",2023,"random_expansion","2023-04-21","Verified US theatrical",TRUE
+326,609271,"Under the Boardwalk",2023,"random_expansion","2023-10-27","Verified US theatrical",TRUE
+327,646389,"Plane",2023,"random_expansion","2023-01-13","Verified US theatrical",TRUE
+328,677179,"Creed III",2023,"random_expansion","2023-03-03","Verified US theatrical",TRUE
+329,697843,"Extraction 2",2023,"random_expansion","2023-06-09","Verified US theatrical",TRUE
+330,726759,"Tetris",2023,"random_expansion",,"No US theatrical release found",FALSE
+331,729120,"Cassandro",2023,"random_expansion","2023-09-15","Verified US theatrical",TRUE
+332,747188,"Asteroid City",2023,"random_expansion","2023-06-16","Verified US theatrical",TRUE
+333,768362,"Missing",2023,"random_expansion","2023-01-20","Verified US theatrical",TRUE
+334,805320,"Bird Box Barcelona",2023,"random_expansion",,"No US theatrical release found",FALSE
+335,814776,"Bottoms",2023,"random_expansion","2023-08-25","Verified US theatrical",TRUE
+336,830721,"The Miracle Club",2023,"random_expansion","2023-07-14","Verified US theatrical",TRUE
+337,839369,"May December",2023,"random_expansion","2023-11-17","Verified US theatrical",TRUE
+338,843394,"Cat Person",2023,"random_expansion","2023-10-06","Verified US theatrical",TRUE
+339,843794,"JUNG_E",2023,"random_expansion",,"No US theatrical release found",FALSE
+340,868759,"Ghosted",2023,"random_expansion",,"No US theatrical release found",FALSE
+341,872906,"Jawan",2023,"random_expansion","2023-09-07","Verified US theatrical",TRUE
+342,891699,"Silent Night",2023,"random_expansion","2023-12-01","Verified US theatrical",TRUE
+343,899579,"There's Something Wrong with the Children",2023,"random_expansion",,"No US theatrical release found",FALSE
+344,912916,"The Other Zoey",2023,"random_expansion",,"No US theatrical release found",FALSE
+345,915523,"Wildflower",2023,"random_expansion","2023-03-17","Verified US theatrical",TRUE
+346,926393,"The Equalizer 3",2023,"random_expansion","2023-09-01","Verified US theatrical",TRUE
+347,927107,"The Bricklayer",2023,"random_expansion","2024-01-05","Verified US theatrical",FALSE
+348,931102,"Ride On",2023,"random_expansion","2023-04-07","Verified US theatrical",TRUE
+349,937020,"Jailer",2023,"random_expansion","2023-08-10","Verified US theatrical",TRUE
+350,937249,"57 Seconds",2023,"random_expansion","2023-09-29","Verified US theatrical",TRUE
+351,953365,"Moving On",2023,"random_expansion","2023-03-17","Verified US theatrical",TRUE
+352,955555,"The Roundup: No Way Out",2023,"random_expansion","2023-06-02","Verified US theatrical",TRUE
+353,964980,"Air",2023,"random_expansion","2023-04-05","Verified US theatrical",TRUE
+354,967585,"Alibi.com 2",2023,"random_expansion",,"No US theatrical release found",FALSE
+355,970348,"The Old Oak",2023,"random_expansion","2024-04-05","Verified US theatrical",FALSE
+356,976893,"Perfect Days",2023,"random_expansion","2023-11-10","Verified US theatrical",TRUE
+357,986280,"Fallen Leaves",2023,"random_expansion","2023-11-17","Verified US theatrical",TRUE
+358,988402,"Humanist Vampire Seeking Consenting Suicidal Person",2023,"random_expansion","2024-06-21","Verified US theatrical",FALSE
+359,989672,"Just the Two of Us",2023,"random_expansion",,"No US theatrical release found",FALSE
+360,996727,"The Price We Pay",2023,"random_expansion","2023-01-13","Verified US theatrical",TRUE
+361,998022,"The Teachers' Lounge",2023,"random_expansion","2023-12-25","Verified US theatrical",TRUE
+362,1001811,"My Big Fat Greek Wedding 3",2023,"random_expansion","2023-09-08","Verified US theatrical",TRUE
+363,1008048,"How to Blow Up a Pipeline",2023,"random_expansion","2023-04-07","Verified US theatrical",TRUE
+364,1032948,"V/H/S/85",2023,"random_expansion",,"No US theatrical release found",FALSE
+365,1035982,"Hell House LLC Origins: The Carmichael Manor",2023,"random_expansion","2023-10-24","Verified US theatrical",TRUE
+366,1053600,"20,000 Species of Bees",2023,"random_expansion","2024-06-14","Verified US theatrical",FALSE
+367,1058696,"Rotting in the Sun",2023,"random_expansion","2023-09-08","Verified US theatrical",TRUE
+368,1060090,"The Collective",2023,"random_expansion","2023-08-04","Verified US theatrical",TRUE
+369,1061671,"Pamela, a love story",2023,"random_expansion",,"No US theatrical release found",FALSE
+370,1071215,"Thanksgiving",2023,"random_expansion","2023-11-17","Verified US theatrical",TRUE
+371,1072371,"Jules",2023,"random_expansion","2023-08-11","Verified US theatrical",TRUE
+372,1076487,"Warhorse One",2023,"random_expansion","2023-06-30","Verified US theatrical",TRUE
+373,1077280,"Die Hart",2023,"random_expansion",,"No US theatrical release found",FALSE
+374,1085103,"Clock",2023,"random_expansion",,"No US theatrical release found",FALSE
+375,1093994,"One Ranger",2023,"random_expansion","2023-05-05","Verified US theatrical",TRUE
+376,1101582,"Good Burger 2",2023,"random_expansion",,"No US theatrical release found",FALSE
+377,1109534,"The Dive",2023,"random_expansion","2023-08-25","Verified US theatrical",TRUE
+378,1115379,"Only the River Flows",2023,"random_expansion","2024-08-02","Verified US theatrical",FALSE
+379,1126577,"Til Death Do Us Part",2023,"random_expansion","2023-08-04","Verified US theatrical",TRUE
+380,1172676,"Poison",2023,"random_expansion",,"No US theatrical release found",FALSE
+381,402431,"Wicked",2024,"random_expansion","2024-11-22","Verified US theatrical",TRUE
+382,413846,"1992",2024,"random_expansion","2024-08-30","Verified US theatrical",TRUE
+383,592831,"Megalopolis",2024,"random_expansion","2024-09-27","Verified US theatrical",TRUE
+384,636279,"Bogotá: City of the Lost",2024,"random_expansion",,"No US theatrical release found",FALSE
+385,647245,"Reagan",2024,"random_expansion","2024-08-30","Verified US theatrical",TRUE
+386,704673,"Trigger Warning",2024,"random_expansion",,"No US theatrical release found",FALSE
+387,746036,"The Fall Guy",2024,"random_expansion","2024-05-03","Verified US theatrical",TRUE
+388,823219,"Flow",2024,"random_expansion","2024-11-22","Verified US theatrical",TRUE
+389,840705,"Blink Twice",2024,"random_expansion","2024-08-23","Verified US theatrical",TRUE
+390,870360,"The Day the Earth Blew Up: A Looney Tunes Movie",2024,"random_expansion","2025-03-14","Verified US theatrical",FALSE
+391,929204,"Wallace & Gromit: Vengeance Most Fowl",2024,"random_expansion",,"No US theatrical release found",FALSE
+392,938614,"Late Night with the Devil",2024,"random_expansion",,"No US theatrical release found",FALSE
+393,948549,"Love Lies Bleeding",2024,"random_expansion","2024-03-08","Verified US theatrical",TRUE
+394,972614,"Knox Goes Away",2024,"random_expansion","2024-03-15","Verified US theatrical",TRUE
+395,973628,"A Normal Family",2024,"random_expansion","2025-04-25","Verified US theatrical",FALSE
+396,974036,"Ordinary Angels",2024,"random_expansion","2024-02-23","Verified US theatrical",TRUE
+397,992940,"The Critic",2024,"random_expansion","2024-09-13","Verified US theatrical",TRUE
+398,1014505,"OVERLORD: The Sacred Kingdom",2024,"random_expansion","2024-11-08","Verified US theatrical",TRUE
+399,1016848,"The Front Room",2024,"random_expansion","2024-09-06","Verified US theatrical",TRUE
+400,1029330,"Someone Like You",2024,"random_expansion","2024-04-02","Verified US theatrical",TRUE
+401,1039882,"My Name Is Loh Kiwan",2024,"random_expansion",,"No US theatrical release found",FALSE
+402,1047373,"The Silent Hour",2024,"random_expansion","2024-10-11","Verified US theatrical",TRUE
+403,1063574,"Misericordia",2024,"random_expansion","2025-03-21","Verified US theatrical",FALSE
+404,1079091,"It Ends with Us",2024,"random_expansion","2024-08-09","Verified US theatrical",TRUE
+405,1086747,"The Watchers",2024,"random_expansion","2024-06-07","Verified US theatrical",TRUE
+406,1087388,"Sting",2024,"random_expansion","2024-04-12","Verified US theatrical",TRUE
+407,1087822,"Hellboy: The Crooked Man",2024,"random_expansion",,"No US theatrical release found",FALSE
+408,1089123,"Daddy's Head",2024,"random_expansion","2024-10-11","Verified US theatrical",TRUE
+409,1094138,"Jackpot!",2024,"random_expansion",,"No US theatrical release found",FALSE
+410,1104844,"BLUE LOCK THE MOVIE -EPISODE NAGI-",2024,"random_expansion","2024-06-28","Verified US theatrical",TRUE
+411,1113120,"Sons",2024,"random_expansion",,"No US theatrical release found",FALSE
+412,1113583,"Oh, Canada",2024,"random_expansion","2024-12-06","Verified US theatrical",TRUE
+413,1114513,"Speak No Evil",2024,"random_expansion","2024-09-13","Verified US theatrical",TRUE
+414,1116465,"A Legend",2024,"random_expansion",,"No US theatrical release found",FALSE
+415,1119550,"Love Boat",2024,"random_expansion",,"No US theatrical release found",FALSE
+416,1127108,"A Part of You",2024,"random_expansion",,"No US theatrical release found",FALSE
+417,1130276,"Succubus",2024,"random_expansion",,"No US theatrical release found",FALSE
+418,1139566,"Through My Window 3: Looking at You",2024,"random_expansion",,"No US theatrical release found",FALSE
+419,1139713,"The Radleys",2024,"random_expansion","2024-10-04","Verified US theatrical",TRUE
+420,1139829,"Orion and the Dark",2024,"random_expansion",,"No US theatrical release found",FALSE
+421,1151949,"The Shadow Strays",2024,"random_expansion",,"No US theatrical release found",FALSE
+422,1155828,"Sing Sing",2024,"random_expansion","2024-07-12","Verified US theatrical",TRUE
+423,1158915,"Dìdi (弟弟)",2024,"random_expansion","2024-07-26","Verified US theatrical",TRUE
+424,1158996,"Souleymane's Story",2024,"random_expansion","2025-08-08","Verified US theatrical",FALSE
+425,1159799,"My Penguin Friend",2024,"random_expansion","2024-08-16","Verified US theatrical",TRUE
+426,1165466,"Wake Up",2024,"random_expansion",,"No US theatrical release found",FALSE
+427,1180629,"Kneecap",2024,"random_expansion","2024-08-02","Verified US theatrical",TRUE
+428,1180634,"The Children's Train",2024,"random_expansion",,"No US theatrical release found",FALSE
+429,1208808,"Night Shift",2024,"random_expansion",,"No US theatrical release found",FALSE
+430,1222248,"Number 24",2024,"random_expansion",,"No US theatrical release found",FALSE
+431,1228682,"Dreams",2024,"random_expansion","2025-09-12","Verified US theatrical",FALSE
+432,1239251,"Megamind vs. the Doom Syndicate",2024,"random_expansion",,"No US theatrical release found",FALSE
+433,1239511,"Lucky Baskhar",2024,"random_expansion","2024-10-30","Verified US theatrical",TRUE
+434,1242372,"Escape from the 21st Century",2024,"random_expansion","2025-06-09","Verified US theatrical",FALSE
+435,1253971,"Cunk on Life",2024,"random_expansion",,"No US theatrical release found",FALSE
+436,1299372,"The Wailing",2024,"random_expansion",,"No US theatrical release found",FALSE
+437,1300962,"The Beast Within",2024,"random_expansion","2024-07-26","Verified US theatrical",TRUE
+438,1306764,"Outside",2024,"random_expansion",,"No US theatrical release found",FALSE
+439,1333100,"Attack on Titan: THE LAST ATTACK",2024,"random_expansion","2025-02-10","Verified US theatrical",FALSE
+440,1388694,"The Calendar Killer",2024,"random_expansion",,"No US theatrical release found",FALSE
+441,541671,"Ballerina",2025,"random_expansion","2025-06-06","Verified US theatrical",TRUE
+442,628847,"Trap House",2025,"random_expansion","2025-11-14","Verified US theatrical",TRUE
+443,639988,"No Other Choice",2025,"random_expansion","2025-12-25","Verified US theatrical",TRUE
+444,765897,"The Unbreakable Boy",2025,"random_expansion","2025-02-21","Verified US theatrical",TRUE
+445,774100,"Alexander and the Terrible, Horrible, No Good, Very Bad Road Trip",2025,"random_expansion",,"No US theatrical release found",FALSE
+446,774370,"Dog Man",2025,"random_expansion","2025-01-31","Verified US theatrical",TRUE
+447,842924,"The Life of Chuck",2025,"random_expansion","2025-06-06","Verified US theatrical",TRUE
+448,934456,"Americana",2025,"random_expansion","2025-08-15","Verified US theatrical",TRUE
+449,936108,"Smurfs",2025,"random_expansion","2025-07-18","Verified US theatrical",TRUE
+450,957119,"Sidelined: The QB and Me",2025,"random_expansion",,"No US theatrical release found",FALSE
+451,986097,"HIM",2025,"random_expansion","2025-09-19","Verified US theatrical",TRUE
+452,1011477,"Karate Kid: Legends",2025,"random_expansion","2025-05-30","Verified US theatrical",TRUE
+453,1013482,"Borderline",2025,"random_expansion","2025-03-14","Verified US theatrical",TRUE
+454,1013601,"The Alto Knights",2025,"random_expansion","2025-03-21","Verified US theatrical",TRUE
+455,1054867,"One Battle After Another",2025,"random_expansion","2025-09-26","Verified US theatrical",TRUE
+456,1083637,"Kantara - A Legend: Chapter 1",2025,"random_expansion","2025-10-03","Verified US theatrical",TRUE
+457,1087891,"The Amateur",2025,"random_expansion","2025-04-11","Verified US theatrical",TRUE
+458,1125257,"Freakier Friday",2025,"random_expansion","2025-08-08","Verified US theatrical",TRUE
+459,1126915,"Tornado",2025,"random_expansion","2025-05-30","Verified US theatrical",TRUE
+460,1137350,"The Phoenician Scheme",2025,"random_expansion","2025-05-30","Verified US theatrical",TRUE
+461,1143973,"My Tennis Maestro",2025,"random_expansion",,"No US theatrical release found",FALSE
+462,1165642,"Lost in Starlight",2025,"random_expansion","2025-05-30","Verified US theatrical",TRUE
+463,1166170,"You Found Me",2025,"random_expansion",,"No US theatrical release found",FALSE
+464,1172265,"The Blue Trail",2025,"random_expansion",,"No US theatrical release found",FALSE
+465,1175942,"The Bad Guys 2",2025,"random_expansion","2025-08-01","Verified US theatrical",TRUE
+466,1212142,"Kinda Pregnant",2025,"random_expansion",,"No US theatrical release found",FALSE
+467,1228246,"Five Nights at Freddy's 2",2025,"random_expansion","2025-12-05","Verified US theatrical",TRUE
+468,1229730,"Carjackers",2025,"random_expansion",,"No US theatrical release found",FALSE
+469,1233066,"Manitou's Canoe",2025,"random_expansion",,"No US theatrical release found",FALSE
+470,1233069,"Exterritorial",2025,"random_expansion",,"No US theatrical release found",FALSE
+471,1233575,"Black Bag",2025,"random_expansion","2025-03-14","Verified US theatrical",TRUE
+472,1241634,"Saiyaara",2025,"random_expansion","2025-07-18","Verified US theatrical",TRUE
+473,1241983,"Train Dreams",2025,"random_expansion","2025-11-07","Verified US theatrical",TRUE
+474,1242404,"Steve",2025,"random_expansion","2025-09-19","Verified US theatrical",TRUE
+475,1244944,"The Woman in the Yard",2025,"random_expansion","2025-03-28","Verified US theatrical",TRUE
+476,1255718,"Plainclothes",2025,"random_expansion","2025-09-19","Verified US theatrical",TRUE
+477,1259102,"Eternity",2025,"random_expansion","2025-11-26","Verified US theatrical",TRUE
+478,1266798,"Dog 51",2025,"random_expansion",,"No US theatrical release found",FALSE
+479,1284496,"Cycle of Time",2025,"random_expansion",,"No US theatrical release found",FALSE
+480,1288328,"The Illusion",2025,"random_expansion",,"No US theatrical release found",FALSE
+481,1290879,"The Woman in Cabin 10",2025,"random_expansion",,"No US theatrical release found",FALSE
+482,1297763,"Batman Ninja vs. Yakuza League",2025,"random_expansion",,"No US theatrical release found",FALSE
+483,1300607,"Lucca's World",2025,"random_expansion",,"No US theatrical release found",FALSE
+484,1303356,"Hearts on Fire",2025,"random_expansion",,"No US theatrical release found",FALSE
+485,1313011,"When Mom Is Away... With the In-laws",2025,"random_expansion",,"No US theatrical release found",FALSE
+486,1315702,"The Residence",2025,"random_expansion",,"No US theatrical release found",FALSE
+487,1319895,"Hostile Takeover",2025,"random_expansion","2025-08-08","Verified US theatrical",TRUE
+488,1327862,"Regretting You",2025,"random_expansion","2025-10-24","Verified US theatrical",TRUE
+489,1339658,"Oh, Hi!",2025,"random_expansion","2025-07-25","Verified US theatrical",TRUE
+490,1356670,"Late Shift",2025,"random_expansion","2026-03-20","Verified US theatrical",FALSE
+491,1371185,"Song Sung Blue",2025,"random_expansion","2025-12-25","Verified US theatrical",TRUE
+492,1376434,"Predator: Killer of Killers",2025,"random_expansion",,"No US theatrical release found",FALSE
+493,1397854,"The Love Scam",2025,"random_expansion",,"No US theatrical release found",FALSE
+494,1400782,"The Perfect Neighbor",2025,"random_expansion","2025-10-10","Verified US theatrical",TRUE
+495,1405338,"Demon City",2025,"random_expansion",,"No US theatrical release found",FALSE
+496,1419406,"The Shadow's Edge",2025,"random_expansion","2025-08-22","Verified US theatrical",TRUE
+497,1422096,"Good Boy",2025,"random_expansion","2025-10-03","Verified US theatrical",TRUE
+498,1429744,"Ziam",2025,"random_expansion",,"No US theatrical release found",FALSE
+499,1437446,"The Twister: Caught in the Storm",2025,"random_expansion",,"No US theatrical release found",FALSE
+500,1484253,"Trainwreck: Poop Cruise",2025,"random_expansion",,"No US theatrical release found",FALSE
+501,353577,"Love at First Sight",2023,"random_expansion",,"No US theatrical release found",FALSE
+502,459003,"Mavka: The Forest Song",2023,"random_expansion",,"No US theatrical release found",FALSE
+503,502356,"The Super Mario Bros. Movie",2023,"random_expansion","2023-04-05","Verified US theatrical",TRUE
+504,558915,"The Color Purple",2023,"random_expansion","2023-12-25","Verified US theatrical",TRUE
+505,620705,"Crater",2023,"random_expansion",,"No US theatrical release found",FALSE
+506,638974,"Murder Mystery 2",2023,"random_expansion",,"No US theatrical release found",FALSE
+507,667717,"Deep Sea",2023,"random_expansion","2023-11-24","Verified US theatrical",TRUE
+508,670292,"The Creator",2023,"random_expansion","2023-09-29","Verified US theatrical",TRUE
+509,734253,"Adipurush",2023,"random_expansion","2023-06-16","Verified US theatrical",TRUE
+510,760245,"Foe",2023,"random_expansion","2023-10-06","Verified US theatrical",TRUE
+511,787699,"Wonka",2023,"random_expansion","2023-12-15","Verified US theatrical",TRUE
+512,792307,"Poor Things",2023,"random_expansion","2023-12-08","Verified US theatrical",TRUE
+513,798021,"Family Switch",2023,"random_expansion",,"No US theatrical release found",FALSE
+514,800301,"What's Love Got to Do with It?",2023,"random_expansion","2023-05-05","Verified US theatrical",TRUE
+515,812225,"Black Clover: Sword of the Wizard King",2023,"random_expansion",,"No US theatrical release found",FALSE
+516,829051,"About My Father",2023,"random_expansion","2023-05-26","Verified US theatrical",TRUE
+517,832502,"The Monkey King",2023,"random_expansion","2023-08-11","Verified US theatrical",TRUE
+518,843846,"Butcher's Crossing",2023,"random_expansion","2023-10-20","Verified US theatrical",TRUE
+519,845387,"maboroshi",2023,"random_expansion",,"No US theatrical release found",FALSE
+520,848116,"Rocky Aur Rani Kii Prem Kahaani",2023,"random_expansion",,"No US theatrical release found",FALSE
+521,850165,"The Iron Claw",2023,"random_expansion","2023-12-22","Verified US theatrical",TRUE
+522,852096,"We Have a Ghost",2023,"random_expansion",,"No US theatrical release found",FALSE
+523,855263,"A Thousand and One",2023,"random_expansion","2023-03-31","Verified US theatrical",TRUE
+524,860278,"Stephen Curry: Underrated",2023,"random_expansion","2023-07-21","Verified US theatrical",TRUE
+525,864692,"Pathaan",2023,"random_expansion","2023-01-25","Verified US theatrical",TRUE
+526,866346,"The Retirement Plan",2023,"random_expansion","2023-09-15","Verified US theatrical",TRUE
+527,869612,"Master Gardener",2023,"random_expansion","2023-05-19","Verified US theatrical",TRUE
+528,878361,"Big George Foreman",2023,"random_expansion","2023-04-28","Verified US theatrical",TRUE
+529,884605,"No Hard Feelings",2023,"random_expansion","2023-06-23","Verified US theatrical",TRUE
+530,906221,"Magic Mike's Last Dance",2023,"random_expansion","2023-02-10","Verified US theatrical",TRUE
+531,921452,"Jeanne du Barry",2023,"random_expansion","2024-05-02","Verified US theatrical",FALSE
+532,921636,"The Out-Laws",2023,"random_expansion",,"No US theatrical release found",FALSE
+533,923939,"The Wonderful Story of Henry Sugar",2023,"random_expansion","2023-09-20","Verified US theatrical",TRUE
+534,933419,"Champions",2023,"random_expansion","2023-03-10","Verified US theatrical",TRUE
+535,940721,"Godzilla Minus One",2023,"random_expansion","2023-12-01","Verified US theatrical",TRUE
+536,948713,"The Last Kingdom: Seven Kings Must Die",2023,"random_expansion",,"No US theatrical release found",FALSE
+537,956262,"The Kitchen",2023,"random_expansion",,"No US theatrical release found",FALSE
+538,957314,"The Passenger",2023,"random_expansion",,"No US theatrical release found",FALSE
+539,958006,"The Kill Room",2023,"random_expansion","2023-09-28","Verified US theatrical",TRUE
+540,961323,"Nimona",2023,"random_expansion","2023-06-23","Verified US theatrical",TRUE
+541,963765,"Strange Way of Life",2023,"random_expansion","2023-10-04","Verified US theatrical",TRUE
+542,970284,"Shooting Stars",2023,"random_expansion",,"No US theatrical release found",FALSE
+543,972230,"Maybe I Do",2023,"random_expansion","2023-01-27","Verified US theatrical",TRUE
+544,973778,"The End We Start From",2023,"random_expansion","2023-12-08","Verified US theatrical",TRUE
+545,980078,"Winnie the Pooh: Blood and Honey",2023,"random_expansion","2023-02-15","Verified US theatrical",TRUE
+546,988078,"Through My Window: Across the Sea",2023,"random_expansion",,"No US theatrical release found",FALSE
+547,991708,"El Conde",2023,"random_expansion","2023-09-08","Verified US theatrical",TRUE
+548,1003580,"Legion of Super-Heroes",2023,"random_expansion",,"No US theatrical release found",FALSE
+549,1006947,"Suitable Flesh",2023,"random_expansion","2023-10-27","Verified US theatrical",TRUE
+550,1008042,"Talk to Me",2023,"random_expansion","2023-07-28","Verified US theatrical",TRUE
+551,1010581,"My Fault",2023,"random_expansion",,"No US theatrical release found",FALSE
+552,1010639,"The Sweet East",2023,"random_expansion","2023-12-01","Verified US theatrical",TRUE
+553,1020910,"Influencer",2023,"random_expansion",,"No US theatrical release found",FALSE
+554,1023845,"Silver and the Book of Dreams",2023,"random_expansion",,"No US theatrical release found",FALSE
+555,1024773,"It Lives Inside",2023,"random_expansion","2023-09-22","Verified US theatrical",TRUE
+556,1040148,"Ruby Gillman, Teenage Kraken",2023,"random_expansion","2023-06-30","Verified US theatrical",TRUE
+557,1056380,"The Coffee Table",2023,"random_expansion","2024-04-19","Verified US theatrical",FALSE
+558,1067950,"Girl You Know It's True",2023,"random_expansion","2024-08-09","Verified US theatrical",FALSE
+559,1075334,"The Girl Who Escaped: The Kara Robinson Story",2023,"random_expansion",,"No US theatrical release found",FALSE
+560,1076364,"Carl's Date",2023,"random_expansion","2023-06-16","Verified US theatrical",TRUE
+561,1081662,"Appendage",2023,"random_expansion",,"No US theatrical release found",FALSE
+562,1083862,"Resident Evil: Death Island",2023,"random_expansion",,"No US theatrical release found",FALSE
+563,1139087,"Once Upon a Studio",2023,"random_expansion","2023-09-24","Verified US theatrical",TRUE
+564,1149947,"To End All War: Oppenheimer & the Atomic Bomb",2023,"random_expansion",,"No US theatrical release found",FALSE
+565,1151534,"Nowhere",2023,"random_expansion",,"No US theatrical release found",FALSE
+566,1153470,"The Last Spark of Hope",2023,"random_expansion",,"No US theatrical release found",FALSE
+567,1163258,"12th Fail",2023,"random_expansion","2023-10-27","Verified US theatrical",TRUE
+568,365177,"Borderlands",2024,"random_expansion","2024-08-09","Verified US theatrical",TRUE
+569,558449,"Gladiator II",2024,"random_expansion","2024-11-22","Verified US theatrical",TRUE
+570,634492,"Madame Web",2024,"random_expansion","2024-02-14","Verified US theatrical",TRUE
+571,645757,"That Christmas",2024,"random_expansion","2024-11-27","Verified US theatrical",TRUE
+572,646683,"The Exorcism",2024,"random_expansion","2024-06-21","Verified US theatrical",TRUE
+573,661539,"A Complete Unknown",2024,"random_expansion","2024-12-25","Verified US theatrical",TRUE
+574,698687,"Transformers One",2024,"random_expansion","2024-09-20","Verified US theatrical",TRUE
+575,726139,"Project Silence",2024,"random_expansion","2024-07-12","Verified US theatrical",TRUE
+576,728949,"Nightbitch",2024,"random_expansion","2024-12-06","Verified US theatrical",TRUE
+577,748783,"The Garfield Movie",2024,"random_expansion","2024-05-24","Verified US theatrical",TRUE
+578,762441,"A Quiet Place: Day One",2024,"random_expansion","2024-06-28","Verified US theatrical",TRUE
+579,799766,"Better Man",2024,"random_expansion","2024-12-25","Verified US theatrical",TRUE
+580,823491,"Out of Darkness",2024,"random_expansion","2024-02-09","Verified US theatrical",TRUE
+581,827931,"Time Cut",2024,"random_expansion",,"No US theatrical release found",FALSE
+582,831395,"Tuesday",2024,"random_expansion","2024-06-07","Verified US theatrical",TRUE
+583,835113,"Woman of the Hour",2024,"random_expansion","2024-10-11","Verified US theatrical",TRUE
+584,840889,"Stopmotion",2024,"random_expansion","2024-02-23","Verified US theatrical",TRUE
+585,844185,"Unfrosted",2024,"random_expansion",,"No US theatrical release found",FALSE
+586,852247,"Problemista",2024,"random_expansion","2024-03-01","Verified US theatrical",TRUE
+587,882059,"Boy Kills World",2024,"random_expansion","2024-04-26","Verified US theatrical",TRUE
+588,895959,"Float",2024,"random_expansion","2024-02-09","Verified US theatrical",TRUE
+589,932086,"Horizon: An American Saga - Chapter 1",2024,"random_expansion","2024-06-28","Verified US theatrical",TRUE
+590,939243,"Sonic the Hedgehog 3",2024,"random_expansion","2024-12-20","Verified US theatrical",TRUE
+591,957452,"The Crow",2024,"random_expansion","2024-08-23","Verified US theatrical",TRUE
+592,1001274,"Night Call",2024,"random_expansion","2025-01-17","Verified US theatrical",FALSE
+593,1001311,"Under Paris",2024,"random_expansion",,"No US theatrical release found",FALSE
+594,1007826,"The Underdoggs",2024,"random_expansion",,"No US theatrical release found",FALSE
+595,1011082,"The Greatest Hits",2024,"random_expansion","2024-04-05","Verified US theatrical",TRUE
+596,1014661,"House of Spoils",2024,"random_expansion",,"No US theatrical release found",FALSE
+597,1017633,"How to Date Billy Walsh",2024,"random_expansion",,"No US theatrical release found",FALSE
+598,1033462,"Bureau 749",2024,"random_expansion",,"No US theatrical release found",FALSE
+599,1034541,"Terrifier 3",2024,"random_expansion","2024-10-11","Verified US theatrical",TRUE
+600,1038263,"Maria",2024,"random_expansion","2024-11-27","Verified US theatrical",TRUE
+601,1048241,"My Spy The Eternal City",2024,"random_expansion",,"No US theatrical release found",FALSE
+602,1051896,"Arcadian",2024,"random_expansion","2024-04-12","Verified US theatrical",TRUE
+603,1059064,"The Instigators",2024,"random_expansion","2024-08-02","Verified US theatrical",TRUE
+604,1062215,"Afraid",2024,"random_expansion","2024-08-30","Verified US theatrical",TRUE
+605,1064307,"Spermageddon",2024,"random_expansion","2026-01-02","Verified US theatrical",FALSE
+606,1088096,"Goodrich",2024,"random_expansion","2024-10-18","Verified US theatrical",TRUE
+607,1088514,"The Room Next Door",2024,"random_expansion","2024-12-20","Verified US theatrical",TRUE
+608,1090874,"Mea Culpa",2024,"random_expansion",,"No US theatrical release found",FALSE
+609,1091181,"Family Pack",2024,"random_expansion",,"No US theatrical release found",FALSE
+610,1093231,"Mother of the Bride",2024,"random_expansion",,"No US theatrical release found",FALSE
+611,1098378,"Your Monster",2024,"random_expansion","2024-10-25","Verified US theatrical",TRUE
+612,1100099,"We Live in Time",2024,"random_expansion","2024-10-11","Verified US theatrical",TRUE
+613,1101448,"Unstoppable",2024,"random_expansion","2024-12-06","Verified US theatrical",TRUE
+614,1102938,"Jim's Story",2024,"random_expansion",,"No US theatrical release found",FALSE
+615,1108566,"Killer Heat",2024,"random_expansion",,"No US theatrical release found",FALSE
+616,1112466,"The Balconettes",2024,"random_expansion","2025-08-22","Verified US theatrical",FALSE
+617,1127166,"The Tearsmith",2024,"random_expansion",,"No US theatrical release found",FALSE
+618,1130402,"Not Without My Shrink",2024,"random_expansion",,"No US theatrical release found",FALSE
+619,1142518,"Freedom",2024,"random_expansion",,"No US theatrical release found",FALSE
+620,1155058,"Watchmen: Chapter I",2024,"random_expansion",,"No US theatrical release found",FALSE
+621,1160956,"Panda Plan",2024,"random_expansion",,"No US theatrical release found",FALSE
+622,1171634,"When Fall Is Coming",2024,"random_expansion",,"No US theatrical release found",FALSE
+623,1182387,"Armor",2024,"random_expansion","2024-11-22","Verified US theatrical",TRUE
+624,1184918,"The Wild Robot",2024,"random_expansion","2024-09-27","Verified US theatrical",TRUE
+625,1187417,"Rumours",2024,"random_expansion","2024-10-18","Verified US theatrical",TRUE
+626,1192209,"Noah's Ark",2024,"random_expansion",,"No US theatrical release found",FALSE
+627,1196470,"Survive",2024,"random_expansion","2025-01-10","Verified US theatrical",FALSE
+628,1207898,"The Jack in the Box Rises",2024,"random_expansion",,"No US theatrical release found",FALSE
+629,1212073,"Sixty Minutes",2024,"random_expansion",,"No US theatrical release found",FALSE
+630,1226578,"Longlegs",2024,"random_expansion","2024-07-12","Verified US theatrical",TRUE
+631,1230393,"Monsters 103 Mercies Dragon Damnation",2024,"random_expansion",,"No US theatrical release found",FALSE
+632,1241320,"Kingdom: Return of the Great General",2024,"random_expansion",,"No US theatrical release found",FALSE
+633,1262983,"MadS",2024,"random_expansion",,"No US theatrical release found",FALSE
+634,1299652,"Watchmen: Chapter II",2024,"random_expansion",,"No US theatrical release found",FALSE
+635,257094,"Holland",2025,"random_expansion",,"No US theatrical release found",FALSE
+636,507244,"Afterburn",2025,"random_expansion","2025-09-19","Verified US theatrical",TRUE
+637,668489,"Havoc",2025,"random_expansion",,"No US theatrical release found",FALSE
+638,757725,"Shadow Force",2025,"random_expansion","2025-05-09","Verified US theatrical",TRUE
+639,777443,"The Electric State",2025,"random_expansion",,"No US theatrical release found",FALSE
+640,784524,"Magazine Dreams",2025,"random_expansion","2025-03-21","Verified US theatrical",TRUE
+641,804862,"Bring Them Down",2025,"random_expansion","2025-02-07","Verified US theatrical",TRUE
+642,878608,"Resurrection",2025,"random_expansion","2025-12-12","Verified US theatrical",TRUE
+643,891584,"The History of Sound",2025,"random_expansion","2025-09-12","Verified US theatrical",TRUE
+644,926606,"The Home",2025,"random_expansion","2025-07-25","Verified US theatrical",TRUE
+645,979660,"Freaky Tales",2025,"random_expansion","2025-04-04","Verified US theatrical",TRUE
+646,982843,"The Great Flood",2025,"random_expansion",,"No US theatrical release found",FALSE
+647,991494,"The SpongeBob Movie: Search for SquarePants",2025,"random_expansion","2025-12-19","Verified US theatrical",TRUE
+648,999243,"Hell of a Summer",2025,"random_expansion","2025-04-04","Verified US theatrical",TRUE
+649,1043197,"Dust Bunny",2025,"random_expansion","2025-12-12","Verified US theatrical",TRUE
+650,1072699,"Inside Furioza",2025,"random_expansion",,"No US theatrical release found",FALSE
+651,1075456,"O'Dessa",2025,"random_expansion",,"No US theatrical release found",FALSE
+652,1083420,"Adulthood",2025,"random_expansion","2025-09-19","Verified US theatrical",TRUE
+653,1088166,"Relay",2025,"random_expansion","2025-08-22","Verified US theatrical",TRUE
+654,1093237,"Hurry Up Tomorrow",2025,"random_expansion","2025-05-16","Verified US theatrical",TRUE
+655,1096642,"The Ties That Bind Us",2025,"random_expansion",,"No US theatrical release found",FALSE
+656,1118848,"The Quiet Son",2025,"random_expansion",,"No US theatrical release found",FALSE
+657,1119090,"I Am Frankelda",2025,"random_expansion","2026-06-12","Verified US theatrical",FALSE
+658,1122099,"The Ballad of Wallis Island",2025,"random_expansion","2025-03-28","Verified US theatrical",TRUE
+659,1124620,"The Monkey",2025,"random_expansion","2025-02-21","Verified US theatrical",TRUE
+660,1134463,"Dreams",2025,"random_expansion","2026-02-27","Verified US theatrical",FALSE
+661,1149504,"Honey Don't!",2025,"random_expansion","2025-08-22","Verified US theatrical",TRUE
+662,1203329,"The Witcher: Sirens of the Deep",2025,"random_expansion",,"No US theatrical release found",FALSE
+663,1206008,"Ella McCay",2025,"random_expansion","2025-12-12","Verified US theatrical",TRUE
+664,1235304,"Colours of Time",2025,"random_expansion","2026-08-21","Verified US theatrical",FALSE
+665,1239193,"Deep Cover",2025,"random_expansion",,"No US theatrical release found",FALSE
+666,1242898,"Predator: Badlands",2025,"random_expansion","2025-11-07","Verified US theatrical",TRUE
+667,1244953,"Trust",2025,"random_expansion","2025-08-22","Verified US theatrical",TRUE
+668,1249213,"Drop",2025,"random_expansion","2025-04-11","Verified US theatrical",TRUE
+669,1254786,"The Life List",2025,"random_expansion",,"No US theatrical release found",FALSE
+670,1255775,"Merv",2025,"random_expansion",,"No US theatrical release found",FALSE
+671,1258151,"Kraken",2025,"random_expansion",,"No US theatrical release found",FALSE
+672,1261501,"Ad Vitam",2025,"random_expansion",,"No US theatrical release found",FALSE
+673,1267905,"The Roses",2025,"random_expansion","2025-08-29","Verified US theatrical",TRUE
+674,1269644,"Amrum",2025,"random_expansion","2026-04-17","Verified US theatrical",FALSE
+675,1272149,"Bridget Jones: Mad About the Boy",2025,"random_expansion",,"No US theatrical release found",FALSE
+676,1277882,"Out of Love",2025,"random_expansion",,"No US theatrical release found",FALSE
+677,1278950,"The Ritual",2025,"random_expansion","2025-04-18","Verified US theatrical",TRUE
+678,1280450,"Stolen Girl",2025,"random_expansion","2025-09-26","Verified US theatrical",TRUE
+679,1287141,"Pillion",2025,"random_expansion","2026-02-06","Verified US theatrical",FALSE
+680,1291712,"The Tasters",2025,"random_expansion",,"No US theatrical release found",FALSE
+681,1303613,"Deaf",2025,"random_expansion",,"No US theatrical release found",FALSE
+682,1310830,"Fuori",2025,"random_expansion",,"No US theatrical release found",FALSE
+683,1312946,"The Map That Leads to You",2025,"random_expansion",,"No US theatrical release found",FALSE
+684,1313144,"The Piano Accident",2025,"random_expansion",,"No US theatrical release found",FALSE
+685,1323784,"Bad Influence",2025,"random_expansion",,"No US theatrical release found",FALSE
+686,1325678,"Sarah's Oil",2025,"random_expansion","2025-11-07","Verified US theatrical",TRUE
+687,1357305,"Detective Chinatown 1900",2025,"random_expansion","2025-01-29","Verified US theatrical",TRUE
+688,1364608,"Anemone",2025,"random_expansion","2025-10-03","Verified US theatrical",TRUE
+689,1371151,"Off the Grid",2025,"random_expansion","2025-06-27","Verified US theatrical",TRUE
+690,1371202,"iHostage",2025,"random_expansion",,"No US theatrical release found",FALSE
+691,1374534,"Almost Cops",2025,"random_expansion",,"No US theatrical release found",FALSE
+692,1386877,"I Am the End of the World",2025,"random_expansion",,"No US theatrical release found",FALSE
+693,1387382,"Hunting Season",2025,"random_expansion","2025-12-05","Verified US theatrical",TRUE
+694,1408208,"Exit 8",2025,"random_expansion","2026-04-10","Verified US theatrical",FALSE
+695,1425045,"Brick",2025,"random_expansion",,"No US theatrical release found",FALSE
+696,1425122,"A Very Jonas Christmas Movie",2025,"random_expansion",,"No US theatrical release found",FALSE
+697,1433339,"Three Goodbyes",2025,"random_expansion",,"No US theatrical release found",FALSE
+698,1441563,"My Secret Santa",2025,"random_expansion",,"No US theatrical release found",FALSE
+699,1443576,"Sundays",2025,"random_expansion",,"No US theatrical release found",FALSE
+700,1517772,"Unknown Number: The High School Catfish",2025,"random_expansion",,"No US theatrical release found",FALSE

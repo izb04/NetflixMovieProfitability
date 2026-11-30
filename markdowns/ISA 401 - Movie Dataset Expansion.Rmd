@@ -1306,3 +1306,850 @@ analysis_253_updated |>
 
 ```
 
+```{r}
+
+# Add existing theatrical validation to the 700-movie master
+
+master <- read.csv(
+  "data/processed/movie_master_700.csv"
+)
+
+analysis <- read.csv(
+  "data/processed/movie_analysis_253.csv"
+)
+
+# Take available theatrical information from the 253 movies
+theatrical_updates <- analysis |>
+  select(
+    tmdb_id,
+    us_theatrical_date,
+    us_theatrical_verified
+  )
+
+# Match information to the full 700-movie master
+master_updated <- master |>
+  left_join(
+    theatrical_updates,
+    by = "tmdb_id"
+  )
+
+# Validate the updated master
+stopifnot(
+  nrow(master_updated) == 700,
+  !anyDuplicated(master_updated$movie_id),
+  !anyDuplicated(master_updated$tmdb_id)
+)
+
+# Review the results before saving
+master_updated |>
+  summarise(
+    total_movies = n(),
+    dates_available = sum(
+      !is.na(us_theatrical_date) &
+        us_theatrical_date != ""
+    ),
+    verified_theatrical = sum(
+      us_theatrical_verified == TRUE,
+      na.rm = TRUE
+    )
+  )
+
+```
+
+```{r}
+
+# Confirm original movie IDs are unchanged
+stopifnot(
+  nrow(master_updated) == 700,
+  identical(master_updated$movie_id, master$movie_id),
+  identical(master_updated$tmdb_id, master$tmdb_id)
+)
+
+# Save the updated master dataset
+write.csv(
+  master_updated,
+  "data/processed/movie_master_700.csv",
+  row.names = FALSE,
+  na = ""
+)
+
+# Read the file again to confirm the changes
+saved_master <- read.csv(
+  "data/processed/movie_master_700.csv",
+  stringsAsFactors = FALSE
+)
+
+# Verify the saved data
+data.frame(
+  total_movies = nrow(saved_master),
+  dates_available = sum(
+    !is.na(saved_master$us_theatrical_date) &
+      saved_master$us_theatrical_date != ""
+  ),
+  verified_theatrical = sum(
+    saved_master$us_theatrical_verified == TRUE,
+    na.rm = TRUE
+  )
+)
+
+file.exists("data/processed/movie_master_700.csv")
+
+```
+```{r}
+
+# Identify movies without a recorded U.S. theatrical release date
+
+movies_needing_dates <- master_updated |>
+  filter(
+    is.na(us_theatrical_date) |
+      us_theatrical_date == ""
+  ) |>
+  select(
+    movie_id,
+    tmdb_id,
+    title,
+    release_year
+  )
+
+# Confirm the number needing investigation
+nrow(movies_needing_dates)
+
+# Check how many are from each year
+movies_needing_dates |>
+  count(release_year)
+
+# Preview the first 10 movies
+head(movies_needing_dates, 10)
+
+# Save the list for reproducibility
+write.csv(
+  movies_needing_dates,
+  "data/raw/movies_needing_theatrical_dates.csv",
+  row.names = FALSE
+)
+
+file.exists("data/raw/movies_needing_theatrical_dates.csv")
+
+```
+```{r}
+
+# Retrieve U.S. theatrical release information from TMDb
+# Type 2 = limited theatrical, type 3 = theatrical
+
+get_theatrical_release <- function(tmdb_id) {
+
+  response <- httr2::request(
+    paste0(
+      "https://api.themoviedb.org/3/movie/",
+      tmdb_id,
+      "/release_dates"
+    )
+  ) |>
+    httr2::req_auth_bearer_token(Sys.getenv("TMDB_TOKEN")) |>
+    httr2::req_retry(max_tries = 3) |>
+    httr2::req_perform()
+
+  data <- httr2::resp_body_json(
+    response,
+    simplifyVector = FALSE
+  )
+
+  us <- purrr::keep(
+    data$results,
+    function(x) identical(x$iso_3166_1, "US")
+  )
+
+  if (length(us) == 0) {
+    return(list(date = NA_character_,
+                status = "No US theatrical release found"))
+  }
+
+  theatrical <- purrr::keep(
+    us[[1]]$release_dates,
+    function(x) x$type %in% c(2, 3)
+  )
+
+  if (length(theatrical) == 0) {
+    return(list(date = NA_character_,
+                status = "No US theatrical release found"))
+  }
+
+  dates <- purrr::map_chr(
+    theatrical,
+    function(x) substr(x$release_date, 1, 10)
+  )
+
+  list(
+    date = as.character(min(as.Date(dates))),
+    status = "Verified US theatrical"
+  )
+}
+
+# Process only the first 50 movies
+first_batch <- movies_needing_dates |>
+  slice_head(n = 50)
+
+# Retrieve release dates for this batch
+batch_results <- purrr::map(
+  first_batch$tmdb_id,
+  get_theatrical_release
+)
+
+# Attach the results
+first_batch$us_theatrical_date <- purrr::map_chr(
+  batch_results,
+  "date"
+)
+
+first_batch$theatrical_status <- purrr::map_chr(
+  batch_results,
+  "status"
+)
+
+# Save the results
+write.csv(
+  first_batch,
+  "data/raw/theatrical_dates_batch_01.csv",
+  row.names = FALSE
+)
+
+# Summarize the results
+first_batch |>
+  count(theatrical_status)
+
+# Verify file was saved
+file.exists("data/raw/theatrical_dates_batch_01.csv")
+
+```
+
+```{r}
+
+# Complete theatrical release checks for all 461 movies
+# Reuse the first 50 results instead of requesting them again
+
+# Load the first completed batch
+first_50 <- read.csv(
+  "data/raw/theatrical_dates_batch_01.csv",
+  stringsAsFactors = FALSE
+)
+
+# Identify the remaining movies
+remaining_movies <- movies_needing_dates |>
+  filter(!tmdb_id %in% first_50$tmdb_id)
+
+# Verify the remaining count
+stopifnot(
+  nrow(first_50) == 50,
+  nrow(remaining_movies) == 411
+)
+
+# Create a safe function so one API error
+# does not stop the entire collection
+safe_get_release <- purrr::possibly(
+  get_theatrical_release,
+  otherwise = list(
+    date = NA_character_,
+    status = "API error - retry needed"
+  )
+)
+
+# Retrieve theatrical information for all 411 movies
+remaining_results <- purrr::map(
+  remaining_movies$tmdb_id,
+  safe_get_release
+)
+
+# Attach release dates and verification statuses
+remaining_movies$us_theatrical_date <- purrr::map_chr(
+  remaining_results,
+  "date"
+)
+
+remaining_movies$theatrical_status <- purrr::map_chr(
+  remaining_results,
+  "status"
+)
+
+# Combine all 461 records
+all_theatrical_results <- dplyr::bind_rows(
+  first_50,
+  remaining_movies
+) |>
+  arrange(movie_id)
+
+# Validate movie counts and unique identifiers
+stopifnot(
+  nrow(all_theatrical_results) == 461,
+  !anyDuplicated(all_theatrical_results$movie_id),
+  !anyDuplicated(all_theatrical_results$tmdb_id)
+)
+
+# Save the complete results
+write.csv(
+  all_theatrical_results,
+  "data/raw/all_theatrical_results_461.csv",
+  row.names = FALSE,
+  na = ""
+)
+
+# Summarize the results
+all_theatrical_results |>
+  count(theatrical_status)
+
+# Verify the file exists
+file.exists("data/raw/all_theatrical_results_461.csv")
+
+```
+
+```{r}
+
+# Combine all collected U.S. theatrical release information
+
+# Start from the original master file
+master_700 <- read.csv(
+  "data/processed/movie_master_700.csv",
+  stringsAsFactors = FALSE
+)
+
+# Previously collected release dates
+existing_dates <- read.csv(
+  "data/processed/movie_analysis_253.csv",
+  stringsAsFactors = FALSE
+) |>
+  select(tmdb_id, us_theatrical_date)
+
+# Newly checked 461 movies
+new_dates <- read.csv(
+  "data/raw/all_theatrical_results_461.csv",
+  stringsAsFactors = FALSE
+) |>
+  select(tmdb_id, us_theatrical_date, theatrical_status)
+
+# Combine the existing and newly collected records
+release_records <- bind_rows(
+  existing_dates,
+  new_dates |>
+    select(tmdb_id, us_theatrical_date)
+) |>
+  distinct(tmdb_id, .keep_all = TRUE)
+
+# Remove any old theatrical columns before joining
+master_700_updated <- master_700 |>
+  select(
+    -any_of(c(
+      "us_theatrical_date",
+      "theatrical_status",
+      "us_theatrical_verified"
+    ))
+  ) |>
+  left_join(release_records, by = "tmdb_id") |>
+  mutate(
+    us_theatrical_date = na_if(
+      as.character(us_theatrical_date), ""
+    ),
+    theatrical_status = if_else(
+      !is.na(us_theatrical_date),
+      "Verified US theatrical",
+      "No US theatrical release found"
+    ),
+    us_theatrical_verified =
+      !is.na(us_theatrical_date) &
+      substr(us_theatrical_date, 1, 4) ==
+        as.character(release_year)
+  )
+
+# Validate row counts and identifiers
+stopifnot(
+  nrow(master_700_updated) == 700,
+  !anyDuplicated(master_700_updated$movie_id),
+  !anyDuplicated(master_700_updated$tmdb_id)
+)
+
+# Display results before saving
+master_700_updated |>
+  summarise(
+    total_movies = n(),
+    dates_available = sum(!is.na(us_theatrical_date)),
+    verified_correct_year = sum(us_theatrical_verified),
+    no_theatrical_date = sum(is.na(us_theatrical_date))
+  )
+
+```
+
+```{r}
+
+# Validate IDs and movie information before saving
+stopifnot(
+  nrow(master_700_updated) == 700,
+  identical(master_700_updated$movie_id, master_700$movie_id),
+  identical(master_700_updated$tmdb_id, master_700$tmdb_id),
+  identical(master_700_updated$title, master_700$title),
+  sum(!is.na(master_700_updated$us_theatrical_date)) == 468,
+  sum(master_700_updated$us_theatrical_verified) == 420
+)
+
+# Save updated master file
+write.csv(
+  master_700_updated,
+  "data/processed/movie_master_700.csv",
+  row.names = FALSE,
+  na = ""
+)
+
+# Reload to verify saved values
+saved_master_700 <- read.csv(
+  "data/processed/movie_master_700.csv",
+  stringsAsFactors = FALSE
+)
+
+# Confirm saved results
+data.frame(
+  total_movies = nrow(saved_master_700),
+  dates_available = sum(!is.na(saved_master_700$us_theatrical_date)),
+  verified_correct_year = sum(saved_master_700$us_theatrical_verified),
+  missing_dates = sum(is.na(saved_master_700$us_theatrical_date))
+)
+
+```
+```{r}
+
+# Load the updated master and TMDb datasets
+master <- read.csv(
+  "data/processed/movie_master_700.csv",
+  stringsAsFactors = FALSE
+)
+
+tmdb <- read.csv(
+  "data/processed/movie_tmdb_700.csv",
+  stringsAsFactors = FALSE
+)
+
+# Extract theatrical information from master
+release_updates <- master |>
+  select(
+    tmdb_id,
+    us_theatrical_date,
+    theatrical_status,
+    us_theatrical_verified
+  )
+
+# Update TMDb dataset without changing financial or title data
+tmdb_updated <- tmdb |>
+  select(
+    -any_of(c(
+      "us_theatrical_date",
+      "theatrical_status",
+      "us_theatrical_verified",
+      "theatrical_year_matches"
+    ))
+  ) |>
+  left_join(release_updates, by = "tmdb_id") |>
+  mutate(
+    theatrical_year_matches = us_theatrical_verified
+  ) |>
+  arrange(movie_id)
+
+# Validate that existing data is preserved
+stopifnot(
+  nrow(tmdb_updated) == 700,
+  !anyDuplicated(tmdb_updated$movie_id),
+  !anyDuplicated(tmdb_updated$tmdb_id),
+  isTRUE(all.equal(
+    tmdb_updated$budget,
+    tmdb$budget
+  )),
+  isTRUE(all.equal(
+    tmdb_updated$reported_revenue,
+    tmdb$reported_revenue
+  )),
+  identical(tmdb_updated$tmdb_title, tmdb$tmdb_title),
+  identical(tmdb_updated$original_title, tmdb$original_title),
+  identical(tmdb_updated$financial_source, tmdb$financial_source)
+)
+
+# Check theatrical data before saving
+tmdb_updated |>
+  summarise(
+    total_movies = n(),
+    dates_available = sum(
+      !is.na(us_theatrical_date) &
+      us_theatrical_date != ""
+    ),
+    verified_correct_year = sum(us_theatrical_verified),
+    missing_dates = sum(
+      is.na(us_theatrical_date) |
+      us_theatrical_date == ""
+    )
+  )
+
+```
+
+```{r}
+
+# Save the updated TMDb dataset
+write.csv(
+  tmdb_updated,
+  "data/processed/movie_tmdb_700.csv",
+  row.names = FALSE,
+  na = ""
+)
+
+# Reload the saved file
+saved_tmdb <- read.csv(
+  "data/processed/movie_tmdb_700.csv",
+  stringsAsFactors = FALSE
+)
+
+# Verify the saved data
+data.frame(
+  total_movies = nrow(saved_tmdb),
+
+  dates_available = sum(
+    !is.na(saved_tmdb$us_theatrical_date) &
+      saved_tmdb$us_theatrical_date != ""
+  ),
+
+  verified_theatrical = sum(
+    saved_tmdb$us_theatrical_verified == TRUE,
+    na.rm = TRUE
+  ),
+
+  missing_dates = sum(
+    is.na(saved_tmdb$us_theatrical_date) |
+      saved_tmdb$us_theatrical_date == ""
+  ),
+
+  missing_titles = sum(
+    is.na(saved_tmdb$tmdb_title) |
+      saved_tmdb$tmdb_title == ""
+  ),
+
+  missing_original_titles = sum(
+    is.na(saved_tmdb$original_title) |
+      saved_tmdb$original_title == ""
+  ),
+
+  missing_financial_sources = sum(
+    is.na(saved_tmdb$financial_source) |
+      saved_tmdb$financial_source == ""
+  )
+)
+
+```
+
+```{r}
+
+# Load the latest versions of both datasets
+analysis_253 <- read.csv(
+  "data/processed/movie_analysis_253.csv",
+  stringsAsFactors = FALSE
+)
+
+master_700 <- read.csv(
+  "data/processed/movie_master_700.csv",
+  stringsAsFactors = FALSE
+)
+
+# Get the corrected theatrical information
+release_updates <- master_700 |>
+  select(
+    tmdb_id,
+    us_theatrical_date,
+    theatrical_status,
+    us_theatrical_verified
+  )
+
+# Synchronize the 253-movie analysis dataset
+analysis_253_updated <- analysis_253 |>
+  select(
+    -any_of(c(
+      "us_theatrical_date",
+      "theatrical_status",
+      "us_theatrical_verified",
+      "theatrical_year_matches"
+    ))
+  ) |>
+  left_join(
+    release_updates,
+    by = "tmdb_id"
+  ) |>
+  mutate(
+    theatrical_year_matches = us_theatrical_verified
+  ) |>
+  arrange(movie_id)
+
+# Verify the existing records were preserved
+stopifnot(
+  nrow(analysis_253_updated) == 253,
+  !anyDuplicated(analysis_253_updated$movie_id),
+  !anyDuplicated(analysis_253_updated$tmdb_id),
+  identical(
+    analysis_253_updated$movie_id,
+    analysis_253$movie_id
+  ),
+  isTRUE(all.equal(
+    analysis_253_updated$budget,
+    analysis_253$budget
+  )),
+  isTRUE(all.equal(
+    analysis_253_updated$reported_revenue,
+    analysis_253$reported_revenue
+  )),
+  identical(
+    analysis_253_updated$tmdb_title,
+    analysis_253$tmdb_title
+  ),
+  identical(
+    analysis_253_updated$original_title,
+    analysis_253$original_title
+  )
+)
+
+# Review validation before saving
+analysis_253_updated |>
+  summarise(
+    total_movies = n(),
+    dates_available = sum(
+      !is.na(us_theatrical_date) &
+        us_theatrical_date != ""
+    ),
+    verified_theatrical = sum(
+      us_theatrical_verified == TRUE,
+      na.rm = TRUE
+    ),
+    missing_dates = sum(
+      is.na(us_theatrical_date) |
+        us_theatrical_date == ""
+    )
+  )
+
+```
+```{r}
+
+# Save the synchronized 253-movie dataset
+write.csv(
+  analysis_253_updated,
+  "data/processed/movie_analysis_253.csv",
+  row.names = FALSE,
+  na = ""
+)
+
+# Reload the saved CSV to verify
+saved_analysis <- read.csv(
+  "data/processed/movie_analysis_253.csv",
+  stringsAsFactors = FALSE
+)
+
+# Validate all important fields
+stopifnot(
+  nrow(saved_analysis) == 253,
+  !anyDuplicated(saved_analysis$movie_id),
+  !anyDuplicated(saved_analysis$tmdb_id),
+  sum(saved_analysis$us_theatrical_verified == TRUE,
+      na.rm = TRUE) == 222
+)
+
+# Confirm titles, financial sources, and theatrical data
+data.frame(
+  total_movies = nrow(saved_analysis),
+  verified_theatrical = sum(
+    saved_analysis$us_theatrical_verified == TRUE,
+    na.rm = TRUE
+  ),
+  missing_tmdb_titles = sum(
+    is.na(saved_analysis$tmdb_title) |
+      saved_analysis$tmdb_title == ""
+  ),
+  missing_original_titles = sum(
+    is.na(saved_analysis$original_title) |
+      saved_analysis$original_title == ""
+  ),
+  missing_financial_sources = sum(
+    is.na(saved_analysis$financial_source) |
+      saved_analysis$financial_source == ""
+  ),
+  missing_theatrical_dates = sum(
+    is.na(saved_analysis$us_theatrical_date) |
+      saved_analysis$us_theatrical_date == ""
+  )
+)
+
+```
+```{r}
+
+# Load the current 253-movie dataset
+analysis <- read.csv(
+  "data/processed/movie_analysis_253.csv",
+  stringsAsFactors = FALSE
+)
+
+# Load previously verified TMDb titles
+title_updates <- read.csv(
+  "data/raw/tmdb_title_updates_680.csv",
+  stringsAsFactors = FALSE
+)
+
+# Load the original 20-movie TMDb data
+pilot_tmdb <- read.csv(
+  "data/processed/movie_tmdb.csv",
+  stringsAsFactors = FALSE
+)
+
+# Combine verified title information
+all_titles <- bind_rows(
+  pilot_tmdb |>
+    select(tmdb_id, tmdb_title, original_title),
+  title_updates |>
+    select(tmdb_id, tmdb_title, original_title)
+) |>
+  distinct(tmdb_id, .keep_all = TRUE)
+
+# Restore titles using TMDb IDs
+analysis_fixed <- analysis |>
+  select(-any_of(c(
+    "tmdb_title",
+    "original_title",
+    "financial_source"
+  ))) |>
+  left_join(all_titles, by = "tmdb_id") |>
+  mutate(
+    financial_source = "TMDb API"
+  ) |>
+  arrange(movie_id)
+
+# Verify no movies or financial figures were changed
+stopifnot(
+  nrow(analysis_fixed) == 253,
+  !anyDuplicated(analysis_fixed$movie_id),
+  identical(analysis_fixed$movie_id, analysis$movie_id),
+  isTRUE(all.equal(analysis_fixed$budget, analysis$budget)),
+  isTRUE(all.equal(
+    analysis_fixed$reported_revenue,
+    analysis$reported_revenue
+  )),
+  sum(analysis_fixed$us_theatrical_verified) == 222
+)
+
+# Check restored information
+analysis_fixed |>
+  summarise(
+    total_movies = n(),
+    verified_theatrical = sum(us_theatrical_verified),
+    missing_tmdb_titles = sum(is.na(tmdb_title) | tmdb_title == ""),
+    missing_original_titles = sum(is.na(original_title) | original_title == ""),
+    missing_financial_sources = sum(is.na(financial_source) | financial_source == "")
+  )
+
+```
+```{r}
+
+# Save the corrected analysis dataset
+write.csv(
+  analysis_fixed,
+  "data/processed/movie_analysis_253.csv",
+  row.names = FALSE,
+  na = ""
+)
+
+# Reload the file to confirm changes were saved
+saved_analysis <- read.csv(
+  "data/processed/movie_analysis_253.csv",
+  stringsAsFactors = FALSE
+)
+
+# Check the saved file
+stopifnot(
+  nrow(saved_analysis) == 253,
+  !anyDuplicated(saved_analysis$movie_id),
+  !anyDuplicated(saved_analysis$tmdb_id),
+  sum(saved_analysis$us_theatrical_verified == TRUE,
+      na.rm = TRUE) == 222
+)
+
+# Display final validation
+saved_analysis |>
+  summarise(
+    total_movies = n(),
+    verified_theatrical = sum(
+      us_theatrical_verified == TRUE,
+      na.rm = TRUE
+    ),
+    missing_tmdb_titles = sum(
+      is.na(tmdb_title) | tmdb_title == ""
+    ),
+    missing_original_titles = sum(
+      is.na(original_title) | original_title == ""
+    ),
+    missing_financial_sources = sum(
+      is.na(financial_source) | financial_source == ""
+    ),
+    missing_theatrical_dates = sum(
+      is.na(us_theatrical_date) |
+      us_theatrical_date == ""
+    )
+  )
+
+```
+```{r}
+
+# Load the three final datasets
+master <- read.csv("data/processed/movie_master_700.csv")
+tmdb <- read.csv("data/processed/movie_tmdb_700.csv")
+analysis <- read.csv("data/processed/movie_analysis_253.csv")
+
+# Check unique movie IDs
+stopifnot(
+  nrow(master) == 700,
+  nrow(tmdb) == 700,
+  nrow(analysis) == 253,
+  !anyDuplicated(master$tmdb_id),
+  !anyDuplicated(tmdb$tmdb_id),
+  !anyDuplicated(analysis$tmdb_id)
+)
+
+# Confirm that every analysis movie exists in both larger datasets
+stopifnot(
+  all(analysis$tmdb_id %in% master$tmdb_id),
+  all(analysis$tmdb_id %in% tmdb$tmdb_id)
+)
+
+
+# Compare theatrical information across datasets
+comparison <- analysis |>
+  select(
+    tmdb_id,
+    analysis_date = us_theatrical_date,
+    analysis_verified = us_theatrical_verified
+  ) |>
+  left_join(
+    master |>
+      select(
+        tmdb_id,
+        master_date = us_theatrical_date,
+        master_verified = us_theatrical_verified
+      ),
+    by = "tmdb_id"
+  ) |>
+  mutate(
+    dates_match = coalesce(
+      as.character(analysis_date), ""
+    ) == coalesce(
+      as.character(master_date), ""
+    ),
+    verification_matches =
+      analysis_verified == master_verified
+  )
+
+# Summarize consistency
+comparison |>
+  summarise(
+    movies_checked = n(),
+    date_mismatches = sum(!dates_match),
+    verification_mismatches = sum(
+      !verification_matches,
+      na.rm = TRUE
+    )
+  )
+
+```
+
