@@ -47,15 +47,17 @@ dir.create(raw_dir, showWarnings = FALSE, recursive = TRUE)
 
 ## 1. Read the master list and the IDs
 
-`movie_ids.csv` (Aliya) has the TMDb ID for every movie and a `wikidata_id` column that is
-still empty for the pilot. `movie_master.csv` has the titles and years we use to verify
-matches.
+The movie list is the expanded analysis dataset, `movie_analysis_253.csv` (253 movies with
+complete budget and revenue). It has each movie's `movie_id`, TMDb ID, title, and year.
+`movie_ids.csv` (Aliya) has a `wikidata_id` column that is still empty, so it is only used
+if it ever contains IDs.
 
 ```{r read}
-master <- read_csv("../data/processed/movie_master.csv", show_col_types = FALSE) |>
-  select(movie_id, title, release_year)
+master <- read_csv("../data/processed/movie_analysis_253.csv", show_col_types = FALSE) |>
+  select(movie_id, tmdb_id, title, release_year)
 ids <- read_csv("../data/processed/movie_ids.csv", show_col_types = FALSE) |>
-  select(movie_id, tmdb_id, wikidata_id)
+  select(movie_id, wikidata_id) |>
+  filter(movie_id %in% master$movie_id)
 
 stopifnot(!anyDuplicated(master$movie_id), !anyDuplicated(ids$movie_id))
 
@@ -215,33 +217,90 @@ Wikidata is edited by volunteers, so a blank rating can mean two different thing
 film is **not rated** by the MPA (ratings are voluntary, and many international and small
 releases skip them), or the film **is rated** and Wikidata is simply missing it.
 
-We checked every film without a Wikidata rating on the MPA's own search
-(https://www.filmratings.com/, searching by title and any alternate title). A film that is
-not found there is recorded as `Unrated`. Only films checked by hand are listed here, and
+We checked every film without a usable Wikidata rating (no rating, or conflicting ratings)
+on the MPA's own database (https://www.filmratings.com/, searching by title, with the year
+rated checked against the release year). A film that is not found there is recorded as
+`Unrated`. Some films are rated years before release, so we did not rule out a match
+because of its year rated. Only films checked by hand are listed here, and
 each entry keeps its source and date. When the movie list grows, add new checks to this
 table; films not listed stay `NA` ("not checked"), which is different from `Unrated`.
 
 ```{r manual-checks}
 mpa_checked_on <- "2026-11-30"
 
-manual_checks <- tribble(
-  ~movie_id, ~title,                             ~verified_rating, ~note,
-  5,  "Noryang: Deadly Sea",                     "Unrated",        "No result for 'Noryang' or 'Deadly Sea'",
-  7,  "The Crime is Mine",                       "Unrated",        "No result for 'Crime is Mine' or 'Mon Crime'",
-  13, "Last Straw",                              "Unrated",        "No 2024 film of that title in the database",
-  16, "All of You",                              "R",              "Rated R, certificate 54955, Apple Films Ltd",
-  18, "Kokuho",                                  "Unrated",        "No result",
-  20, "Spinal Tap II: The End Continues",        "R",              "Rated R, certificate 55443, Bleecker Street"
+# Films the MPA database lists with a rating (Wikidata had none, or conflicting values).
+mpa_rated <- tribble(
+  ~movie_id, ~title,                                 ~verified_rating, ~note,
+  16,  "All of You",                                 "R",     "Certificate 54955, Apple Films Ltd",
+  20,  "Spinal Tap II: The End Continues",           "R",     "Certificate 55443, Bleecker Street",
+  148, "The Killer",                                 "R",     "Certificate 55002, Universal (2024 film). A different 2023 film of the same name is also R.",
+  235, "Last Breath",                                "PG-13", "Certificate 55014, Focus Features (2025). Resolves a Wikidata conflict.",
+  290, "Dangerous Animals",                          "R",     "Certificate 55425, IFC Films",
+  323, "Miraculous: Ladybug & Cat Noir, The Movie",  "PG",    "Certificate 54378, Netflix. Resolves a Wikidata conflict.",
+  332, "Asteroid City",                              "PG-13", "Certificate 54002, Focus Features. Resolves a Wikidata conflict.",
+  382, "1992",                                       "R",     "Certificate 54212, Lionsgate. Rated in 2022, two years before the 2024 release year; worth a second look.",
+  444, "The Unbreakable Boy",                        "PG",    "Certificate 53320, Lionsgate. Rated in 2021, well before the 2025 release.",
+  491, "Song Sung Blue",                             "PG-13", "Certificate 55346, Focus Features",
+  528, "Big George Foreman",                         "PG-13", "Certificate 53625, Sony Pictures Worldwide Acquisitions",
+  589, "Horizon: An American Saga - Chapter 1",      "R",     "Certificate 54559, New Line Cinema (listed as 'Horizon: An American Saga')",
+  678, "Stolen Girl",                                "R",     "Certificate 55545, Vertical Entertainment and Voltage Pictures"
+)
+
+# Films that a title search of the MPA database did not find, so we record them as Unrated.
+mpa_unrated <- tribble(
+  ~movie_id, ~title,
+  5,   "Noryang: Deadly Sea",
+  7,   "The Crime is Mine",
+  13,  "Last Straw",
+  18,  "Kokuho",
+  48,  "The Moon",
+  72,  "A Brighter Tomorrow",
+  94,  "MR-9: Do or Die",
+  127, "The Master and Margarita",
+  136, "Saving Bikini Bottom: The Sandy Cheeks Movie",
+  162, "Hundreds of Beavers",
+  192, "Vermiglio",
+  194, "Bramayugam",
+  198, "Shaitaan",
+  202, "In a Violent Nature",
+  204, "The Mouse Trap",
+  211, "Big World",
+  259, "Creation of the Gods II: Demon Force",
+  288, "The Ugly Stepsister",
+  341, "Jawan",
+  357, "Fallen Leaves",
+  358, "Humanist Vampire Seeking Consenting Suicidal Person",
+  359, "Just the Two of Us",
+  366, "20,000 Species of Bees",
+  434, "Escape from the 21st Century",
+  456, "Kantara - A Legend: Chapter 1",
+  472, "Saiyaara",
+  490, "Late Shift",
+  502, "Mavka: The Forest Song",
+  509, "Adipurush",
+  525, "Pathaan",
+  531, "Jeanne du Barry",
+  545, "Winnie the Pooh: Blood and Honey",
+  567, "12th Fail",
+  575, "Project Silence",
+  599, "Terrifier 3",
+  605, "Spermageddon",
+  621, "Panda Plan"
 ) |>
+  mutate(verified_rating = "Unrated", note = "No match in MPA database title search")
+
+manual_checks <- bind_rows(mpa_rated, mpa_unrated) |>
   mutate(movie_id = as.integer(movie_id),
          verification_source = paste0("MPA database (filmratings.com), checked ", mpa_checked_on))
+stopifnot(!anyDuplicated(manual_checks$movie_id))
+
+# Checks for movies that are not in the current list are ignored.
+manual_checks <- manual_checks |> filter(movie_id %in% master$movie_id)
 
 # Guard against a mistyped movie_id: each manual check must match the master title.
 check_titles <- manual_checks |> inner_join(master, by = "movie_id", suffix = c("", "_master"))
 stopifnot(nrow(check_titles) == nrow(manual_checks),
           all(check_titles$title == check_titles$title_master))
-# Manual checks are only for films Wikidata could not rate.
-stopifnot(!any(manual_checks$movie_id %in% claims$movie_id))
 ```
 
 ## 5. Build the output table
@@ -276,6 +335,10 @@ movie_wikidata <- movies |>
     ),
     mpa_rating = if_else(rating_status == "usable", rating_label, NA_character_)
   )
+
+# Manual checks are only for films where Wikidata had no usable rating (none, or a conflict).
+stopifnot(!any(manual_checks$movie_id %in%
+                 movie_wikidata$movie_id[movie_wikidata$rating_status == "usable"]))
 
 movie_wikidata <- movie_wikidata |>
   left_join(manual_checks |> select(movie_id, verified_rating, verification_source),

@@ -2,7 +2,6 @@ movie_id,wikidata_id,mpa_rating,rating_status,match_source,verified_mpa_rating,v
 1,Q55436290,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
 2,Q108839994,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
 3,Q116025865,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
-4,Q111671358,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
 5,Q112591987,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
 6,Q84712809,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
 7,Q113696198,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
@@ -10,12 +9,246 @@ movie_id,wikidata_id,mpa_rating,rating_status,match_source,verified_mpa_rating,v
 9,Q109228991,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
 10,Q113380226,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
 11,Q123690368,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
-12,Q120200710,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
-13,Q131154650,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
 14,Q123472063,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
-15,Q123354193,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
-16,Q129099102,NA,no_rating,wikidata_tmdb_id_P4947,R,"MPA database (filmratings.com), checked 2026-11-30"
 17,Q113524284,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
 18,Q134906322,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
 19,Q130477367,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
 20,Q121088318,NA,no_rating,wikidata_tmdb_id_P4947,R,"MPA database (filmratings.com), checked 2026-11-30"
+21,Q29226331,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+22,Q105554572,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+26,Q60737548,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+27,Q106448550,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+28,Q107808351,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+29,Q76448600,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+30,Q91226161,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+31,Q110271518,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+34,Q111684978,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+35,Q105359456,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+36,Q113335768,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+39,Q104876047,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+40,Q107203508,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+41,Q111940088,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+44,Q120887437,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+45,Q104822312,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+48,Q118286995,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+52,Q105840301,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+53,Q107610336,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+57,Q111528279,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+60,Q109510942,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+64,Q110819073,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+66,Q111918018,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+72,Q117597655,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+80,Q112977212,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+81,Q112909147,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+82,Q114798301,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+86,Q116287765,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+94,Q116542941,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+95,Q113883193,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+100,Q116413183,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+102,Q115686450,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+120,Q122160859,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+122,Q121091587,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+123,Q121076570,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+124,Q102180106,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+125,Q107390449,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+126,Q105952623,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+127,Q54893954,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+128,Q110938009,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+130,Q117014906,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+132,Q114242678,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+133,Q105710372,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+135,Q111883640,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+136,Q118196554,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+138,Q115766625,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+140,Q112865900,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+141,Q109984826,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+146,Q112054756,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+147,Q115057826,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+148,Q127257393,NA,no_rating,wikidata_tmdb_id_P4947,R,"MPA database (filmratings.com), checked 2026-11-30"
+151,Q116701124,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+152,Q123022311,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+153,Q115516638,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+157,Q113677881,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+158,Q123144594,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+159,Q123354229,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+162,Q124694222,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+166,Q117455307,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+169,Q116771681,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+172,Q117842595,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+178,Q118287624,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+180,Q117481301,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+182,Q122169131,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+183,Q120758628,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+192,Q127699542,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+194,Q121842080,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+197,Q124337175,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+198,Q124364758,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+202,Q124353841,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+204,Q124098360,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+207,Q124457266,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+211,Q131708466,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+212,Q125563776,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+222,Q65146722,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+223,Q59395971,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+226,Q125449414,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+227,Q134571218,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+228,Q112322116,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+229,Q122741016,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+230,Q114246242,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+235,Q119225271,NA,conflict,wikidata_tmdb_id_P4947,PG-13,"MPA database (filmratings.com), checked 2026-11-30"
+236,Q112322474,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+240,Q113879962,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+241,Q125908027,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+242,Q116547790,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+246,Q130368011,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+247,Q124370375,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+248,Q116764712,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+253,Q120828163,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+256,Q123690382,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+259,Q131802561,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+265,Q125495342,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+266,Q131450483,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+271,Q131431712,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+273,Q132531438,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+275,Q125217247,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+278,Q129978691,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+279,Q125187519,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+288,Q131429164,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+290,Q133885811,NA,no_rating,wikidata_tmdb_id_P4947,R,"MPA database (filmratings.com), checked 2026-11-30"
+291,Q126164193,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+301,Q135321335,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+303,Q135443289,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+316,Q133824712,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+317,Q133866932,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+322,Q115993222,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+323,Q57958005,NA,conflict,wikidata_tmdb_id_P4947,PG,"MPA database (filmratings.com), checked 2026-11-30"
+327,Q108131599,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+328,Q110664384,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+332,Q108086029,NA,conflict,wikidata_tmdb_id_P4947,PG-13,"MPA database (filmratings.com), checked 2026-11-30"
+333,Q106444183,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+335,Q114257761,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+337,Q115367024,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+338,Q109284836,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+341,Q113493289,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+346,Q114818951,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+347,Q120001910,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+353,Q115625646,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+356,Q117663112,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+357,Q113396073,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+358,Q116722363,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+359,Q117037748,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+366,Q116326575,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+370,Q117210104,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+381,Q24797403,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+382,Q121365761,NA,no_rating,wikidata_tmdb_id_P4947,R,"MPA database (filmratings.com), checked 2026-11-30"
+383,Q115175910,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+385,Q104144784,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+387,Q113671585,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+388,Q125622088,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+389,Q113012523,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+390,Q123234434,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+392,Q119718080,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+393,Q113488690,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+396,Q112124784,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+399,Q117350302,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+404,Q118641054,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+405,Q121547814,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+407,Q118384193,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+413,Q119064873,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+422,Q122335323,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+434,Q126942870,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+441,Q84713105,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+443,Q129906152,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+444,Q113380380,NA,no_rating,wikidata_tmdb_id_P4947,PG,"MPA database (filmratings.com), checked 2026-11-30"
+446,Q124464619,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+447,Q123169098,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+448,Q117049250,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+449,Q124125148,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+451,Q130410549,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+452,Q124246470,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+454,Q115805392,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+455,Q117085614,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+456,Q122021056,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+457,Q119206814,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+458,Q126897811,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+460,Q124758337,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+465,Q125363929,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+467,Q124216482,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+471,Q124373035,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+472,Q135393743,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+475,Q125678238,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+477,Q126203157,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+488,Q132816896,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+490,Q131820884,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+491,Q130532687,NA,no_rating,wikidata_tmdb_id_P4947,PG-13,"MPA database (filmratings.com), checked 2026-11-30"
+497,Q133427678,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+502,Q28704028,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+503,Q108671102,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+504,Q111270010,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+507,Q116547876,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+508,Q110617876,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+509,Q105605280,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+511,Q108456719,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+512,Q108760382,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+516,Q108809561,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+521,Q114901506,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+525,Q114620212,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+527,Q110841048,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+528,Q116600060,NA,no_rating,wikidata_tmdb_id_P4947,PG-13,"MPA database (filmratings.com), checked 2026-11-30"
+529,Q114397511,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+530,Q114876189,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+531,Q111209845,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+535,Q115053037,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+539,Q116771180,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+541,Q112977215,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+543,Q114000249,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+544,Q114344999,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+545,Q112162297,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+550,Q116193178,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+556,Q117188308,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+567,Q122921105,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+568,Q106329715,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+569,Q115789958,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+570,Q111677117,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+572,Q73792046,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+573,Q118175825,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+574,Q116638627,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+575,Q117842179,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+576,Q115475553,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+577,Q113547547,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+578,Q112183404,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+579,Q106261265,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+580,Q116954544,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+586,Q116692764,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+587,Q111170197,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+589,Q124670101,NA,no_rating,title_search_verified,R,"MPA database (filmratings.com), checked 2026-11-30"
+590,Q115859490,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+591,Q113300899,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+599,Q119821866,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+604,Q115859045,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+605,Q112131932,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+606,Q118386092,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+607,Q124359261,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+611,Q119053378,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+612,Q117425181,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+621,Q131690947,NA,no_rating,wikidata_tmdb_id_P4947,Unrated,"MPA database (filmratings.com), checked 2026-11-30"
+624,Q124378349,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+630,Q116470610,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+636,Q124814444,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+638,Q119625137,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+643,Q118765520,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+647,Q118847776,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+648,Q119111677,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+654,Q122190665,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+659,Q124841936,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+661,Q124352605,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+663,Q124408474,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+666,Q126396314,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+668,Q125983478,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
+673,Q126810973,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+675,Q124706420,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+678,Q136386270,NA,no_rating,wikidata_tmdb_id_P4947,R,"MPA database (filmratings.com), checked 2026-11-30"
+679,Q125975336,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+686,Q130693545,PG,usable,wikidata_tmdb_id_P4947,PG,Wikidata (P1657)
+688,Q130394023,R,usable,wikidata_tmdb_id_P4947,R,Wikidata (P1657)
+694,Q134480207,PG-13,usable,wikidata_tmdb_id_P4947,PG-13,Wikidata (P1657)
