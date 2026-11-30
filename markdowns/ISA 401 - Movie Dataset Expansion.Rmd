@@ -767,3 +767,195 @@ file.exists("data/processed/movie_analysis_253.csv")
 
 ```
 
+```{r}
+
+# Identify financially complete movies missing theatrical dates
+
+movies_needing_dates <- tmdb_700 |>
+  filter(
+    financials_complete == TRUE,
+    is.na(us_theatrical_date)
+  ) |>
+  select(
+    movie_id,
+    tmdb_id,
+    title,
+    release_year
+  )
+
+# Check how many movies need dates
+nrow(movies_needing_dates)
+
+# Preview the first five
+head(movies_needing_dates, 5)
+
+```
+```{r}
+
+# Retrieve U.S. theatrical release dates from TMDb
+# Type 2 = limited theatrical
+# Type 3 = theatrical
+
+get_us_release_date <- function(tmdb_id) {
+
+  response <- httr2::request(
+    paste0(
+      "https://api.themoviedb.org/3/movie/",
+      tmdb_id,
+      "/release_dates"
+    )
+  ) |>
+    httr2::req_auth_bearer_token(Sys.getenv("TMDB_TOKEN")) |>
+    httr2::req_retry(max_tries = 3) |>
+    httr2::req_perform()
+
+  data <- httr2::resp_body_json(
+    response,
+    simplifyVector = FALSE
+  )
+
+  us <- purrr::keep(
+    data$results,
+    function(x) identical(x$iso_3166_1, "US")
+  )
+
+  if (length(us) == 0) return(NA_character_)
+
+  theatrical <- purrr::keep(
+    us[[1]]$release_dates,
+    function(x) x$type %in% c(2, 3)
+  )
+
+  if (length(theatrical) == 0) return(NA_character_)
+
+  dates <- purrr::map_chr(
+    theatrical,
+    function(x) substr(x$release_date, 1, 10)
+  )
+
+  as.character(min(as.Date(dates)))
+}
+
+# Retrieve missing dates for the 238 financially complete movies
+release_date_results <- movies_needing_dates |>
+  mutate(
+    us_theatrical_date = purrr::map_chr(
+      tmdb_id,
+      get_us_release_date
+    )
+  )
+
+# Save results separately before changing the main dataset
+write.csv(
+  release_date_results,
+  "data/raw/financial_movie_release_dates.csv",
+  row.names = FALSE
+)
+
+# Summarize date availability
+release_date_results |>
+  summarise(
+    movies_checked = n(),
+    dates_found = sum(!is.na(us_theatrical_date)),
+    no_us_theatrical_date = sum(is.na(us_theatrical_date))
+  )
+
+# Verify saved file
+file.exists("data/raw/financial_movie_release_dates.csv")
+
+```
+```{r}
+
+# Read the existing 253-movie dataset
+movie_analysis <- read.csv(
+  "data/processed/movie_analysis_253.csv",
+  stringsAsFactors = FALSE
+)
+
+# Read the newly collected theatrical release dates
+release_updates <- read.csv(
+  "data/raw/financial_movie_release_dates.csv",
+  stringsAsFactors = FALSE
+)
+
+# Check that each movie has only one release-date record
+stopifnot(
+  nrow(movie_analysis) == 253,
+  !anyDuplicated(movie_analysis$movie_id),
+  !anyDuplicated(release_updates$movie_id)
+)
+
+# Fill missing theatrical dates using the new TMDb results
+movie_analysis <- movie_analysis |>
+  left_join(
+    release_updates |>
+      select(movie_id, new_us_date = us_theatrical_date),
+    by = "movie_id"
+  ) |>
+  mutate(
+    us_theatrical_date = coalesce(
+      as.character(us_theatrical_date),
+      new_us_date
+    ),
+    theatrical_year_matches = if_else(
+      !is.na(us_theatrical_date),
+      substr(us_theatrical_date, 1, 4) ==
+        as.character(release_year),
+      FALSE
+    ),
+    us_theatrical_verified = theatrical_year_matches
+  ) |>
+  select(-new_us_date)
+
+# Validate the updated dataset
+stopifnot(
+  nrow(movie_analysis) == 253,
+  !anyDuplicated(movie_analysis$movie_id),
+  sum(movie_analysis$financials_complete) == 253
+)
+
+# Display release-date validation results
+movie_analysis |>
+  summarise(
+    total_movies = n(),
+    dates_available = sum(!is.na(us_theatrical_date)),
+    missing_dates = sum(is.na(us_theatrical_date)),
+    verified_theatrical = sum(us_theatrical_verified)
+  )
+
+```
+```{r}
+
+# Check the updated dataset before saving
+stopifnot(
+  nrow(movie_analysis) == 253,
+  !anyDuplicated(movie_analysis$movie_id),
+  sum(movie_analysis$financials_complete) == 253,
+  sum(movie_analysis$us_theatrical_verified) == 222
+)
+
+# Update the existing CSV
+write.csv(
+  movie_analysis,
+  "data/processed/movie_analysis_253.csv",
+  row.names = FALSE,
+  na = ""
+)
+
+# Read the saved file to verify the update
+saved_analysis <- read.csv(
+  "data/processed/movie_analysis_253.csv",
+  stringsAsFactors = FALSE
+)
+
+# Confirm the saved results
+data.frame(
+  total_movies = nrow(saved_analysis),
+  financially_complete = sum(saved_analysis$financials_complete),
+  theatrical_verified = sum(saved_analysis$us_theatrical_verified)
+)
+
+file.exists("data/processed/movie_analysis_253.csv")
+
+```
+
