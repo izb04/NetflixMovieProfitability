@@ -20,8 +20,13 @@ U.S. MPA film rating (property **P1657**), such as PG-13 or R.
 | `movie_id` | Shared key from `movie_master.csv` |
 | `wikidata_id` | Wikidata entity (Q-number), `NA` if the film could not be matched |
 | `mpa_rating` | Rating label, `NA` unless the status is `usable` |
-| `rating_status` | `usable`, `no_rating`, `unmatched`, or `conflict` |
+| `rating_status` | `usable`, `no_rating`, `unmatched`, or `conflict` (what Wikidata gave us) |
 | `match_source` | How the Wikidata ID was found (kept so teammates can audit the match) |
+| `verified_mpa_rating` | Best known rating: the Wikidata rating, or a manually checked value from the MPA's own database. `Unrated` means the MPA database has no rating for the film. `NA` means we have not checked yet. |
+| `verification_source` | Where `verified_mpa_rating` came from |
+
+Use `verified_mpa_rating` for analysis. `mpa_rating` is kept unchanged so the Wikidata
+result stays auditable.
 
 Wikidata is a free public API and needs no key. Wikimedia asks automated clients to send a
 descriptive User-Agent, so we send a generic project name and no personal details.
@@ -204,7 +209,42 @@ if (nrow(claims) > 0) {
 labels
 ```
 
-## 4. Build the output table
+## 4. Manual checks against the MPA database
+
+Wikidata is edited by volunteers, so a blank rating can mean two different things: the
+film is **not rated** by the MPA (ratings are voluntary, and many international and small
+releases skip them), or the film **is rated** and Wikidata is simply missing it.
+
+We checked every film without a Wikidata rating on the MPA's own search
+(https://www.filmratings.com/, searching by title and any alternate title). A film that is
+not found there is recorded as `Unrated`. Only films checked by hand are listed here, and
+each entry keeps its source and date. When the movie list grows, add new checks to this
+table; films not listed stay `NA` ("not checked"), which is different from `Unrated`.
+
+```{r manual-checks}
+mpa_checked_on <- "2026-11-30"
+
+manual_checks <- tribble(
+  ~movie_id, ~title,                             ~verified_rating, ~note,
+  5,  "Noryang: Deadly Sea",                     "Unrated",        "No result for 'Noryang' or 'Deadly Sea'",
+  7,  "The Crime is Mine",                       "Unrated",        "No result for 'Crime is Mine' or 'Mon Crime'",
+  13, "Last Straw",                              "Unrated",        "No 2024 film of that title in the database",
+  16, "All of You",                              "R",              "Rated R, certificate 54955, Apple Films Ltd",
+  18, "Kokuho",                                  "Unrated",        "No result",
+  20, "Spinal Tap II: The End Continues",        "R",              "Rated R, certificate 55443, Bleecker Street"
+) |>
+  mutate(movie_id = as.integer(movie_id),
+         verification_source = paste0("MPA database (filmratings.com), checked ", mpa_checked_on))
+
+# Guard against a mistyped movie_id: each manual check must match the master title.
+check_titles <- manual_checks |> inner_join(master, by = "movie_id", suffix = c("", "_master"))
+stopifnot(nrow(check_titles) == nrow(manual_checks),
+          all(check_titles$title == check_titles$title_master))
+# Manual checks are only for films Wikidata could not rate.
+stopifnot(!any(manual_checks$movie_id %in% claims$movie_id))
+```
+
+## 5. Build the output table
 
 Status rules:
 
@@ -237,24 +277,45 @@ movie_wikidata <- movies |>
     mpa_rating = if_else(rating_status == "usable", rating_label, NA_character_)
   )
 
+movie_wikidata <- movie_wikidata |>
+  left_join(manual_checks |> select(movie_id, verified_rating, verification_source),
+            by = "movie_id") |>
+  mutate(
+    verified_mpa_rating = coalesce(mpa_rating, verified_rating),
+    verification_source = case_when(
+      !is.na(mpa_rating) ~ "Wikidata (P1657)",
+      !is.na(verified_rating) ~ verification_source,
+      TRUE ~ NA_character_
+    )
+  )
+
 out <- movie_wikidata |>
-  select(movie_id, wikidata_id, mpa_rating, rating_status, match_source)
+  select(movie_id, wikidata_id, mpa_rating, rating_status, match_source,
+         verified_mpa_rating, verification_source)
 
 stopifnot(nrow(out) == nrow(master), !anyDuplicated(out$movie_id))
 write_csv(out, "../data/processed/movie_wikidata.csv")
 ```
 
-## 5. What happened
+## 6. What happened
 
 ```{r summary}
 movie_wikidata |>
-  select(movie_id, title, release_year, wikidata_id, mpa_rating, rating_status, match_source) |>
+  select(movie_id, title, release_year, wikidata_id, mpa_rating, rating_status,
+         verified_mpa_rating) |>
   knitr::kable()
 
 movie_wikidata |> count(rating_status) |> knitr::kable()
 
 n_usable <- sum(out$rating_status == "usable")
-cat(n_usable, "of", nrow(out), "movies have a usable MPA rating.\n")
+cat(n_usable, "of", nrow(out), "movies have a usable MPA rating on Wikidata.\n")
+
+n_known <- sum(!is.na(out$verified_mpa_rating))
+n_unrated <- sum(out$verified_mpa_rating %in% "Unrated")
+cat(n_known, "of", nrow(out), "movies have a verified MPA status after manual checks,",
+    "including", n_unrated, "that the MPA database shows as unrated.\n")
+
+out |> count(verified_mpa_rating, .drop = FALSE) |> knitr::kable()
 ```
 
 Conflicts to review by hand (empty if none):
@@ -269,5 +330,5 @@ Rating labels that are not one of the standard MPA ratings (empty if none):
 
 ```{r invalid-labels}
 standard <- c("G", "PG", "PG-13", "R", "NC-17")
-out |> filter(rating_status == "usable", !mpa_rating %in% standard)
+out |> filter(!is.na(verified_mpa_rating), !verified_mpa_rating %in% c(standard, "Unrated"))
 ```
