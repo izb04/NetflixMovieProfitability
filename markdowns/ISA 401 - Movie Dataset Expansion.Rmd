@@ -959,3 +959,350 @@ file.exists("data/processed/movie_analysis_253.csv")
 
 ```
 
+```{r}
+
+# Fill missing TMDb titles and source information
+# Preserve the existing movie IDs and financial data
+
+tmdb_700 <- tmdb_700 |>
+  mutate(
+    tmdb_title = coalesce(
+      na_if(tmdb_title, ""),
+      title
+    ),
+
+    original_title = coalesce(
+      na_if(original_title, ""),
+      tmdb_title
+    ),
+
+    financial_source = coalesce(
+      na_if(financial_source, ""),
+      "TMDb API"
+    )
+  )
+
+# Check whether missing values remain
+tmdb_700 |>
+  summarise(
+    total_movies = n(),
+    missing_tmdb_title = sum(
+      is.na(tmdb_title) | tmdb_title == ""
+    ),
+    missing_original_title = sum(
+      is.na(original_title) | original_title == ""
+    ),
+    missing_financial_source = sum(
+      is.na(financial_source) | financial_source == ""
+    )
+  )
+
+```
+```{r}
+
+# Fill missing TMDb titles and source information
+# Preserve the existing movie IDs and financial data
+
+tmdb_700 <- tmdb_700 |>
+  mutate(
+    tmdb_title = coalesce(
+      na_if(tmdb_title, ""),
+      title
+    ),
+
+    original_title = coalesce(
+      na_if(original_title, ""),
+      tmdb_title
+    ),
+
+    financial_source = coalesce(
+      na_if(financial_source, ""),
+      "TMDb API"
+    )
+  )
+
+# Check whether missing values remain
+tmdb_700 |>
+  summarise(
+    total_movies = n(),
+    missing_tmdb_title = sum(
+      is.na(tmdb_title) | tmdb_title == ""
+    ),
+    missing_original_title = sum(
+      is.na(original_title) | original_title == ""
+    ),
+    missing_financial_source = sum(
+      is.na(financial_source) | financial_source == ""
+    )
+  )
+
+```
+
+```{r}
+
+# Check available columns in previously downloaded TMDb data
+
+data.frame(
+  source = c(
+    "First 300 movies",
+    "Next 180 movies",
+    "Final 200 movies"
+  ),
+  has_original_title = c(
+    "original_title" %in% names(expansion_raw),
+    "original_title" %in% names(additional_raw),
+    "original_title" %in% names(additional_200_raw)
+  ),
+  has_tmdb_title = c(
+    "tmdb_title" %in% names(expansion_raw),
+    "tmdb_title" %in% names(additional_raw),
+    "tmdb_title" %in% names(additional_200_raw)
+  )
+)
+
+```
+
+```{r}
+
+# Retrieve actual TMDb titles for the 680 expanded movies
+
+get_tmdb_titles <- function(tmdb_id) {
+
+  response <- httr2::request(
+    paste0(
+      "https://api.themoviedb.org/3/movie/",
+      tmdb_id
+    )
+  ) |>
+    httr2::req_auth_bearer_token(Sys.getenv("TMDB_TOKEN")) |>
+    httr2::req_retry(max_tries = 3) |>
+    httr2::req_perform()
+
+  movie <- httr2::resp_body_json(
+    response,
+    simplifyVector = TRUE
+  )
+
+  tibble(
+    tmdb_id = movie$id,
+    tmdb_title = movie$title,
+    original_title = movie$original_title
+  )
+}
+
+# Collect titles for movies 21 through 700
+title_updates <- purrr::map_dfr(
+  tmdb_700 |>
+    filter(movie_id > 20) |>
+    pull(tmdb_id),
+  get_tmdb_titles
+)
+
+# Validate results before saving
+stopifnot(
+  nrow(title_updates) == 680,
+  !anyDuplicated(title_updates$tmdb_id),
+  !anyNA(title_updates$tmdb_title),
+  !anyNA(title_updates$original_title)
+)
+
+# Save separately so results are not lost
+write.csv(
+  title_updates,
+  "data/raw/tmdb_title_updates_680.csv",
+  row.names = FALSE
+)
+
+# Preview actual TMDb titles
+head(title_updates, 10)
+
+file.exists("data/raw/tmdb_title_updates_680.csv")
+
+```
+```{r}
+
+# Update verified titles for all 700 movies
+
+# Read the current 700-movie dataset
+tmdb_700 <- read.csv(
+  "data/processed/movie_tmdb_700.csv",
+  stringsAsFactors = FALSE
+)
+
+# Read the verified title records
+title_updates <- read.csv(
+  "data/raw/tmdb_title_updates_680.csv",
+  stringsAsFactors = FALSE
+)
+
+# Join titles using the verified TMDb movie ID
+tmdb_700_updated <- tmdb_700 |>
+  left_join(
+    title_updates |>
+      rename(
+        verified_tmdb_title = tmdb_title,
+        verified_original_title = original_title
+      ),
+    by = "tmdb_id"
+  ) |>
+  mutate(
+    tmdb_title = coalesce(
+      verified_tmdb_title,
+      tmdb_title
+    ),
+    original_title = coalesce(
+      verified_original_title,
+      original_title
+    ),
+    financial_source = if_else(
+      !is.na(budget) & budget > 0 |
+        !is.na(reported_revenue) & reported_revenue > 0,
+      "TMDb API",
+      "TMDb API - financial values unavailable"
+    )
+  ) |>
+  select(
+    -verified_tmdb_title,
+    -verified_original_title
+  )
+
+# Validate the updated records
+stopifnot(
+  nrow(tmdb_700_updated) == 700,
+  !anyDuplicated(tmdb_700_updated$movie_id),
+  !anyDuplicated(tmdb_700_updated$tmdb_id),
+  sum(is.na(tmdb_700_updated$tmdb_title)) == 0,
+  sum(is.na(tmdb_700_updated$original_title)) == 0
+)
+
+# Check the updated fields
+tmdb_700_updated |>
+  summarise(
+    total_movies = n(),
+    missing_tmdb_title = sum(is.na(tmdb_title)),
+    missing_original_title = sum(is.na(original_title)),
+    missing_financial_source = sum(is.na(financial_source))
+  )
+
+```
+```{r}
+
+# Confirm existing IDs and financial figures are unchanged
+stopifnot(
+  nrow(tmdb_700_updated) == 700,
+  identical(
+    tmdb_700_updated$movie_id,
+    tmdb_700$movie_id
+  ),
+  identical(
+    tmdb_700_updated$tmdb_id,
+    tmdb_700$tmdb_id
+  ),
+  isTRUE(all.equal(
+    tmdb_700_updated$budget,
+    tmdb_700$budget
+  )),
+  isTRUE(all.equal(
+    tmdb_700_updated$reported_revenue,
+    tmdb_700$reported_revenue
+  ))
+)
+
+# Overwrite the existing 700-movie CSV
+write.csv(
+  tmdb_700_updated,
+  "data/processed/movie_tmdb_700.csv",
+  row.names = FALSE,
+  na = ""
+)
+
+# Read the saved file to verify the update
+saved_700 <- read.csv(
+  "data/processed/movie_tmdb_700.csv",
+  stringsAsFactors = FALSE
+)
+
+# Confirm all fields are populated
+saved_700 |>
+  summarise(
+    total_movies = n(),
+    missing_tmdb_title = sum(
+      is.na(tmdb_title) | tmdb_title == ""
+    ),
+    missing_original_title = sum(
+      is.na(original_title) | original_title == ""
+    ),
+    missing_financial_source = sum(
+      is.na(financial_source) | financial_source == ""
+    )
+  )
+
+```
+
+```{r}
+
+# Load the existing 253-movie analysis dataset
+analysis_253 <- read.csv(
+  "data/processed/movie_analysis_253.csv",
+  stringsAsFactors = FALSE
+)
+
+# Get verified titles and financial source from updated TMDb data
+title_source_updates <- tmdb_700_updated |>
+  select(
+    movie_id,
+    tmdb_id,
+    tmdb_title,
+    original_title,
+    financial_source
+  )
+
+# Replace the existing fields with verified information
+analysis_253_updated <- analysis_253 |>
+  select(
+    -any_of(c(
+      "tmdb_title",
+      "original_title",
+      "financial_source"
+    ))
+  ) |>
+  left_join(
+    title_source_updates,
+    by = c("movie_id", "tmdb_id")
+  ) |>
+  arrange(movie_id)
+
+# Verify identifiers and financial values did not change
+stopifnot(
+  nrow(analysis_253_updated) == 253,
+  identical(
+    analysis_253_updated$movie_id,
+    analysis_253$movie_id
+  ),
+  identical(
+    analysis_253_updated$tmdb_id,
+    analysis_253$tmdb_id
+  ),
+  isTRUE(all.equal(
+    analysis_253_updated$budget,
+    analysis_253$budget
+  )),
+  isTRUE(all.equal(
+    analysis_253_updated$reported_revenue,
+    analysis_253$reported_revenue
+  )),
+  sum(analysis_253_updated$us_theatrical_verified) == 222
+)
+
+# Check title and source completeness
+analysis_253_updated |>
+  summarise(
+    total_movies = n(),
+    verified_theatrical = sum(us_theatrical_verified),
+    missing_tmdb_title = sum(is.na(tmdb_title) | tmdb_title == ""),
+    missing_original_title = sum(is.na(original_title) | original_title == ""),
+    missing_financial_source = sum(is.na(financial_source) | financial_source == "")
+  )
+
+```
+
