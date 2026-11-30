@@ -1,0 +1,769 @@
+
+---
+title: "ISA 401 - Movie Dataset Expansion"
+author: "Aliya"
+output: html_document
+---
+
+## Purpose
+
+Expand the original 20-movie pilot toward approximately 200 movies with usable production budgets and reported revenues.
+
+The expansion uses the previously collected TMDb candidate pool, preserves the original 20 movie IDs, and documents the selection and validation process in R.
+
+```{r setup, message=FALSE, warning=FALSE}
+library(tidyverse)
+library(httr2)
+library(jsonlite)
+
+# Run chunks relative to the repository root
+knitr::opts_knit$set(
+  root.dir = here::here()
+)
+
+# Ensure the TMDb API token is available
+stopifnot(nzchar(Sys.getenv("TMDB_TOKEN")))
+```
+
+```{r}
+
+# Load the saved candidate pool and original movie master
+
+candidate_pool <- read.csv(
+  "data/raw/tmdb_candidate_pool.csv",
+  stringsAsFactors = FALSE
+)
+
+movie_master <- read.csv(
+  "data/processed/movie_master.csv",
+  stringsAsFactors = FALSE
+)
+
+# Preserve the original 20 movie IDs
+stopifnot(
+  nrow(movie_master) == 20,
+  !anyDuplicated(movie_master$movie_id),
+  !anyDuplicated(movie_master$tmdb_id)
+)
+
+# Exclude movies already in the pilot
+available_movies <- candidate_pool |>
+  filter(!id %in% movie_master$tmdb_id) |>
+  distinct(id, .keep_all = TRUE)
+
+# Check how many candidates remain per year
+available_movies |>
+  count(selection_year)
+
+# Check for duplicate movie IDs
+sum(duplicated(available_movies$id))
+
+# Confirm the original movies were excluded
+sum(available_movies$id %in% movie_master$tmdb_id)
+
+```
+
+```{r}
+
+# Select 300 additional candidates: 100 per year
+# Use a fixed seed for reproducibility
+
+set.seed(403)
+
+expansion_candidates <- available_movies |>
+  group_by(selection_year) |>
+  slice_sample(n = 100) |>
+  ungroup() |>
+  arrange(selection_year, id) |>
+  mutate(selection_method = "random_expansion")
+
+# Validate the selection
+stopifnot(
+  nrow(expansion_candidates) == 300,
+  !anyDuplicated(expansion_candidates$id),
+  !any(expansion_candidates$id %in% movie_master$tmdb_id)
+)
+
+# Check candidate counts
+expansion_candidates |>
+  count(selection_year)
+
+# Save the candidate sample before checking financials
+dir.create(
+  "data/raw",
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+write.csv(
+  expansion_candidates,
+  "data/raw/expansion_candidates_300.csv",
+  row.names = FALSE
+)
+
+# Confirm the file exists
+file.exists("data/raw/expansion_candidates_300.csv")
+
+```
+```{r}
+
+# Retrieve TMDb movie details for each candidate
+
+get_expansion_details <- function(tmdb_id) {
+
+  response <- httr2::request(
+    paste0("https://api.themoviedb.org/3/movie/", tmdb_id)
+  ) |>
+    httr2::req_auth_bearer_token(Sys.getenv("TMDB_TOKEN")) |>
+    httr2::req_retry(max_tries = 3) |>
+    httr2::req_perform()
+
+  movie <- httr2::resp_body_json(
+    response,
+    simplifyVector = TRUE
+  )
+
+  tibble(
+    tmdb_id = movie$id,
+    budget = as.numeric(movie$budget),
+    reported_revenue = as.numeric(movie$revenue),
+    runtime_minutes = movie$runtime,
+    genres = paste(movie$genres$name, collapse = ", "),
+    original_language = movie$original_language,
+    tmdb_release_date = movie$release_date,
+    status = movie$status
+  )
+}
+
+# Collect details for all 300 additional movies
+expansion_details <- purrr::map_dfr(
+  expansion_candidates$id,
+  get_expansion_details
+)
+
+# Match the results to the sampled movies
+expansion_raw <- expansion_candidates |>
+  rename(tmdb_id = id) |>
+  left_join(expansion_details, by = "tmdb_id")
+
+# Check the number of records
+stopifnot(
+  nrow(expansion_raw) == 300,
+  !anyDuplicated(expansion_raw$tmdb_id)
+)
+
+# Save all results, including missing financial values
+write.csv(
+  expansion_raw,
+  "data/raw/expansion_tmdb_raw.csv",
+  row.names = FALSE
+)
+
+file.exists("data/raw/expansion_tmdb_raw.csv")
+
+```
+
+```{r}
+# Load the original 20-movie master
+pilot_master <- read.csv(
+  "data/backup/movie_master_pilot20.csv"
+)
+
+# Load the original financial data
+pilot_tmdb <- read.csv(
+  "data/backup/movie_tmdb_pilot20.csv"
+)
+
+# Prepare the 300 additional movies
+new_movies <- expansion_raw |>
+  arrange(selection_year, tmdb_id) |>
+  mutate(
+    movie_id = row_number() + max(pilot_master$movie_id),
+    release_year = selection_year
+  ) |>
+  select(
+    movie_id,
+    tmdb_id,
+    title,
+    release_year,
+    selection_method
+  )
+
+# Combine the original 20 and 300 additional movies
+expanded_master <- bind_rows(
+  pilot_master,
+  new_movies
+)
+
+# Validate the expanded master dataset
+stopifnot(
+  nrow(expanded_master) == 320,
+  !anyDuplicated(expanded_master$movie_id),
+  !anyDuplicated(expanded_master$tmdb_id)
+)
+
+# Preserve the original master and save separately
+write.csv(
+  expanded_master,
+  "data/processed/movie_master_expanded.csv",
+  row.names = FALSE
+)
+
+# Confirm the output
+nrow(expanded_master)
+file.exists("data/processed/movie_master_expanded.csv")
+
+```
+```{r}
+
+# Prepare the 300 new TMDb records
+new_tmdb <- expansion_raw |>
+  select(
+    tmdb_id,
+    budget,
+    reported_revenue,
+    runtime_minutes,
+    genres,
+    original_language,
+    tmdb_release_date,
+    status
+  ) |>
+  right_join(
+    expanded_master |>
+      filter(movie_id > 20),
+    by = "tmdb_id"
+  )
+
+# Combine the original and new TMDb records
+expanded_tmdb <- bind_rows(
+  pilot_tmdb,
+  new_tmdb
+)
+
+# Validate the expanded dataset
+stopifnot(
+  nrow(expanded_tmdb) == 320,
+  !anyDuplicated(expanded_tmdb$movie_id),
+  !anyDuplicated(expanded_tmdb$tmdb_id)
+)
+
+# Save the expanded dataset without filtering
+write.csv(
+  expanded_tmdb,
+  "data/processed/movie_tmdb_expanded.csv",
+  row.names = FALSE
+)
+
+# Confirm the output
+nrow(expanded_tmdb)
+file.exists("data/processed/movie_tmdb_expanded.csv")
+
+```
+```{r}
+
+# Check financial-data coverage for all 320 movies
+
+expanded_tmdb <- expanded_tmdb |>
+  mutate(
+    budget_available = !is.na(budget) & budget > 0,
+    revenue_available = !is.na(reported_revenue) &
+      reported_revenue > 0,
+    financials_complete = budget_available &
+      revenue_available
+  )
+
+# Overall financial coverage
+financial_summary <- expanded_tmdb |>
+  summarise(
+    total_movies = n(),
+    usable_movies = sum(financials_complete),
+    missing_financials = sum(!financials_complete),
+    coverage_pct = round(100 * mean(financials_complete), 1)
+  )
+
+print(financial_summary)
+
+# Financial coverage by year
+year_summary <- expanded_tmdb |>
+  group_by(release_year) |>
+  summarise(
+    total_movies = n(),
+    usable_movies = sum(financials_complete),
+    missing_financials = sum(!financials_complete),
+    coverage_pct = round(100 * mean(financials_complete), 1),
+    .groups = "drop"
+  )
+
+print(year_summary)
+
+# Check for duplicate IDs
+stopifnot(
+  nrow(expanded_tmdb) == 320,
+  !anyDuplicated(expanded_tmdb$movie_id),
+  !anyDuplicated(expanded_tmdb$tmdb_id)
+)
+
+# Save the financial completeness flags
+write.csv(
+  expanded_tmdb,
+  "data/processed/movie_tmdb_expanded.csv",
+  row.names = FALSE
+)
+
+```
+```{r}
+
+# Select 180 more movies from the remaining candidate pool
+
+# Exclude all 320 movies already selected
+remaining_pool <- candidate_pool |>
+  filter(!id %in% expanded_master$tmdb_id) |>
+  distinct(id, .keep_all = TRUE)
+
+# Check how many candidates remain per year
+print(
+  remaining_pool |>
+    count(selection_year)
+)
+
+# Select 60 additional movies per year
+set.seed(404)
+
+additional_180 <- remaining_pool |>
+  group_by(selection_year) |>
+  slice_sample(n = 60) |>
+  ungroup() |>
+  arrange(selection_year, id) |>
+  mutate(selection_method = "random_expansion")
+
+# Validate the new selection
+stopifnot(
+  nrow(additional_180) == 180,
+  !anyDuplicated(additional_180$id),
+  !any(additional_180$id %in% expanded_master$tmdb_id)
+)
+
+# Show year distribution
+additional_180 |>
+  count(selection_year)
+
+# Save the selection before collecting financial data
+write.csv(
+  additional_180,
+  "data/raw/additional_candidates_180.csv",
+  row.names = FALSE
+)
+
+# Confirm saved file
+file.exists("data/raw/additional_candidates_180.csv")
+
+```
+
+```{r}
+
+# Collect TMDb details for the 180 additional movies
+# Reuse the function from the earlier 300-movie expansion
+
+additional_details <- purrr::map_dfr(
+  additional_180$id,
+  get_expansion_details
+)
+
+# Combine TMDb details with the selected movie titles
+additional_raw <- additional_180 |>
+  rename(tmdb_id = id) |>
+  left_join(
+    additional_details,
+    by = "tmdb_id"
+  )
+
+# Verify all 180 movies were collected
+stopifnot(
+  nrow(additional_raw) == 180,
+  !anyDuplicated(additional_raw$tmdb_id),
+  !anyNA(additional_raw$tmdb_id)
+)
+
+# Save raw data without filtering missing financials
+write.csv(
+  additional_raw,
+  "data/raw/additional_tmdb_180.csv",
+  row.names = FALSE
+)
+
+# Confirm the saved file
+nrow(additional_raw)
+file.exists("data/raw/additional_tmdb_180.csv")
+
+```
+
+```{r}
+
+# Assign permanent IDs to the 180 new movies
+
+new_180_master <- additional_raw |>
+  arrange(selection_year, tmdb_id) |>
+  mutate(
+    movie_id = row_number() + max(expanded_master$movie_id),
+    release_year = selection_year
+  ) |>
+  select(
+    movie_id,
+    tmdb_id,
+    title,
+    release_year,
+    selection_method
+  )
+
+# Combine with the existing 320 movies
+master_500 <- bind_rows(
+  expanded_master,
+  new_180_master
+) |>
+  arrange(movie_id)
+
+# Validate IDs and record counts
+stopifnot(
+  nrow(master_500) == 500,
+  !anyDuplicated(master_500$movie_id),
+  !anyDuplicated(master_500$tmdb_id),
+  identical(master_500$movie_id, 1:500)
+)
+
+# Confirm original 320 movie IDs remain unchanged
+stopifnot(
+  isTRUE(all.equal(
+    master_500[1:320, names(expanded_master)],
+    expanded_master[order(expanded_master$movie_id), ]
+  ))
+)
+
+# Save separately to protect the existing master files
+write.csv(
+  master_500,
+  "data/processed/movie_master_500.csv",
+  row.names = FALSE
+)
+
+# Verify the output
+nrow(master_500)
+file.exists("data/processed/movie_master_500.csv")
+
+```
+
+```{r}
+
+# Prepare financial data for the 180 new movies
+
+new_180_tmdb <- new_180_master |>
+  left_join(
+    additional_raw |>
+      select(
+        tmdb_id,
+        budget,
+        reported_revenue,
+        runtime_minutes,
+        genres,
+        original_language,
+        tmdb_release_date,
+        status
+      ),
+    by = "tmdb_id"
+  )
+
+# Combine with the existing 320 movie records
+tmdb_500 <- bind_rows(
+  expanded_tmdb,
+  new_180_tmdb
+) |>
+  arrange(movie_id) |>
+  mutate(
+    # Flag movies with complete financial information
+    budget_available = !is.na(budget) & budget > 0,
+    revenue_available = !is.na(reported_revenue) &
+      reported_revenue > 0,
+    financials_complete = budget_available &
+      revenue_available,
+
+    # Calculate ratio only when both values are usable
+    box_office_to_budget_ratio = if_else(
+      financials_complete,
+      as.numeric(reported_revenue) / as.numeric(budget),
+      NA_real_
+    )
+  )
+
+# Validate record counts and identifiers
+stopifnot(
+  nrow(tmdb_500) == 500,
+  !anyDuplicated(tmdb_500$movie_id),
+  !anyDuplicated(tmdb_500$tmdb_id),
+  identical(tmdb_500$movie_id, 1:500)
+)
+
+# Save the full dataset without filtering
+write.csv(
+  tmdb_500,
+  "data/processed/movie_tmdb_500.csv",
+  row.names = FALSE
+)
+
+# Check financial coverage
+tmdb_500 |>
+  summarise(
+    total_movies = n(),
+    usable_movies = sum(financials_complete),
+    missing_financials = sum(!financials_complete),
+    coverage_pct = round(100 * mean(financials_complete), 1)
+  )
+
+# Confirm the file was saved
+file.exists("data/processed/movie_tmdb_500.csv")
+
+```
+
+```{r}
+
+# Select 200 additional movies from the saved TMDb pool
+
+# Exclude the 500 movies already selected
+remaining_pool_700 <- candidate_pool |>
+  filter(!id %in% master_500$tmdb_id) |>
+  distinct(id, .keep_all = TRUE)
+
+# Check how many candidates remain
+remaining_pool_700 |>
+  count(selection_year)
+
+# Use a fixed seed for reproducibility
+set.seed(405)
+
+# Randomly select 200 more movies
+additional_200 <- remaining_pool_700 |>
+  group_by(selection_year) |>
+  mutate(random_order = sample.int(n())) |>
+  ungroup() |>
+  arrange(random_order, selection_year, id) |>
+  slice_head(n = 200) |>
+  select(-random_order) |>
+  mutate(selection_method = "random_expansion")
+
+# Validate the sample
+stopifnot(
+  nrow(additional_200) == 200,
+  !anyDuplicated(additional_200$id),
+  !any(additional_200$id %in% master_500$tmdb_id)
+)
+
+# Check the distribution by year
+additional_200 |>
+  count(selection_year)
+
+# Save the new candidate selection
+write.csv(
+  additional_200,
+  "data/raw/additional_candidates_200.csv",
+  row.names = FALSE
+)
+
+# Confirm the file was created
+file.exists("data/raw/additional_candidates_200.csv")
+
+```
+```{r}
+
+# Collect TMDb details for the 200 additional movies
+
+additional_200_details <- purrr::map_dfr(
+  additional_200$id,
+  get_expansion_details
+)
+
+# Join financial details with selected movie information
+additional_200_raw <- additional_200 |>
+  rename(tmdb_id = id) |>
+  left_join(
+    additional_200_details,
+    by = "tmdb_id"
+  )
+
+# Validate the collected records
+stopifnot(
+  nrow(additional_200_raw) == 200,
+  !anyDuplicated(additional_200_raw$tmdb_id),
+  !anyNA(additional_200_raw$tmdb_id)
+)
+
+# Save all records, including missing financial values
+write.csv(
+  additional_200_raw,
+  "data/raw/additional_tmdb_200.csv",
+  row.names = FALSE
+)
+
+# Confirm the output
+nrow(additional_200_raw)
+file.exists("data/raw/additional_tmdb_200.csv")
+
+```
+```{r}
+
+# Assign unique IDs to the 200 additional movies
+new_200_master <- additional_200_raw |>
+  arrange(selection_year, tmdb_id) |>
+  mutate(
+    movie_id = row_number() + max(master_500$movie_id),
+    release_year = selection_year
+  ) |>
+  select(
+    movie_id,
+    tmdb_id,
+    title,
+    release_year,
+    selection_method
+  )
+
+# Combine original 500 movies with the 200 new movies
+master_700 <- bind_rows(
+  master_500,
+  new_200_master
+) |>
+  arrange(movie_id)
+
+# Validate the expanded master dataset
+stopifnot(
+  nrow(master_700) == 700,
+  !anyDuplicated(master_700$movie_id),
+  !anyDuplicated(master_700$tmdb_id),
+  identical(master_700$movie_id, 1:700)
+)
+
+# Verify original 500 movie IDs remain unchanged
+stopifnot(
+  all(
+    master_700$tmdb_id[1:500] ==
+      master_500$tmdb_id
+  )
+)
+
+# Save separately to protect existing datasets
+write.csv(
+  master_700,
+  "data/processed/movie_master_700.csv",
+  row.names = FALSE
+)
+
+# Confirm the output
+nrow(master_700)
+file.exists("data/processed/movie_master_700.csv")
+
+```
+```{r}
+
+# Match the 200 new movies with their TMDb financial data
+
+new_200_tmdb <- new_200_master |>
+  left_join(
+    additional_200_raw |>
+      select(
+        tmdb_id,
+        budget,
+        reported_revenue,
+        runtime_minutes,
+        genres,
+        original_language,
+        tmdb_release_date,
+        status
+      ),
+    by = "tmdb_id"
+  )
+
+# Combine with the existing 500 financial records
+tmdb_700 <- bind_rows(
+  tmdb_500,
+  new_200_tmdb
+) |>
+  arrange(movie_id) |>
+  mutate(
+    budget_available = !is.na(budget) & budget > 0,
+    revenue_available = !is.na(reported_revenue) &
+      reported_revenue > 0,
+    financials_complete = budget_available &
+      revenue_available,
+    box_office_to_budget_ratio = if_else(
+      financials_complete,
+      as.numeric(reported_revenue) / as.numeric(budget),
+      NA_real_
+    )
+  )
+
+# Validate the complete dataset
+stopifnot(
+  nrow(tmdb_700) == 700,
+  !anyDuplicated(tmdb_700$movie_id),
+  !anyDuplicated(tmdb_700$tmdb_id),
+  identical(tmdb_700$movie_id, 1:700)
+)
+
+# Save all 700 records, including missing financial values
+write.csv(
+  tmdb_700,
+  "data/processed/movie_tmdb_700.csv",
+  row.names = FALSE
+)
+
+# Summarize financial-data coverage
+tmdb_700 |>
+  summarise(
+    total_movies = n(),
+    usable_movies = sum(financials_complete),
+    missing_financials = sum(!financials_complete),
+    coverage_pct = round(100 * mean(financials_complete), 1)
+  )
+
+# Verify saved file
+file.exists("data/processed/movie_tmdb_700.csv")
+
+```
+```{r}
+
+# Create an analysis dataset with complete financial information
+
+movie_analysis <- tmdb_700 |>
+  filter(
+    !is.na(budget),
+    budget > 0,
+    !is.na(reported_revenue),
+    reported_revenue > 0
+  ) |>
+  mutate(
+    box_office_to_budget_ratio =
+      as.numeric(reported_revenue) / as.numeric(budget)
+  ) |>
+  arrange(movie_id)
+
+# Validate the filtered dataset
+stopifnot(
+  nrow(movie_analysis) == 253,
+  !anyDuplicated(movie_analysis$movie_id),
+  !anyDuplicated(movie_analysis$tmdb_id),
+  all(is.finite(movie_analysis$box_office_to_budget_ratio)),
+  all(movie_analysis$box_office_to_budget_ratio > 0)
+)
+
+# Preserve original movie IDs for future joins
+# Do NOT renumber movie_id after filtering
+
+# Save the analysis-ready financial subset
+write.csv(
+  movie_analysis,
+  "data/processed/movie_analysis_253.csv",
+  row.names = FALSE
+)
+
+# Verify the saved file
+nrow(movie_analysis)
+file.exists("data/processed/movie_analysis_253.csv")
+
+```
+

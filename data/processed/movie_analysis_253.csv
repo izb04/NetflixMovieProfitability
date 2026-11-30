@@ -1,0 +1,254 @@
+"movie_id","tmdb_id","title","release_year","selection_method","tmdb_title","original_title","budget","reported_revenue","runtime_minutes","genres","original_language","tmdb_release_date","status","budget_available","revenue_available","financials_complete","box_office_to_budget_ratio","financial_source","us_theatrical_date","theatrical_year_matches"
+1,346698,"Barbie",2023,"intentional","Barbie","Barbie",1.45e+08,1447138421,114,"Comedy, Adventure, Fantasy","en","2023-07-19","Released",TRUE,TRUE,TRUE,9.98026497241379,"TMDb API","2023-07-21",TRUE
+2,872585,"Oppenheimer",2023,"intentional","Oppenheimer","Oppenheimer",1e+08,9.52e+08,181,"Drama, History, War","en","2023-07-19","Released",TRUE,TRUE,TRUE,9.52,"TMDb API","2023-07-21",TRUE
+3,666277,"Past Lives",2023,"intentional","Past Lives","Past Lives",1.2e+07,28126646,106,"Drama, Romance","en","2023-06-02","Released",TRUE,TRUE,TRUE,2.34388716666667,"TMDb API","2023-06-02",TRUE
+5,660360,"Noryang: Deadly Sea",2023,"random","Noryang: Deadly Sea","노량: 죽음의 바다",4e+07,34210966,153,"War, Action, History, Drama","ko","2023-12-20","Released",TRUE,TRUE,TRUE,0.85527415,"TMDb API","2023-12-22",TRUE
+6,594767,"Shazam! Fury of the Gods",2023,"random","Shazam! Fury of the Gods","Shazam! Fury of the Gods",1.1e+08,134221819,130,"Comedy, Action, Fantasy","en","2023-03-15","Released",TRUE,TRUE,TRUE,1.22019835454545,"TMDb API","2023-03-17",TRUE
+7,977506,"The Crime is Mine",2023,"random","The Crime is Mine","Mon crime",13700000,10436638,103,"Crime, Comedy, Mystery, Drama","fr","2023-02-24","Released",TRUE,TRUE,TRUE,0.761798394160584,"TMDb API","2023-12-25",TRUE
+8,758323,"The Pope's Exorcist",2023,"random","The Pope's Exorcist","The Pope's Exorcist",1.8e+07,76987621,103,"Horror, Thriller","en","2023-04-05","Released",TRUE,TRUE,TRUE,4.27709005555556,"TMDb API","2023-04-14",TRUE
+9,693134,"Dune: Part Two",2024,"intentional","Dune: Part Two","Dune: Part Two",1.9e+08,714844358,167,"Science Fiction, Adventure","en","2024-02-27","Released",TRUE,TRUE,TRUE,3.76233872631579,"TMDb API","2024-03-01",TRUE
+10,933260,"The Substance",2024,"intentional","The Substance","The Substance",17500000,77316812,142,"Horror, Science Fiction","en","2024-09-18","Released",TRUE,TRUE,TRUE,4.41810354285714,"TMDb API","2024-09-20",TRUE
+11,1013850,"A Real Pain",2024,"random","A Real Pain","A Real Pain",3e+06,24856027,90,"Comedy, Drama","en","2024-11-01","Released",TRUE,TRUE,TRUE,8.28534233333333,"TMDb API","2024-11-01",TRUE
+14,1100782,"Smile 2",2024,"random","Smile 2","Smile 2",2.8e+07,138128854,127,"Horror, Mystery","en","2024-10-16","Released",TRUE,TRUE,TRUE,4.93317335714286,"TMDb API","2024-10-18",TRUE
+17,324544,"In the Lost Lands",2025,"random","In the Lost Lands","In the Lost Lands",5.5e+07,4755330,101,"Action, Adventure, Fantasy, Horror","en","2025-02-27","Released",TRUE,TRUE,TRUE,0.0864605454545455,"TMDb API","2025-03-07",TRUE
+18,1379266,"Kokuho",2025,"random","Kokuho","国宝",8e+06,134421151,174,"Drama","ja","2025-06-06","Released",TRUE,TRUE,TRUE,16.802643875,"TMDb API","2025-11-14",TRUE
+19,1205229,"Night of the Zoopocalypse",2025,"random","Night of the Zoopocalypse","Night of the Zoopocalypse",1.2e+07,8860435,91,"Animation, Comedy, Horror, Adventure, Science Fiction, Family","en","2025-01-23","Released",TRUE,TRUE,TRUE,0.738369583333333,"TMDb API","2025-03-07",TRUE
+20,975225,"Spinal Tap II: The End Continues",2025,"random","Spinal Tap II: The End Continues","Spinal Tap II: The End Continues",22600000,3344424,83,"Comedy, Music","en","2025-09-12","Released",TRUE,TRUE,TRUE,0.147983362831858,"TMDb API","2025-09-12",TRUE
+21,447365,"Guardians of the Galaxy Vol. 3",2023,"random_expansion",NA,NA,2.5e+08,845550000,150,"Science Fiction, Adventure, Action","en","2023-05-03","Released",TRUE,TRUE,TRUE,3.3822,NA,NA,NA
+22,493529,"Dungeons & Dragons: Honor Among Thieves",2023,"random_expansion",NA,NA,1.51e+08,208200000,134,"Adventure, Fantasy, Comedy","en","2023-03-23","Released",TRUE,TRUE,TRUE,1.37880794701987,NA,NA,NA
+26,553147,"Fool's Paradise",2023,"random_expansion",NA,NA,3e+06,885712,98,"Comedy","en","2023-05-12","Released",TRUE,TRUE,TRUE,0.295237333333333,NA,NA,NA
+27,555285,"Are You There God? It's Me, Margaret.",2023,"random_expansion",NA,NA,3e+07,21800000,106,"Comedy, Drama","en","2023-03-29","Released",TRUE,TRUE,TRUE,0.726666666666667,NA,NA,NA
+28,565770,"Blue Beetle",2023,"random_expansion",NA,NA,1.04e+08,130788072,128,"Action, Science Fiction, Adventure","en","2023-08-16","Released",TRUE,TRUE,TRUE,1.25757761538462,NA,NA,NA
+29,569094,"Spider-Man: Across the Spider-Verse",2023,"random_expansion",NA,NA,1e+08,690897910,140,"Animation, Action, Adventure, Science Fiction","en","2023-05-31","Released",TRUE,TRUE,TRUE,6.9089791,NA,NA,NA
+30,572802,"Aquaman and the Lost Kingdom",2023,"random_expansion",NA,NA,2.05e+08,440181226,124,"Action, Adventure, Fantasy","en","2023-12-20","Released",TRUE,TRUE,TRUE,2.14722549268293,NA,NA,NA
+31,614930,"Teenage Mutant Ninja Turtles: Mutant Mayhem",2023,"random_expansion",NA,NA,7.5e+07,180513586,100,"Animation, Comedy, Action, Science Fiction","en","2023-07-31","Released",TRUE,TRUE,TRUE,2.40684781333333,NA,NA,NA
+34,631842,"Knock at the Cabin",2023,"random_expansion",NA,NA,2e+07,54700000,100,"Thriller, Horror, Mystery","en","2023-02-01","Released",TRUE,TRUE,TRUE,2.735,NA,NA,NA
+35,640146,"Ant-Man and the Wasp: Quantumania",2023,"random_expansion",NA,NA,2e+08,476071180,125,"Action, Adventure, Science Fiction","en","2023-02-15","Released",TRUE,TRUE,TRUE,2.3803559,NA,NA,NA
+36,664341,"Eileen",2023,"random_expansion",NA,NA,1.6e+07,1560142,98,"Thriller, Crime","en","2023-12-01","Released",TRUE,TRUE,TRUE,0.097508875,NA,NA,NA
+39,709631,"Cobweb",2023,"random_expansion",NA,NA,1.3e+07,10091821,88,"Horror","en","2023-07-19","Released",TRUE,TRUE,TRUE,0.776293923076923,NA,NA,NA
+40,713704,"Evil Dead Rise",2023,"random_expansion",NA,NA,1.5e+07,147256372,96,"Horror, Thriller","en","2023-04-12","Released",TRUE,TRUE,TRUE,9.81709146666667,NA,NA,NA
+41,717930,"Kandahar",2023,"random_expansion",NA,NA,3e+07,9400000,119,"Action, Thriller, War","en","2023-05-25","Released",TRUE,TRUE,TRUE,0.313333333333333,NA,NA,NA
+44,734002,"The Peasants",2023,"random_expansion",NA,NA,7475000,10064347,115,"Animation, History, Drama","pl","2023-10-13","Released",TRUE,TRUE,TRUE,1.34640093645485,NA,NA,NA
+45,739405,"Operation Fortune: Ruse de Guerre",2023,"random_expansion",NA,NA,5e+07,48983306,114,"Action, Thriller","en","2023-01-04","Released",TRUE,TRUE,TRUE,0.97966612,NA,NA,NA
+48,753091,"The Moon",2023,"random_expansion",NA,NA,2e+07,92718,129,"Drama, Adventure, Science Fiction","ko","2023-08-02","Released",TRUE,TRUE,TRUE,0.0046359,NA,NA,NA
+52,804150,"Cocaine Bear",2023,"random_expansion",NA,NA,32500000,88314672,95,"Thriller, Comedy, Crime","en","2023-02-22","Released",TRUE,TRUE,TRUE,2.71737452307692,NA,NA,NA
+53,807172,"The Exorcist: Believer",2023,"random_expansion",NA,NA,3e+07,137055039,111,"Horror","en","2023-10-04","Released",TRUE,TRUE,TRUE,4.5685013,NA,NA,NA
+57,823452,"The Boys in the Boat",2023,"random_expansion",NA,NA,4e+07,54401583,123,"Drama, History","en","2023-12-25","Released",TRUE,TRUE,TRUE,1.360039575,NA,NA,NA
+60,844417,"Marlowe",2023,"random_expansion",NA,NA,2e+07,6262663,109,"Crime","en","2023-02-15","Released",TRUE,TRUE,TRUE,0.31313315,NA,NA,NA
+64,882569,"Guy Ritchie's The Covenant",2023,"random_expansion",NA,NA,5.5e+07,21948551,123,"War, Action, Thriller","en","2023-04-19","Released",TRUE,TRUE,TRUE,0.399064563636364,NA,NA,NA
+66,893723,"PAW Patrol: The Mighty Movie",2023,"random_expansion",NA,NA,3e+07,202231360,88,"Adventure, Animation, Comedy, Science Fiction, Family, Action","en","2023-09-21","Released",TRUE,TRUE,TRUE,6.74104533333333,NA,NA,NA
+72,925263,"A Brighter Tomorrow",2023,"random_expansion",NA,NA,13266839,6551542,96,"Comedy","it","2023-04-20","Released",TRUE,TRUE,TRUE,0.493828409314382,NA,NA,NA
+80,980026,"The Promised Land",2023,"random_expansion",NA,NA,8500000,2246680,127,"Action, Drama, History","da","2023-10-05","Released",TRUE,TRUE,TRUE,0.264315294117647,NA,NA,NA
+81,980489,"Gran Turismo",2023,"random_expansion",NA,NA,6e+07,121700000,135,"Drama","en","2023-08-09","Released",TRUE,TRUE,TRUE,2.02833333333333,NA,NA,NA
+82,982271,"Book Club: The Next Chapter",2023,"random_expansion",NA,NA,2e+07,27849137,108,"Comedy, Romance","en","2023-05-11","Released",TRUE,TRUE,TRUE,1.39245685,NA,NA,NA
+86,986054,"Theater Camp",2023,"random_expansion",NA,NA,5e+06,4400000,93,"Comedy","en","2023-07-13","Released",TRUE,TRUE,TRUE,0.88,NA,NA,NA
+94,1016346,"MR-9: Do or Die",2023,"random_expansion",NA,NA,6700000,7100000,107,"Action, Drama, Thriller","bn","2023-08-25","Released",TRUE,TRUE,TRUE,1.05970149253731,NA,NA,NA
+95,1022796,"Wish",2023,"random_expansion",NA,NA,1.75e+08,254997360,95,"Animation, Family, Fantasy, Adventure","en","2023-11-13","Released",TRUE,TRUE,TRUE,1.45712777142857,NA,NA,NA
+100,1056360,"American Fiction",2023,"random_expansion",NA,NA,1.6e+07,22483370,117,"Comedy, Drama","en","2023-11-10","Released",TRUE,TRUE,TRUE,1.405210625,NA,NA,NA
+102,1058694,"Radical",2023,"random_expansion",NA,NA,1e+07,21761164,125,"Drama","es","2023-10-19","Released",TRUE,TRUE,TRUE,2.1761164,NA,NA,NA
+120,1160164,"TAYLOR SWIFT | THE ERAS TOUR",2023,"random_expansion",NA,NA,1.5e+07,261656269,169,"Music","en","2023-10-13","Released",TRUE,TRUE,TRUE,17.4437512666667,NA,NA,NA
+122,507241,"The Killer's Game",2024,"random_expansion",NA,NA,3e+07,5928351,106,"Action, Comedy, Thriller","en","2024-09-12","Released",TRUE,TRUE,TRUE,0.1976117,NA,NA,NA
+123,516729,"Paddington in Peru",2024,"random_expansion",NA,NA,9e+07,2.11e+08,106,"Adventure, Comedy, Family","en","2024-11-08","Released",TRUE,TRUE,TRUE,2.34444444444444,NA,NA,NA
+124,533535,"Deadpool & Wolverine",2024,"random_expansion",NA,NA,556800000,1338073645,128,"Action, Comedy, Science Fiction","en","2024-07-24","Released",TRUE,TRUE,TRUE,2.40314950610632,NA,NA,NA
+125,539972,"Kraven the Hunter",2024,"random_expansion",NA,NA,1.3e+08,62076533,127,"Action, Adventure, Thriller","en","2024-12-11","Released",TRUE,TRUE,TRUE,0.477511792307692,NA,NA,NA
+126,560016,"Monkey Man",2024,"random_expansion",NA,NA,1e+07,35271631,122,"Thriller, Crime, Action","en","2024-04-03","Released",TRUE,TRUE,TRUE,3.5271631,NA,NA,NA
+127,586353,"The Master and Margarita",2024,"random_expansion",NA,NA,1.5e+07,28013812,157,"Fantasy, Drama","ru","2024-01-25","Released",TRUE,TRUE,TRUE,1.86758746666667,NA,NA,NA
+128,618588,"Arthur the King",2024,"random_expansion",NA,NA,1.9e+07,40829138,107,"Adventure, Drama","en","2024-02-22","Released",TRUE,TRUE,TRUE,2.148902,NA,NA,NA
+130,673593,"Mean Girls",2024,"random_expansion",NA,NA,3.6e+07,104970953,113,"Comedy","en","2024-01-10","Released",TRUE,TRUE,TRUE,2.91585980555556,NA,NA,NA
+132,762509,"Mufasa: The Lion King",2024,"random_expansion",NA,NA,2e+08,722631756,118,"Adventure, Family, Animation","en","2024-12-18","Released",TRUE,TRUE,TRUE,3.61315878,NA,NA,NA
+133,790462,"I.S.S.",2024,"random_expansion",NA,NA,13800000,6605079,96,"Science Fiction, Thriller","en","2024-01-19","Released",TRUE,TRUE,TRUE,0.478628913043478,NA,NA,NA
+135,826510,"Harold and the Purple Crayon",2024,"random_expansion",NA,NA,4e+07,32227855,90,"Family, Comedy, Adventure, Fantasy","en","2024-07-31","Released",TRUE,TRUE,TRUE,0.805696375,NA,NA,NA
+136,831815,"Saving Bikini Bottom: The Sandy Cheeks Movie",2024,"random_expansion",NA,NA,1e+08,1e+08,87,"Family, Comedy, Adventure, Animation","en","2024-10-01","Released",TRUE,TRUE,TRUE,1,NA,NA,NA
+138,866398,"The Beekeeper",2024,"random_expansion",NA,NA,4e+07,162619535,106,"Action, Crime, Thriller","en","2024-01-08","Released",TRUE,TRUE,TRUE,4.065488375,NA,NA,NA
+140,917496,"Beetlejuice Beetlejuice",2024,"random_expansion",NA,NA,9.9e+07,452000435,105,"Comedy, Fantasy, Horror","en","2024-09-04","Released",TRUE,TRUE,TRUE,4.56566095959596,NA,NA,NA
+141,923667,"Twilight of the Warriors: Walled In",2024,"random_expansion",NA,NA,38400000,95399186,126,"Action, Crime, Thriller","cn","2024-05-01","Released",TRUE,TRUE,TRUE,2.48435380208333,NA,NA,NA
+146,940139,"Here",2024,"random_expansion",NA,NA,4e+07,15397270,104,"Drama","en","2024-10-30","Released",TRUE,TRUE,TRUE,0.38493175,NA,NA,NA
+147,956842,"Fly Me to the Moon",2024,"random_expansion",NA,NA,1e+08,42260534,132,"Romance, Comedy","en","2024-07-10","Released",TRUE,TRUE,TRUE,0.42260534,NA,NA,NA
+148,970347,"The Killer",2024,"random_expansion",NA,NA,3e+07,318618,126,"Action, Thriller, Crime","en","2024-08-22","Released",TRUE,TRUE,TRUE,0.0106206,NA,NA,NA
+151,974576,"Conclave",2024,"random_expansion",NA,NA,2e+07,115657988,120,"Drama, Thriller","en","2024-10-25","Released",TRUE,TRUE,TRUE,5.7828994,NA,NA,NA
+152,975056,"Cabrini",2024,"random_expansion",NA,NA,5e+07,20592796,142,"History, Drama","en","2024-03-07","Released",TRUE,TRUE,TRUE,0.41185592,NA,NA,NA
+153,975773,"Wicked Little Letters",2024,"random_expansion",NA,NA,12600000,27219729,100,"Comedy, Drama, Mystery","en","2024-02-23","Released",TRUE,TRUE,TRUE,2.16029595238095,NA,NA,NA
+157,993784,"Lisa Frankenstein",2024,"random_expansion",NA,NA,13400000,9927714,102,"Horror, Comedy, Romance","en","2024-02-07","Released",TRUE,TRUE,TRUE,0.740874179104478,NA,NA,NA
+158,999582,"Babes",2024,"random_expansion",NA,NA,3700000,3663309,104,"Comedy","en","2024-05-17","Released",TRUE,TRUE,TRUE,0.990083513513514,NA,NA,NA
+159,1012201,"HAIKYU!! The Dumpster Battle",2024,"random_expansion",NA,NA,5e+06,100255784,84,"Animation, Comedy","ja","2024-02-16","Released",TRUE,TRUE,TRUE,20.0511568,NA,NA,NA
+162,1019939,"Hundreds of Beavers",2024,"random_expansion",NA,NA,150000,1267995,108,"Comedy, Adventure","en","2024-01-26","Released",TRUE,TRUE,TRUE,8.4533,NA,NA,NA
+166,1035048,"Elevation",2024,"random_expansion",NA,NA,1.8e+07,3300000,91,"Action, Science Fiction, Thriller","en","2024-11-07","Released",TRUE,TRUE,TRUE,0.183333333333333,NA,NA,NA
+169,1059128,"Queer",2024,"random_expansion",NA,NA,53400000,5450715,138,"Drama, Romance","en","2024-11-27","Released",TRUE,TRUE,TRUE,0.102073314606742,NA,NA,NA
+172,1072342,"Night Swim",2024,"random_expansion",NA,NA,1.5e+07,54785387,98,"Horror","en","2024-01-03","Released",TRUE,TRUE,TRUE,3.65235913333333,NA,NA,NA
+178,1082195,"The Order",2024,"random_expansion",NA,NA,2e+07,1970445,116,"Crime, Drama, Thriller","en","2024-12-05","Released",TRUE,TRUE,TRUE,0.09852225,NA,NA,NA
+180,1094274,"Y2K",2024,"random_expansion",NA,NA,1.5e+07,4481473,91,"Science Fiction, Horror, Comedy","en","2024-12-06","Released",TRUE,TRUE,TRUE,0.298764866666667,NA,NA,NA
+182,1109255,"Parthenope",2024,"random_expansion",NA,NA,3.2e+07,10361110,137,"Drama","it","2024-10-24","Released",TRUE,TRUE,TRUE,0.3237846875,NA,NA,NA
+183,1111873,"Abigail",2024,"random_expansion",NA,NA,2.8e+07,43015969,109,"Horror, Thriller, Comedy","en","2024-04-16","Released",TRUE,TRUE,TRUE,1.53628460714286,NA,NA,NA
+192,1151244,"Vermiglio",2024,"random_expansion",NA,NA,4600000,4380000,119,"Drama","it","2024-09-19","Released",TRUE,TRUE,TRUE,0.952173913043478,NA,NA,NA
+194,1166133,"Bramayugam",2024,"random_expansion",NA,NA,3300000,1e+07,139,"Drama, Horror, Thriller","ml","2024-02-15","Released",TRUE,TRUE,TRUE,3.03030303030303,NA,NA,NA
+197,1186532,"The Forge",2024,"random_expansion",NA,NA,5e+06,40392664,123,"Drama, Family","en","2024-08-22","Released",TRUE,TRUE,TRUE,8.0785328,NA,NA,NA
+198,1187619,"Shaitaan",2024,"random_expansion",NA,NA,7800000,9600000,132,"Thriller, Horror","hi","2024-03-08","Released",TRUE,TRUE,TRUE,1.23076923076923,NA,NA,NA
+202,1214509,"In a Violent Nature",2024,"random_expansion",NA,NA,6e+05,4561656,94,"Horror, Thriller","en","2024-05-31","Released",TRUE,TRUE,TRUE,7.60276,NA,NA,NA
+204,1225377,"The Mouse Trap",2024,"random_expansion",NA,NA,8e+05,5737,80,"Horror, Thriller","en","2024-08-23","Released",TRUE,TRUE,TRUE,0.00717125,NA,NA,NA
+207,1241982,"Moana 2",2024,"random_expansion",NA,NA,1.5e+08,1059242164,100,"Adventure, Animation, Comedy, Family, Fantasy","en","2024-11-21","Released",TRUE,TRUE,TRUE,7.06161442666667,NA,NA,NA
+211,1278101,"Big World",2024,"random_expansion",NA,NA,7e+06,109500000,131,"Drama, Family","zh","2024-12-27","Released",TRUE,TRUE,TRUE,15.6428571428571,NA,NA,NA
+212,1278263,"The Seed of the Sacred Fig",2024,"random_expansion",NA,NA,3e+06,6501810,167,"Drama, Thriller, Crime","fr","2024-09-18","Released",TRUE,TRUE,TRUE,2.16727,NA,NA,NA
+222,425274,"Now You See Me: Now You Don't",2025,"random_expansion",NA,NA,9e+07,243700000,112,"Crime, Thriller","en","2025-11-12","Released",TRUE,TRUE,TRUE,2.70777777777778,NA,NA,NA
+223,552524,"Lilo & Stitch",2025,"random_expansion",NA,NA,1e+08,1038027526,108,"Family, Science Fiction, Comedy","en","2025-05-17","Released",TRUE,TRUE,TRUE,10.38027526,NA,NA,NA
+226,798645,"The Running Man",2025,"random_expansion",NA,NA,1.1e+08,6.9e+07,136,"Action, Thriller, Science Fiction","en","2025-11-11","Released",TRUE,TRUE,TRUE,0.627272727272727,NA,NA,NA
+227,804370,"Arco",2025,"random_expansion",NA,NA,1e+07,4570178,89,"Adventure, Animation, Family, Science Fiction","fr","2025-10-22","Released",TRUE,TRUE,TRUE,0.4570178,NA,NA,NA
+228,822119,"Captain America: Brave New World",2025,"random_expansion",NA,NA,1.8e+08,415101577,119,"Action, Thriller, Science Fiction","en","2025-02-12","Released",TRUE,TRUE,TRUE,2.30611987222222,NA,NA,NA
+229,858024,"Hamnet",2025,"random_expansion",NA,NA,3.5e+07,107756183,125,"Drama, Romance","en","2025-11-26","Released",TRUE,TRUE,TRUE,3.07874808571429,NA,NA,NA
+230,911430,"F1",2025,"random_expansion",NA,NA,3e+08,634142436,156,"Action, Drama","en","2025-06-25","Released",TRUE,TRUE,TRUE,2.11380812,NA,NA,NA
+235,972533,"Last Breath",2025,"random_expansion",NA,NA,23800000,24823454,93,"Thriller, Drama","en","2025-02-24","Released",TRUE,TRUE,TRUE,1.04300226890756,NA,NA,NA
+236,986056,"Thunderbolts*",2025,"random_expansion",NA,NA,1.8e+08,382436917,127,"Action, Science Fiction, Adventure","en","2025-04-30","Released",TRUE,TRUE,TRUE,2.12464953888889,NA,NA,NA
+240,1022787,"Elio",2025,"random_expansion",NA,NA,1.5e+08,154291182,98,"Animation, Adventure, Science Fiction, Family, Comedy","en","2025-06-18","Released",TRUE,TRUE,TRUE,1.02860788,NA,NA,NA
+241,1035259,"The Naked Gun",2025,"random_expansion",NA,NA,4.2e+07,102147396,85,"Comedy, Crime, Action","en","2025-07-30","Released",TRUE,TRUE,TRUE,2.43208085714286,NA,NA,NA
+242,1061474,"Superman",2025,"random_expansion",NA,NA,2.25e+08,618723803,130,"Science Fiction, Adventure, Action","en","2025-07-09","Released",TRUE,TRUE,TRUE,2.74988356888889,NA,NA,NA
+246,1083433,"I Know What You Did Last Summer",2025,"random_expansion",NA,NA,1.8e+07,64808120,111,"Horror, Thriller, Mystery","en","2025-07-16","Released",TRUE,TRUE,TRUE,3.60045111111111,NA,NA,NA
+247,1083968,"Locked",2025,"random_expansion",NA,NA,2e+07,4647059,95,"Horror, Thriller","en","2025-03-19","Released",TRUE,TRUE,TRUE,0.23235295,NA,NA,NA
+248,1084242,"Zootopia 2",2025,"random_expansion",NA,NA,1.5e+08,1868208796,108,"Adventure, Animation, Comedy, Mystery, Family","en","2025-11-26","Released",TRUE,TRUE,TRUE,12.4547253066667,NA,NA,NA
+253,1107325,"Witchboard",2025,"random_expansion",NA,NA,2e+07,480640,113,"Horror","en","2025-08-14","Released",TRUE,TRUE,TRUE,0.024032,NA,NA,NA
+256,1140535,"Presence",2025,"random_expansion",NA,NA,2e+06,11069405,84,"Horror, Drama","en","2025-01-17","Released",TRUE,TRUE,TRUE,5.5347025,NA,NA,NA
+259,1155281,"Creation of the Gods II: Demon Force",2025,"random_expansion",NA,NA,1.2e+08,172619925,145,"Action, Fantasy, War","zh","2025-01-29","Released",TRUE,TRUE,TRUE,1.438499375,NA,NA,NA
+265,1197306,"A Working Man",2025,"random_expansion",NA,NA,4e+07,89400711,116,"Action, Crime, Thriller","en","2025-03-26","Released",TRUE,TRUE,TRUE,2.235017775,NA,NA,NA
+266,1205515,"Sorry, Baby",2025,"random_expansion",NA,NA,1500000,2279895,103,"Drama, Comedy","en","2025-06-27","Released",TRUE,TRUE,TRUE,1.51993,NA,NA,NA
+271,1212855,"Fight or Flight",2025,"random_expansion",NA,NA,4e+07,2482071,102,"Action, Comedy, Thriller","en","2025-04-03","Released",TRUE,TRUE,TRUE,0.062051775,NA,NA,NA
+273,1220564,"The Secret Agent",2025,"random_expansion",NA,NA,5e+06,18988224,161,"Thriller, Drama, Crime","pt","2025-07-23","Released",TRUE,TRUE,TRUE,3.7976448,NA,NA,NA
+275,1241436,"Warfare",2025,"random_expansion",NA,NA,2e+07,35052980,95,"War, Action","en","2025-04-09","Released",TRUE,TRUE,TRUE,1.752649,NA,NA,NA
+278,1245347,"Twinless",2025,"random_expansion",NA,NA,2e+06,1400477,100,"Comedy, Drama","en","2025-09-04","Released",TRUE,TRUE,TRUE,0.7002385,NA,NA,NA
+279,1246049,"Dracula",2025,"random_expansion",NA,NA,5.2e+07,42415061,130,"Horror, Fantasy, Romance","fr","2025-07-30","Released",TRUE,TRUE,TRUE,0.81567425,NA,NA,NA
+288,1284120,"The Ugly Stepsister",2025,"random_expansion",NA,NA,4250000,5325096,109,"Horror, Comedy, Drama","no","2025-03-07","Released",TRUE,TRUE,TRUE,1.25296376470588,NA,NA,NA
+290,1285965,"Dangerous Animals",2025,"random_expansion",NA,NA,2e+06,9207791,98,"Horror, Thriller","en","2025-06-05","Released",TRUE,TRUE,TRUE,4.6038955,NA,NA,NA
+291,1289936,"Downton Abbey: The Grand Finale",2025,"random_expansion",NA,NA,5e+07,107929546,123,"Drama, Romance","en","2025-09-10","Released",TRUE,TRUE,TRUE,2.15859092,NA,NA,NA
+301,1317149,"I Swear",2025,"random_expansion",NA,NA,3730000,15564404,121,"Drama, History","en","2025-09-22","Released",TRUE,TRUE,TRUE,4.17276246648794,NA,NA,NA
+303,1330421,"Bone Lake",2025,"random_expansion",NA,NA,1e+06,1688650,94,"Horror, Mystery, Thriller","en","2025-10-02","Released",TRUE,TRUE,TRUE,1.68865,NA,NA,NA
+316,1443940,"Truth & Treason",2025,"random_expansion",NA,NA,1.5e+07,6045655,121,"History, Drama, Thriller","en","2025-10-16","Released",TRUE,TRUE,TRUE,0.403043666666667,NA,NA,NA
+317,1456349,"It Was Just an Accident",2025,"random_expansion",NA,NA,6e+06,9602793,103,"Drama, Thriller, Crime, Mystery","fr","2025-10-01","Released",TRUE,TRUE,TRUE,1.6004655,NA,NA,NA
+322,467244,"The Zone of Interest",2023,"random_expansion",NA,NA,1.5e+07,52631884,105,"Drama, History, War","en","2023-12-15","Released",TRUE,TRUE,TRUE,3.50879226666667,NA,NA,NA
+323,496450,"Miraculous: Ladybug & Cat Noir, The Movie",2023,"random_expansion",NA,NA,8.6e+07,40208268,105,"Animation, Fantasy, Action, Romance, Family","fr","2023-07-05","Released",TRUE,TRUE,TRUE,0.467538,NA,NA,NA
+327,646389,"Plane",2023,"random_expansion",NA,NA,2.5e+07,74515586,107,"Action, Adventure, Thriller","en","2023-01-11","Released",TRUE,TRUE,TRUE,2.98062344,NA,NA,NA
+328,677179,"Creed III",2023,"random_expansion",NA,NA,7.5e+07,275300000,116,"Drama, Action","en","2023-03-01","Released",TRUE,TRUE,TRUE,3.67066666666667,NA,NA,NA
+332,747188,"Asteroid City",2023,"random_expansion",NA,NA,2.5e+07,53857743,105,"Comedy, Drama","en","2023-06-08","Released",TRUE,TRUE,TRUE,2.15430972,NA,NA,NA
+333,768362,"Missing",2023,"random_expansion",NA,NA,7e+06,48767848,111,"Drama, Mystery, Thriller","en","2023-01-19","Released",TRUE,TRUE,TRUE,6.96683542857143,NA,NA,NA
+335,814776,"Bottoms",2023,"random_expansion",NA,NA,11300000,12976079,91,"Comedy","en","2023-08-25","Released",TRUE,TRUE,TRUE,1.14832557522124,NA,NA,NA
+337,839369,"May December",2023,"random_expansion",NA,NA,2e+07,4232370,117,"Drama","en","2023-11-16","Released",TRUE,TRUE,TRUE,0.2116185,NA,NA,NA
+338,843394,"Cat Person",2023,"random_expansion",NA,NA,1.2e+07,282000,118,"Thriller, Comedy","en","2023-10-06","Released",TRUE,TRUE,TRUE,0.0235,NA,NA,NA
+341,872906,"Jawan",2023,"random_expansion",NA,NA,31736340,136675088,169,"Action, Thriller","hi","2023-09-07","Released",TRUE,TRUE,TRUE,4.30658002781669,NA,NA,NA
+346,926393,"The Equalizer 3",2023,"random_expansion",NA,NA,7e+07,191067560,109,"Action, Thriller, Crime","en","2023-08-30","Released",TRUE,TRUE,TRUE,2.72953657142857,NA,NA,NA
+347,927107,"The Bricklayer",2023,"random_expansion",NA,NA,23900000,899683,110,"Action, Thriller","en","2023-12-14","Released",TRUE,TRUE,TRUE,0.037643640167364,NA,NA,NA
+353,964980,"Air",2023,"random_expansion",NA,NA,8e+07,90100000,112,"Drama, History","en","2023-04-05","Released",TRUE,TRUE,TRUE,1.12625,NA,NA,NA
+356,976893,"Perfect Days",2023,"random_expansion",NA,NA,1.4e+07,24094016,124,"Drama","ja","2023-11-10","Released",TRUE,TRUE,TRUE,1.72100114285714,NA,NA,NA
+357,986280,"Fallen Leaves",2023,"random_expansion",NA,NA,1480000,12400000,81,"Romance, Drama, Comedy","fi","2023-09-14","Released",TRUE,TRUE,TRUE,8.37837837837838,NA,NA,NA
+358,988402,"Humanist Vampire Seeking Consenting Suicidal Person",2023,"random_expansion",NA,NA,3e+06,97578,91,"Comedy, Fantasy, Horror","fr","2023-10-13","Released",TRUE,TRUE,TRUE,0.032526,NA,NA,NA
+359,989672,"Just the Two of Us",2023,"random_expansion",NA,NA,6300000,5099005,105,"Thriller, Drama, Romance","fr","2023-05-24","Released",TRUE,TRUE,TRUE,0.809365873015873,NA,NA,NA
+366,1053600,"20,000 Species of Bees",2023,"random_expansion",NA,NA,2e+06,1193593,127,"Drama","es","2023-04-21","Released",TRUE,TRUE,TRUE,0.5967965,NA,NA,NA
+370,1071215,"Thanksgiving",2023,"random_expansion",NA,NA,1.5e+07,46553280,106,"Horror, Mystery","en","2023-11-16","Released",TRUE,TRUE,TRUE,3.103552,NA,NA,NA
+381,402431,"Wicked",2024,"random_expansion",NA,NA,1.5e+08,763963597,162,"Drama, Romance, Fantasy","en","2024-11-20","Released",TRUE,TRUE,TRUE,5.09309064666667,NA,NA,NA
+382,413846,"1992",2024,"random_expansion",NA,NA,6500000,2900000,96,"Crime, Thriller, Action","en","2024-08-29","Released",TRUE,TRUE,TRUE,0.446153846153846,NA,NA,NA
+383,592831,"Megalopolis",2024,"random_expansion",NA,NA,1.2e+08,14387154,138,"Science Fiction, Drama, Fantasy","en","2024-09-25","Released",TRUE,TRUE,TRUE,0.11989295,NA,NA,NA
+385,647245,"Reagan",2024,"random_expansion",NA,NA,2.5e+07,30107173,141,"History, Drama","en","2024-08-29","Released",TRUE,TRUE,TRUE,1.20428692,NA,NA,NA
+387,746036,"The Fall Guy",2024,"random_expansion",NA,NA,1.25e+08,181073291,127,"Action, Comedy, Romance","en","2024-04-24","Released",TRUE,TRUE,TRUE,1.448586328,NA,NA,NA
+388,823219,"Flow",2024,"random_expansion",NA,NA,3700000,17660107,85,"Adventure, Animation, Family, Fantasy","lv","2024-08-29","Released",TRUE,TRUE,TRUE,4.77300189189189,NA,NA,NA
+389,840705,"Blink Twice",2024,"random_expansion",NA,NA,2e+07,46393906,103,"Mystery, Thriller","en","2024-08-21","Released",TRUE,TRUE,TRUE,2.3196953,NA,NA,NA
+390,870360,"The Day the Earth Blew Up: A Looney Tunes Movie",2024,"random_expansion",NA,NA,1.5e+07,15076954,91,"Family, Comedy, Adventure, Animation, Science Fiction","en","2024-08-01","Released",TRUE,TRUE,TRUE,1.00513026666667,NA,NA,NA
+392,938614,"Late Night with the Devil",2024,"random_expansion",NA,NA,1e+06,16765533,93,"Horror","en","2024-03-19","Released",TRUE,TRUE,TRUE,16.765533,NA,NA,NA
+393,948549,"Love Lies Bleeding",2024,"random_expansion",NA,NA,1e+07,12778225,104,"Crime, Romance, Thriller","en","2024-03-07","Released",TRUE,TRUE,TRUE,1.2778225,NA,NA,NA
+396,974036,"Ordinary Angels",2024,"random_expansion",NA,NA,1.3e+07,20571534,118,"Drama","en","2024-02-22","Released",TRUE,TRUE,TRUE,1.58242569230769,NA,NA,NA
+399,1016848,"The Front Room",2024,"random_expansion",NA,NA,3500000,3165361,94,"Horror","en","2024-09-05","Released",TRUE,TRUE,TRUE,0.904388857142857,NA,NA,NA
+404,1079091,"It Ends with Us",2024,"random_expansion",NA,NA,5.5e+07,351441044,131,"Drama, Romance","en","2024-08-07","Released",TRUE,TRUE,TRUE,6.38983716363636,NA,NA,NA
+405,1086747,"The Watchers",2024,"random_expansion",NA,NA,3e+07,51147812,102,"Fantasy, Horror, Mystery","en","2024-06-06","Released",TRUE,TRUE,TRUE,1.70492706666667,NA,NA,NA
+407,1087822,"Hellboy: The Crooked Man",2024,"random_expansion",NA,NA,2e+07,2014050,100,"Fantasy, Horror, Action","en","2024-08-29","Released",TRUE,TRUE,TRUE,0.1007025,NA,NA,NA
+413,1114513,"Speak No Evil",2024,"random_expansion",NA,NA,1.5e+07,77471907,110,"Horror, Thriller","en","2024-09-11","Released",TRUE,TRUE,TRUE,5.1647938,NA,NA,NA
+422,1155828,"Sing Sing",2024,"random_expansion",NA,NA,2e+06,3401789,107,"Drama","en","2024-07-12","Released",TRUE,TRUE,TRUE,1.7008945,NA,NA,NA
+434,1242372,"Escape from the 21st Century",2024,"random_expansion",NA,NA,2e+06,15848000,98,"Science Fiction, Comedy, Action","zh","2024-07-18","Released",TRUE,TRUE,TRUE,7.924,NA,NA,NA
+441,541671,"Ballerina",2025,"random_expansion",NA,NA,9e+07,140201236,125,"Action, Thriller, Crime","en","2025-06-04","Released",TRUE,TRUE,TRUE,1.55779151111111,NA,NA,NA
+443,639988,"No Other Choice",2025,"random_expansion",NA,NA,12200000,40215368,139,"Comedy, Crime, Thriller","ko","2025-09-24","Released",TRUE,TRUE,TRUE,3.29634163934426,NA,NA,NA
+444,765897,"The Unbreakable Boy",2025,"random_expansion",NA,NA,6e+06,7511126,108,"Family, Drama","en","2025-02-20","Released",TRUE,TRUE,TRUE,1.25185433333333,NA,NA,NA
+446,774370,"Dog Man",2025,"random_expansion",NA,NA,4e+07,145603415,89,"Family, Comedy, Adventure, Animation, Action","en","2025-01-24","Released",TRUE,TRUE,TRUE,3.640085375,NA,NA,NA
+447,842924,"The Life of Chuck",2025,"random_expansion",NA,NA,2.5e+07,19700844,111,"Drama, Fantasy","en","2025-06-02","Released",TRUE,TRUE,TRUE,0.78803376,NA,NA,NA
+448,934456,"Americana",2025,"random_expansion",NA,NA,9e+06,5e+05,107,"Crime, Western, Comedy","en","2025-08-15","Released",TRUE,TRUE,TRUE,0.0555555555555556,NA,NA,NA
+449,936108,"Smurfs",2025,"random_expansion",NA,NA,5.8e+07,124157356,89,"Animation, Family, Fantasy","en","2025-06-30","Released",TRUE,TRUE,TRUE,2.14064406896552,NA,NA,NA
+451,986097,"HIM",2025,"random_expansion",NA,NA,2.7e+07,27834512,96,"Horror, Mystery, Thriller","en","2025-09-17","Released",TRUE,TRUE,TRUE,1.03090785185185,NA,NA,NA
+452,1011477,"Karate Kid: Legends",2025,"random_expansion",NA,NA,4.5e+07,117105466,94,"Action, Adventure, Drama","en","2025-05-08","Released",TRUE,TRUE,TRUE,2.60234368888889,NA,NA,NA
+454,1013601,"The Alto Knights",2025,"random_expansion",NA,NA,4.5e+07,10225566,122,"Crime, Drama","en","2025-03-19","Released",TRUE,TRUE,TRUE,0.2272348,NA,NA,NA
+455,1054867,"One Battle After Another",2025,"random_expansion",NA,NA,1.75e+08,209377100,162,"Thriller, Crime, Comedy","en","2025-09-23","Released",TRUE,TRUE,TRUE,1.19644057142857,NA,NA,NA
+456,1083637,"Kantara - A Legend: Chapter 1",2025,"random_expansion",NA,NA,1.4e+07,9.1e+07,165,"Action, Drama, Fantasy","kn","2025-10-02","Released",TRUE,TRUE,TRUE,6.5,NA,NA,NA
+457,1087891,"The Amateur",2025,"random_expansion",NA,NA,6e+07,96000836,123,"Thriller, Action","en","2025-04-09","Released",TRUE,TRUE,TRUE,1.60001393333333,NA,NA,NA
+458,1125257,"Freakier Friday",2025,"random_expansion",NA,NA,4.2e+07,153176952,110,"Comedy, Fantasy, Family","en","2025-08-06","Released",TRUE,TRUE,TRUE,3.64707028571429,NA,NA,NA
+460,1137350,"The Phoenician Scheme",2025,"random_expansion",NA,NA,3e+07,40566381,102,"Comedy, Adventure, Thriller","en","2025-05-23","Released",TRUE,TRUE,TRUE,1.3522127,NA,NA,NA
+465,1175942,"The Bad Guys 2",2025,"random_expansion",NA,NA,8e+07,239676236,104,"Family, Comedy, Crime, Adventure, Animation, Action","en","2025-07-24","Released",TRUE,TRUE,TRUE,2.99595295,NA,NA,NA
+467,1228246,"Five Nights at Freddy's 2",2025,"random_expansion",NA,NA,3.6e+07,239568877,104,"Horror, Thriller","en","2025-12-03","Released",TRUE,TRUE,TRUE,6.65469102777778,NA,NA,NA
+471,1233575,"Black Bag",2025,"random_expansion",NA,NA,5e+07,43887905,94,"Mystery, Thriller","en","2025-03-12","Released",TRUE,TRUE,TRUE,0.8777581,NA,NA,NA
+472,1241634,"Saiyaara",2025,"random_expansion",NA,NA,5500000,63539300,150,"Romance, Drama, Music","hi","2025-07-18","Released",TRUE,TRUE,TRUE,11.5526,NA,NA,NA
+475,1244944,"The Woman in the Yard",2025,"random_expansion",NA,NA,1.2e+07,23311502,88,"Horror, Mystery","en","2025-03-27","Released",TRUE,TRUE,TRUE,1.94262516666667,NA,NA,NA
+477,1259102,"Eternity",2025,"random_expansion",NA,NA,1.2e+07,32867848,114,"Romance, Comedy, Drama","en","2025-11-10","Released",TRUE,TRUE,TRUE,2.73898733333333,NA,NA,NA
+488,1327862,"Regretting You",2025,"random_expansion",NA,NA,3e+07,90452948,116,"Romance, Drama","en","2025-10-22","Released",TRUE,TRUE,TRUE,3.01509826666667,NA,NA,NA
+490,1356670,"Late Shift",2025,"random_expansion",NA,NA,4600000,3995267,92,"Drama","de","2025-02-27","Released",TRUE,TRUE,TRUE,0.868536304347826,NA,NA,NA
+491,1371185,"Song Sung Blue",2025,"random_expansion",NA,NA,3e+07,57889762,133,"Music, Romance, Drama","en","2025-12-15","Released",TRUE,TRUE,TRUE,1.92965873333333,NA,NA,NA
+497,1422096,"Good Boy",2025,"random_expansion",NA,NA,70000,8854305,73,"Horror","en","2025-10-01","Released",TRUE,TRUE,TRUE,126.490071428571,NA,NA,NA
+502,459003,"Mavka: The Forest Song",2023,"random_expansion",NA,NA,5e+06,17974964,99,"Animation, Adventure, Family, Fantasy","uk","2023-03-02","Released",TRUE,TRUE,TRUE,3.5949928,NA,NA,NA
+503,502356,"The Super Mario Bros. Movie",2023,"random_expansion",NA,NA,1e+08,1360879735,93,"Family, Comedy, Adventure, Fantasy, Animation","en","2023-04-05","Released",TRUE,TRUE,TRUE,13.60879735,NA,NA,NA
+504,558915,"The Color Purple",2023,"random_expansion",NA,NA,9e+07,68919191,141,"Drama","en","2023-12-25","Released",TRUE,TRUE,TRUE,0.765768788888889,NA,NA,NA
+507,667717,"Deep Sea",2023,"random_expansion",NA,NA,28700000,136090000,112,"Animation, Adventure, Drama, Fantasy, Mystery","zh","2023-01-22","Released",TRUE,TRUE,TRUE,4.7418118466899,NA,NA,NA
+508,670292,"The Creator",2023,"random_expansion",NA,NA,8e+07,104272136,134,"Science Fiction, Action, Adventure","en","2023-09-27","Released",TRUE,TRUE,TRUE,1.3034017,NA,NA,NA
+509,734253,"Adipurush",2023,"random_expansion",NA,NA,6.3e+07,54300000,179,"Action, Adventure, Fantasy","hi","2023-06-16","Released",TRUE,TRUE,TRUE,0.861904761904762,NA,NA,NA
+511,787699,"Wonka",2023,"random_expansion",NA,NA,1.25e+08,634502312,117,"Comedy, Family, Fantasy","en","2023-12-06","Released",TRUE,TRUE,TRUE,5.076018496,NA,NA,NA
+512,792307,"Poor Things",2023,"random_expansion",NA,NA,3.5e+07,117607117,141,"Science Fiction, Romance, Comedy","en","2023-12-07","Released",TRUE,TRUE,TRUE,3.36020334285714,NA,NA,NA
+516,829051,"About My Father",2023,"random_expansion",NA,NA,29100000,18167819,90,"Comedy","en","2023-05-25","Released",TRUE,TRUE,TRUE,0.624323676975945,NA,NA,NA
+521,850165,"The Iron Claw",2023,"random_expansion",NA,NA,15900000,40130232,133,"Drama, History","en","2023-12-21","Released",TRUE,TRUE,TRUE,2.52391396226415,NA,NA,NA
+525,864692,"Pathaan",2023,"random_expansion",NA,NA,30270000,127180000,146,"Action, Adventure, Thriller","hi","2023-01-25","Released",TRUE,TRUE,TRUE,4.2015196564255,NA,NA,NA
+527,869612,"Master Gardener",2023,"random_expansion",NA,NA,4100000,1506008,111,"Drama, Romance","en","2023-05-19","Released",TRUE,TRUE,TRUE,0.367319024390244,NA,NA,NA
+528,878361,"Big George Foreman",2023,"random_expansion",NA,NA,3.2e+07,3800000,129,"History, Drama","en","2023-04-27","Released",TRUE,TRUE,TRUE,0.11875,NA,NA,NA
+529,884605,"No Hard Feelings",2023,"random_expansion",NA,NA,4.5e+07,8.3e+07,103,"Comedy, Romance","en","2023-06-15","Released",TRUE,TRUE,TRUE,1.84444444444444,NA,NA,NA
+530,906221,"Magic Mike's Last Dance",2023,"random_expansion",NA,NA,4.5e+07,5.2e+07,112,"Comedy, Romance","en","2023-02-09","Released",TRUE,TRUE,TRUE,1.15555555555556,NA,NA,NA
+531,921452,"Jeanne du Barry",2023,"random_expansion",NA,NA,22400000,1.3e+07,117,"Drama, History, Romance","fr","2023-05-16","Released",TRUE,TRUE,TRUE,0.580357142857143,NA,NA,NA
+535,940721,"Godzilla Minus One",2023,"random_expansion",NA,NA,1.5e+07,113932284,125,"Science Fiction, Horror, Action","ja","2023-11-03","Released",TRUE,TRUE,TRUE,7.5954856,NA,NA,NA
+539,958006,"The Kill Room",2023,"random_expansion",NA,NA,5e+07,476375,98,"Comedy, Crime","en","2023-09-14","Released",TRUE,TRUE,TRUE,0.0095275,NA,NA,NA
+541,963765,"Strange Way of Life",2023,"random_expansion",NA,NA,8e+05,1064830,31,"Drama, Western, Romance","es","2023-05-26","Released",TRUE,TRUE,TRUE,1.3310375,NA,NA,NA
+543,972230,"Maybe I Do",2023,"random_expansion",NA,NA,7500000,4393504,95,"Comedy, Romance, Drama","en","2023-01-27","Released",TRUE,TRUE,TRUE,0.585800533333333,NA,NA,NA
+544,973778,"The End We Start From",2023,"random_expansion",NA,NA,1e+07,604830,102,"Drama, Mystery, Thriller","en","2023-12-08","Released",TRUE,TRUE,TRUE,0.060483,NA,NA,NA
+545,980078,"Winnie the Pooh: Blood and Honey",2023,"random_expansion",NA,NA,1e+05,7717044,84,"Horror","en","2023-01-26","Released",TRUE,TRUE,TRUE,77.17044,NA,NA,NA
+550,1008042,"Talk to Me",2023,"random_expansion",NA,NA,4500000,91959188,95,"Horror","en","2023-07-26","Released",TRUE,TRUE,TRUE,20.4353751111111,NA,NA,NA
+556,1040148,"Ruby Gillman, Teenage Kraken",2023,"random_expansion",NA,NA,7e+07,46247409,92,"Animation, Family, Fantasy, Comedy","en","2023-06-28","Released",TRUE,TRUE,TRUE,0.660677271428571,NA,NA,NA
+567,1163258,"12th Fail",2023,"random_expansion",NA,NA,2400000,37231,146,"Drama","hi","2023-08-11","Released",TRUE,TRUE,TRUE,0.0155129166666667,NA,NA,NA
+568,365177,"Borderlands",2024,"random_expansion",NA,NA,1.15e+08,33017367,101,"Action, Science Fiction, Comedy","en","2024-08-07","Released",TRUE,TRUE,TRUE,0.287107539130435,NA,NA,NA
+569,558449,"Gladiator II",2024,"random_expansion",NA,NA,3.1e+08,462180717,148,"Action, Adventure, Drama","en","2024-11-13","Released",TRUE,TRUE,TRUE,1.49090553870968,NA,NA,NA
+570,634492,"Madame Web",2024,"random_expansion",NA,NA,8e+07,100498764,117,"Action, Fantasy","en","2024-02-14","Released",TRUE,TRUE,TRUE,1.25623455,NA,NA,NA
+572,646683,"The Exorcism",2024,"random_expansion",NA,NA,2.2e+07,12610418,96,"Horror, Thriller","en","2024-05-30","Released",TRUE,TRUE,TRUE,0.573200818181818,NA,NA,NA
+573,661539,"A Complete Unknown",2024,"random_expansion",NA,NA,6.5e+07,140508652,141,"Drama, Music","en","2024-12-25","Released",TRUE,TRUE,TRUE,2.16167156923077,NA,NA,NA
+574,698687,"Transformers One",2024,"random_expansion",NA,NA,7.5e+07,129408392,104,"Animation, Science Fiction, Adventure, Family","en","2024-09-11","Released",TRUE,TRUE,TRUE,1.72544522666667,NA,NA,NA
+575,726139,"Project Silence",2024,"random_expansion",NA,NA,14750000,6283415,96,"Thriller, Action, Horror, Science Fiction, Adventure","ko","2024-07-11","Released",TRUE,TRUE,TRUE,0.425994237288136,NA,NA,NA
+576,728949,"Nightbitch",2024,"random_expansion",NA,NA,2e+07,170737,98,"Comedy, Horror","en","2024-12-06","Released",TRUE,TRUE,TRUE,0.00853685,NA,NA,NA
+577,748783,"The Garfield Movie",2024,"random_expansion",NA,NA,6e+07,254907482,101,"Adventure, Animation, Comedy, Family","en","2024-04-30","Released",TRUE,TRUE,TRUE,4.24845803333333,NA,NA,NA
+578,762441,"A Quiet Place: Day One",2024,"random_expansion",NA,NA,6.7e+07,261907653,100,"Horror, Science Fiction, Thriller","en","2024-06-26","Released",TRUE,TRUE,TRUE,3.90906944776119,NA,NA,NA
+579,799766,"Better Man",2024,"random_expansion",NA,NA,1.1e+08,22549151,135,"Music, Drama","en","2024-12-06","Released",TRUE,TRUE,TRUE,0.204992281818182,NA,NA,NA
+580,823491,"Out of Darkness",2024,"random_expansion",NA,NA,1500000,1987281,87,"Adventure, Horror, Thriller","en","2024-02-09","Released",TRUE,TRUE,TRUE,1.324854,NA,NA,NA
+586,852247,"Problemista",2024,"random_expansion",NA,NA,1.2e+07,2503154,104,"Comedy","en","2024-03-01","Released",TRUE,TRUE,TRUE,0.208596166666667,NA,NA,NA
+587,882059,"Boy Kills World",2024,"random_expansion",NA,NA,1.8e+07,3139717,111,"Crime, Thriller, Action","en","2024-04-24","Released",TRUE,TRUE,TRUE,0.174428722222222,NA,NA,NA
+589,932086,"Horizon: An American Saga - Chapter 1",2024,"random_expansion",NA,NA,5e+07,38735702,182,"Western, Drama","en","2024-06-26","Released",TRUE,TRUE,TRUE,0.77471404,NA,NA,NA
+590,939243,"Sonic the Hedgehog 3",2024,"random_expansion",NA,NA,1.22e+08,492162604,110,"Action, Science Fiction, Comedy, Family","en","2024-12-19","Released",TRUE,TRUE,TRUE,4.03411970491803,NA,NA,NA
+591,957452,"The Crow",2024,"random_expansion",NA,NA,5e+07,24109036,111,"Action, Fantasy, Horror","en","2024-08-21","Released",TRUE,TRUE,TRUE,0.48218072,NA,NA,NA
+599,1034541,"Terrifier 3",2024,"random_expansion",NA,NA,2e+06,90322103,125,"Horror","en","2024-10-09","Released",TRUE,TRUE,TRUE,45.1610515,NA,NA,NA
+604,1062215,"Afraid",2024,"random_expansion",NA,NA,1.2e+07,12977758,84,"Horror, Science Fiction","en","2024-08-28","Released",TRUE,TRUE,TRUE,1.08147983333333,NA,NA,NA
+605,1064307,"Spermageddon",2024,"random_expansion",NA,NA,3e+06,1333332,80,"Animation, Adventure, Fantasy, Comedy","no","2024-12-28","Released",TRUE,TRUE,TRUE,0.444444,NA,NA,NA
+606,1088096,"Goodrich",2024,"random_expansion",NA,NA,5e+06,1559772,111,"Comedy, Drama","en","2024-10-17","Released",TRUE,TRUE,TRUE,0.3119544,NA,NA,NA
+607,1088514,"The Room Next Door",2024,"random_expansion",NA,NA,1.5e+07,21519488,106,"Drama","es","2024-10-07","Released",TRUE,TRUE,TRUE,1.43463253333333,NA,NA,NA
+611,1098378,"Your Monster",2024,"random_expansion",NA,NA,3e+05,809893,104,"Romance, Comedy, Horror","en","2024-10-25","Released",TRUE,TRUE,TRUE,2.69964333333333,NA,NA,NA
+612,1100099,"We Live in Time",2024,"random_expansion",NA,NA,2e+07,37182814,108,"Romance, Drama","en","2024-10-10","Released",TRUE,TRUE,TRUE,1.8591407,NA,NA,NA
+621,1160956,"Panda Plan",2024,"random_expansion",NA,NA,2.5e+07,42238170,99,"Action, Comedy","zh","2024-10-01","Released",TRUE,TRUE,TRUE,1.6895268,NA,NA,NA
+624,1184918,"The Wild Robot",2024,"random_expansion",NA,NA,7.8e+07,331982078,102,"Family, Animation, Science Fiction, Adventure","en","2024-09-12","Released",TRUE,TRUE,TRUE,4.25618048717949,NA,NA,NA
+630,1226578,"Longlegs",2024,"random_expansion",NA,NA,1e+07,127961936,101,"Crime, Horror, Mystery","en","2024-07-10","Released",TRUE,TRUE,TRUE,12.7961936,NA,NA,NA
+636,507244,"Afterburn",2025,"random_expansion",NA,NA,6e+07,1319121,105,"Action, Science Fiction, Comedy","en","2025-08-20","Released",TRUE,TRUE,TRUE,0.02198535,NA,NA,NA
+638,757725,"Shadow Force",2025,"random_expansion",NA,NA,4e+07,5416976,103,"Action, Thriller","en","2025-05-01","Released",TRUE,TRUE,TRUE,0.1354244,NA,NA,NA
+643,891584,"The History of Sound",2025,"random_expansion",NA,NA,2500000,3220241,128,"Drama, Romance, Music","en","2025-09-12","Released",TRUE,TRUE,TRUE,1.2880964,NA,NA,NA
+647,991494,"The SpongeBob Movie: Search for SquarePants",2025,"random_expansion",NA,NA,6.4e+07,163197450,88,"Adventure, Family, Animation, Comedy, Fantasy","en","2025-12-16","Released",TRUE,TRUE,TRUE,2.54996015625,NA,NA,NA
+648,999243,"Hell of a Summer",2025,"random_expansion",NA,NA,3e+06,3182680,88,"Horror, Comedy, Mystery","en","2025-04-03","Released",TRUE,TRUE,TRUE,1.06089333333333,NA,NA,NA
+654,1093237,"Hurry Up Tomorrow",2025,"random_expansion",NA,NA,1.5e+07,7763862,105,"Drama, Music, Thriller","en","2025-05-14","Released",TRUE,TRUE,TRUE,0.5175908,NA,NA,NA
+659,1124620,"The Monkey",2025,"random_expansion",NA,NA,1e+07,68871071,97,"Horror, Comedy","en","2025-02-10","Released",TRUE,TRUE,TRUE,6.8871071,NA,NA,NA
+661,1149504,"Honey Don't!",2025,"random_expansion",NA,NA,2e+07,7445237,89,"Comedy, Crime, Thriller","en","2025-08-21","Released",TRUE,TRUE,TRUE,0.37226185,NA,NA,NA
+663,1206008,"Ella McCay",2025,"random_expansion",NA,NA,3.5e+07,4546837,115,"Comedy, Drama","en","2025-12-11","Released",TRUE,TRUE,TRUE,0.129909628571429,NA,NA,NA
+666,1242898,"Predator: Badlands",2025,"random_expansion",NA,NA,1.05e+08,184500000,107,"Action, Science Fiction, Adventure","en","2025-11-05","Released",TRUE,TRUE,TRUE,1.75714285714286,NA,NA,NA
+668,1249213,"Drop",2025,"random_expansion",NA,NA,1.1e+07,28748727,95,"Mystery, Thriller","en","2025-04-07","Released",TRUE,TRUE,TRUE,2.61352063636364,NA,NA,NA
+673,1267905,"The Roses",2025,"random_expansion",NA,NA,3e+07,51989385,105,"Comedy, Drama, Romance","en","2025-08-27","Released",TRUE,TRUE,TRUE,1.7329795,NA,NA,NA
+675,1272149,"Bridget Jones: Mad About the Boy",2025,"random_expansion",NA,NA,5e+07,140433351,124,"Romance, Comedy, Drama","en","2025-02-12","Released",TRUE,TRUE,TRUE,2.80866702,NA,NA,NA
+678,1280450,"Stolen Girl",2025,"random_expansion",NA,NA,2.6e+07,92691,110,"Thriller, Action, Adventure","en","2025-09-04","Released",TRUE,TRUE,TRUE,0.00356503846153846,NA,NA,NA
+679,1287141,"Pillion",2025,"random_expansion",NA,NA,1e+06,6644994,107,"Romance, Drama, Comedy","en","2025-11-28","Released",TRUE,TRUE,TRUE,6.644994,NA,NA,NA
+686,1325678,"Sarah's Oil",2025,"random_expansion",NA,NA,1.8e+07,11675627,103,"Drama","en","2025-11-06","Released",TRUE,TRUE,TRUE,0.648645944444444,NA,NA,NA
+688,1364608,"Anemone",2025,"random_expansion",NA,NA,1.1e+07,1161830,125,"Drama","en","2025-10-02","Released",TRUE,TRUE,TRUE,0.105620909090909,NA,NA,NA
+694,1408208,"Exit 8",2025,"random_expansion",NA,NA,1400000,43892680,95,"Horror, Mystery","ja","2025-08-03","Released",TRUE,TRUE,TRUE,31.3519142857143,NA,NA,NA
