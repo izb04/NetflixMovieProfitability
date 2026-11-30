@@ -1,0 +1,273 @@
+---
+title: "02 Wikidata: U.S. MPA Ratings"
+output:
+  html_document:
+    toc: true
+    code_folding: show
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+```
+
+**Goal.** For every movie in `movie_master.csv`, find its Wikidata entity and read the
+U.S. MPA film rating (property **P1657**), such as PG-13 or R.
+
+**Output.** `data/processed/movie_wikidata.csv`, one row per `movie_id`:
+
+| Column | Meaning |
+|---|---|
+| `movie_id` | Shared key from `movie_master.csv` |
+| `wikidata_id` | Wikidata entity (Q-number), `NA` if the film could not be matched |
+| `mpa_rating` | Rating label, `NA` unless the status is `usable` |
+| `rating_status` | `usable`, `no_rating`, `unmatched`, or `conflict` |
+| `match_source` | How the Wikidata ID was found (kept so teammates can audit the match) |
+
+Wikidata is a free public API and needs no key. Wikimedia asks automated clients to send a
+descriptive User-Agent, so we send a generic project name and no personal details.
+
+```{r packages}
+library(httr2)
+library(jsonlite)
+library(dplyr)
+library(purrr)
+library(readr)
+library(stringr)
+library(tibble)
+
+ua <- "isa401-class-project (student R pipeline)"
+raw_dir <- "../data/raw/Wikidata"
+dir.create(raw_dir, showWarnings = FALSE, recursive = TRUE)
+```
+
+## 1. Read the master list and the IDs
+
+`movie_ids.csv` (Aliya) has the TMDb ID for every movie and a `wikidata_id` column that is
+still empty for the pilot. `movie_master.csv` has the titles and years we use to verify
+matches.
+
+```{r read}
+master <- read_csv("../data/processed/movie_master.csv", show_col_types = FALSE) |>
+  select(movie_id, title, release_year)
+ids <- read_csv("../data/processed/movie_ids.csv", show_col_types = FALSE) |>
+  select(movie_id, tmdb_id, wikidata_id)
+
+stopifnot(!anyDuplicated(master$movie_id), !anyDuplicated(ids$movie_id))
+
+movies <- master |>
+  left_join(ids, by = "movie_id") |>
+  mutate(match_source = if_else(!is.na(wikidata_id), "movie_ids.csv", NA_character_))
+
+nrow(movies)
+```
+
+## 2. Find missing Wikidata IDs
+
+Wikidata stores TMDb's movie ID in property **P4947**, so we can look up each film by an
+exact ID instead of guessing from the title. This avoids remakes and same-name films.
+
+```{r wikidata-by-tmdb}
+lookup_by_tmdb <- function(tmdb_ids) {
+  tmdb_ids <- unique(tmdb_ids[!is.na(tmdb_ids)])
+  if (length(tmdb_ids) == 0) return(tibble(tmdb_id = integer(), qid = character(), n = integer()))
+  values <- paste0('"', tmdb_ids, '"', collapse = " ")
+  query <- sprintf("SELECT ?item ?tmdb WHERE { VALUES ?tmdb { %s } ?item wdt:P4947 ?tmdb }", values)
+  res <- request("https://query.wikidata.org/sparql") |>
+    req_url_query(query = query, format = "json") |>
+    req_user_agent(ua) |>
+    req_perform() |>
+    resp_body_json()
+  map_dfr(res$results$bindings, \(b) tibble(
+    tmdb_id = as.integer(b$tmdb$value),
+    qid = str_extract(b$item$value, "Q\\d+")
+  )) |>
+    group_by(tmdb_id) |>
+    summarise(n = n(), qid = first(qid), .groups = "drop")
+}
+
+by_tmdb <- lookup_by_tmdb(movies$tmdb_id[is.na(movies$wikidata_id)])
+
+# A TMDb ID that points to more than one Wikidata item is ambiguous: do not use it.
+ambiguous_tmdb <- by_tmdb |> filter(n > 1)
+by_tmdb <- by_tmdb |> filter(n == 1)
+
+movies <- movies |>
+  left_join(by_tmdb |> select(tmdb_id, qid), by = "tmdb_id") |>
+  mutate(
+    match_source = if_else(is.na(wikidata_id) & !is.na(qid), "wikidata_tmdb_id_P4947", match_source),
+    wikidata_id = coalesce(wikidata_id, qid)
+  ) |>
+  select(-qid)
+
+table(movies$match_source, useNA = "ifany")
+```
+
+If a film is still missing, we fall back to a title search and **only accept a result that is
+a film whose publication year matches** `release_year`. Anything else stays unmatched for a
+person to review.
+
+```{r fetch-helpers}
+fetch_entity <- function(qid) {
+  path <- file.path(raw_dir, paste0(qid, ".json"))
+  if (!file.exists(path)) {
+    request(paste0("https://www.wikidata.org/wiki/Special:EntityData/", qid, ".json")) |>
+      req_user_agent(ua) |>
+      req_retry(max_tries = 3) |>
+      req_perform(path = path)
+    Sys.sleep(0.3)
+  }
+  read_json(path)$entities[[qid]]
+}
+
+entity_year <- function(ent) {
+  p577 <- ent$claims$P577
+  if (is.null(p577)) return(NA_integer_)
+  yrs <- map_int(p577, \(x) {
+    t <- x$mainsnak$datavalue$value$time
+    if (is.null(t)) NA_integer_ else as.integer(str_extract(t, "\\d{4}"))
+  })
+  suppressWarnings(min(yrs, na.rm = TRUE))
+}
+
+entity_is_film <- function(ent) {
+  any(map_chr(ent$claims$P31 %||% list(), \(x) x$mainsnak$datavalue$value$id %||% "") == "Q11424")
+}
+
+search_by_title <- function(title, year) {
+  res <- request("https://www.wikidata.org/w/api.php") |>
+    req_url_query(action = "wbsearchentities", search = title, language = "en",
+                  type = "item", limit = 10, format = "json") |>
+    req_user_agent(ua) |>
+    req_perform() |>
+    resp_body_json()
+  for (cand in res$search) {
+    ent <- fetch_entity(cand$id)
+    if (entity_is_film(ent) && isTRUE(entity_year(ent) == year)) return(cand$id)
+  }
+  NA_character_
+}
+```
+
+```{r title-fallback}
+need <- which(is.na(movies$wikidata_id))
+for (i in need) {
+  found <- search_by_title(movies$title[i], movies$release_year[i])
+  if (!is.na(found)) {
+    movies$wikidata_id[i] <- found
+    movies$match_source[i] <- "title_search_verified"
+  } else {
+    movies$match_source[i] <- "unmatched"
+  }
+}
+movies |> count(match_source)
+```
+
+## 3. Read the MPA rating (P1657)
+
+Claims in Wikidata store the rating as another item (for example Q18665339), so we read the
+claim IDs and then look up their English labels.
+
+```{r read-claims}
+get_claims <- function(qid) {
+  if (is.na(qid)) return(tibble(movie_id = integer(), rating_qid = character()))
+  ent <- fetch_entity(qid)
+  claims <- ent$claims$P1657 %||% list()
+  # Ignore claims that Wikidata editors have marked deprecated.
+  claims <- keep(claims, \(x) !identical(x$rank, "deprecated"))
+  tibble(rating_qid = map_chr(claims, \(x) x$mainsnak$datavalue$value$id %||% NA_character_))
+}
+
+claims <- movies |>
+  mutate(claims = map(wikidata_id, get_claims)) |>
+  select(movie_id, claims) |>
+  tidyr::unnest(claims) |>
+  filter(!is.na(rating_qid))
+
+claims
+```
+
+```{r rating-labels}
+labels <- tibble(rating_qid = character(), rating_label = character())
+if (nrow(claims) > 0) {
+  rq <- unique(claims$rating_qid)
+  res <- request("https://www.wikidata.org/w/api.php") |>
+    req_url_query(action = "wbgetentities", ids = paste(rq, collapse = "|"),
+                  props = "labels", languages = "en", format = "json") |>
+    req_user_agent(ua) |>
+    req_perform() |>
+    resp_body_json()
+  labels <- tibble(
+    rating_qid = names(res$entities),
+    rating_label = map_chr(res$entities, \(e) e$labels$en$value %||% NA_character_)
+  )
+}
+labels
+```
+
+## 4. Build the output table
+
+Status rules:
+
+- `unmatched`: no Wikidata ID.
+- `no_rating`: matched, but the Wikidata record has no usable P1657 claim.
+- `conflict`: more than one different rating label. We keep the rating blank and flag it
+  for review.
+- `usable`: exactly one rating label.
+
+```{r build}
+rating_by_movie <- claims |>
+  left_join(labels, by = "rating_qid") |>
+  group_by(movie_id) |>
+  summarise(
+    n_ratings = n_distinct(rating_label),
+    rating_label = if (n_distinct(rating_label) == 1) first(rating_label) else NA_character_,
+    all_labels = paste(sort(unique(rating_label)), collapse = " | "),
+    .groups = "drop"
+  )
+
+movie_wikidata <- movies |>
+  left_join(rating_by_movie, by = "movie_id") |>
+  mutate(
+    rating_status = case_when(
+      is.na(wikidata_id) ~ "unmatched",
+      is.na(n_ratings) ~ "no_rating",
+      n_ratings > 1 ~ "conflict",
+      TRUE ~ "usable"
+    ),
+    mpa_rating = if_else(rating_status == "usable", rating_label, NA_character_)
+  )
+
+out <- movie_wikidata |>
+  select(movie_id, wikidata_id, mpa_rating, rating_status, match_source)
+
+stopifnot(nrow(out) == nrow(master), !anyDuplicated(out$movie_id))
+write_csv(out, "../data/processed/movie_wikidata.csv")
+```
+
+## 5. What happened
+
+```{r summary}
+movie_wikidata |>
+  select(movie_id, title, release_year, wikidata_id, mpa_rating, rating_status, match_source) |>
+  knitr::kable()
+
+movie_wikidata |> count(rating_status) |> knitr::kable()
+
+n_usable <- sum(out$rating_status == "usable")
+cat(n_usable, "of", nrow(out), "movies have a usable MPA rating.\n")
+```
+
+Conflicts to review by hand (empty if none):
+
+```{r conflicts}
+movie_wikidata |>
+  filter(rating_status == "conflict") |>
+  select(movie_id, title, wikidata_id, all_labels)
+```
+
+Rating labels that are not one of the standard MPA ratings (empty if none):
+
+```{r invalid-labels}
+standard <- c("G", "PG", "PG-13", "R", "NC-17")
+out |> filter(rating_status == "usable", !mpa_rating %in% standard)
+```
