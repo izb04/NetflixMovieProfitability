@@ -60,7 +60,7 @@ Open `project.Rproj` in RStudio. Knit `markdowns/03_merge.Rmd`, then `markdowns/
 
 The pilot included 15 randomly selected and five handpicked films. Fifteen of the 20 had complete financials. We expanded to 700 candidates, checked title matches and U.S. theatrical release dates, and kept unknown financial values blank.
 
-Both ratings and synopsis files matched the same 253 financially complete films by `movie_id`. Of those, 222 passed the theatrical release-year check (74 from 2023, 75 from 2024, and 73 from 2025). Of the 222, 202 had a verified rating and 211 had a clear synopsis label with a confirmed source identity. Official synopses provided 86 of the 222 descriptions. Wikipedia provided the other 136.
+Both ratings and synopsis files matched the same 253 financially complete films by `movie_id`. Of those, 222 passed the theatrical release-year check (74 from 2023, 75 from 2024, and 73 from 2025). Of the 222, 202 had an assigned rating and 20 were marked `Unrated` after no match was found in the MPA database. None had a blank verification field. A total of 211 had a clear synopsis label with a confirmed source identity. Official synopses provided 86 of the 222 descriptions. Wikipedia provided the other 136.
 
 ## Validation Table
 
@@ -69,7 +69,7 @@ Both ratings and synopsis files matched the same 253 financially complete films 
 | Duplicate movie IDs | 0 | Verified one row per movie before joining. |
 | Missing or unusable budget or revenue | 447 | Kept the films in the merged file and excluded them from analysis. |
 | U.S. theatrical release year not verified | 280 | Kept the films in the merged file and excluded them from analysis. |
-| No verified age rating among financially complete films | 36 | Used a separate group for films without a verified rating. |
+| No match in the MPA title search among financially complete films | 36 | Kept Marina’s `Unrated` label and distinguished it from an unchecked rating. |
 | Synopsis needs review among financially complete films | 14 | Flagged six unclear labels, six unconfirmed source identities, and two borderline classifications. |
 
 The financial and release-year exclusions overlap. The validation CSV identifies the movies flagged by each rule.

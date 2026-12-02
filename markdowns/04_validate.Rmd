@@ -53,7 +53,8 @@ failed_rules <- list(
   "Missing or unusable budget" = !budget_ok,
   "Missing or unusable revenue" = !revenue_ok,
   "U.S. theatrical release year not verified" = !theatrical_ok,
-  "No verified MPA rating" = financial_ok & !confirmed_rating,
+  "Unrated in MPA title search" = financial_ok & movies$verified_mpa_rating %in% "Unrated",
+  "No verified rating (unchecked)" = financial_ok & is.na(movies$verified_mpa_rating),
   "Synopsis label missing or unclear" = financial_ok & unclear_synopsis,
   "Synopsis source identity needs confirmation" = financial_ok & source_pending,
   "Synopsis classification needs further review" = financial_ok &
@@ -86,7 +87,7 @@ output(coverage, "movie_coverage_by_year.csv")
 
 ## Summarize the films
 
-We summarize the ratio by release year and age rating. A movie can belong to multiple genres.
+We summarize the ratio by release year and age rating. `Unrated` means a title search found no match in the MPA database. A blank verification field means the rating is unverified. A movie can belong to multiple genres.
 
 ```{r descriptive}
 analysis <- movies[ready, ]
@@ -95,7 +96,7 @@ analysis$horror <- grepl("Horror", analysis$genres)
 analysis$animation <- grepl("Animation", analysis$genres)
 analysis$drama <- grepl("Drama", analysis$genres)
 analysis$rating_group <- factor(ifelse(
-  confirmed_rating[ready], analysis$verified_mpa_rating, "No verified rating"
+  is.na(analysis$verified_mpa_rating), "No verified rating", analysis$verified_mpa_rating
 ))
 analysis$synopsis_group <- factor(ifelse(
   unclear_synopsis[ready] | source_pending[ready],
