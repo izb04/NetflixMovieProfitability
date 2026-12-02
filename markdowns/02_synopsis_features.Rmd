@@ -1,0 +1,508 @@
+---
+title: "Movie Synopsis Features: Pilot and Studio Acquisition"
+author: "Morgan Tanking"
+date: "2026-12-01"
+output: html_document
+---
+
+```{r setup}
+knitr::opts_chunk$set(echo = TRUE)
+knitr::opts_knit$set(root.dir = here::here())
+library(readr)
+library(dplyr)
+```
+
+Default knitting uses saved public results; acquisition chunks are disabled to avoid network requests and charges. To reproduce acquisition, run the disabled chunks in order from the project root with the private inputs and local API credentials. Live source content and model outputs may change. Never publish raw storyline text or credentials.
+## Project Overview
+
+This section uses large language model (LLM) structured text extraction to identify storyline characteristics from movie synopses.
+
+The objective is to investigate whether a speculative premise is associated with a movie's worldwide box-office-to-budget ratio. The project examines movies released between 2023 and 2025.
+
+## 1. Load Packages
+
+```{r packages, eval=FALSE}
+library(ellmer)
+library(rvest)
+library(robotstxt)
+library(dplyr)
+library(readr)
+library(stringr)
+library(here)
+library(httr2)
+library(jsonlite)
+```
+
+## 2. Import Movie Data
+
+The original movie master list is used to test the extraction process before expanding to the larger analysis dataset.
+
+```{r import-data, eval=FALSE}
+movie_master = readr::read_csv(
+  here::here("data", "processed", "movie_master.csv"),
+  show_col_types = FALSE
+)
+
+movie_analysis = readr::read_csv(
+  here::here("data", "processed", "movie_analysis_253.csv"),
+  show_col_types = FALSE
+)
+
+nrow(movie_master)
+nrow(movie_analysis)
+```
+
+## 3. Initial Data Validation
+
+Each movie should have a unique movie ID so the extracted features can be merged with the other datasets.
+
+```{r initial-validation, eval=FALSE}
+anyDuplicated(movie_master$movie_id)
+anyDuplicated(movie_analysis$movie_id)
+
+sum(is.na(movie_master$movie_id))
+sum(is.na(movie_analysis$movie_id))
+
+stopifnot(
+  anyDuplicated(movie_master$movie_id) == 0,
+  anyDuplicated(movie_analysis$movie_id) == 0,
+  !anyNA(movie_master$movie_id),
+  !anyNA(movie_analysis$movie_id)
+)
+```
+
+## 4. Variable Definition
+
+The variable speculative_premise is classified into three categories:
+
+- yes: Supernatural events, futuristic technology, or invented worlds are central to the storyline.
+- no: The storyline has a grounded, realistic premise.
+- unclear: The synopsis does not provide enough information to classify the storyline.
+
+## 5. LLM Configuration
+
+The following code connects to the language model used in Class 12. The API key is stored privately in the .Renviron file.
+
+```{r llm-setup, eval=FALSE}
+stopifnot(nzchar(Sys.getenv("OPENAI_API_KEY")))
+
+chat = ellmer::chat_openai(
+  model = "gpt-5.6-luna",
+  params = ellmer::params(
+    reasoning_effort = "none"
+  )
+)
+```
+
+## 6. Test Structured Text Extraction
+
+Before collecting the full dataset, a test synopsis is used to verify that the LLM can return structured information in the required format.
+
+```{r test-extraction, eval=FALSE}
+test_synopsis = "A young woman discovers magical powers and must travel through an enchanted kingdom to save her family."
+
+test_result = chat$chat_structured(
+  test_synopsis,
+  type = ellmer::type_object(
+    speculative_premise = ellmer::type_string(
+      description = "Based only on the synopsis, return yes if supernatural events, futuristic technology, or an invented world are central to the story. Return no if the story is grounded in reality. Return unclear if there is insufficient information."
+    ),
+    explanation = ellmer::type_string(
+      description = "Provide a short explanation supporting the classification based only on the synopsis."
+    )
+  )
+)
+
+test_result
+```
+
+## 7. Prepare Movies for Synopsis Extraction
+
+The movie analysis dataset contains 253 movies with financial and movie characteristic data collected through the TMDb API.
+
+Existing genre information will be used alongside the storyline characteristics extracted from movie synopses.
+
+```{r prepare-movies, eval=FALSE}
+synopsis_movies = movie_analysis |>
+  dplyr::select(
+    movie_id,
+    tmdb_id,
+    title,
+    release_year,
+    genres
+  )
+
+head(synopsis_movies)
+
+nrow(synopsis_movies)
+
+anyDuplicated(synopsis_movies$movie_id)
+
+sum(is.na(synopsis_movies$genres))
+```
+
+## 8. Pilot Movie Selection
+
+Five movies from the original pilot dataset are selected to test the structured text extraction process. These movies represent different genres and storyline characteristics.
+
+```{r pilot-selection, eval=FALSE}
+pilot_movies = movie_analysis |>
+  dplyr::filter(movie_id %in% c(1, 2, 3, 9, 10))
+
+pilot_movies
+
+nrow(pilot_movies)
+```
+
+## 9. Official Movie Synopsis Sources
+
+Official studio and distributor websites were identified as sources for the five pilot movies. These sources are used to obtain storyline descriptions independently of TMDb and Wikidata.
+
+```{r synopsis-sources, eval=FALSE}
+pilot_sources = data.frame(
+  movie_id = c(1, 2, 3, 9, 10),
+  official_synopsis_url = c(
+    "https://www.barbie-themovie.com/synopsis/",
+    "https://www.universalpicturesathome.com/movies/oppenheimer",
+    "https://app.powster.com/a24films/past-lives/us/synopsis/",
+    "https://www.legendary.com/film/dune-part-two/",
+    "https://mubi.com/en/us/films/the-substance"
+  )
+)
+
+pilot_sources = pilot_movies |>
+  dplyr::left_join(pilot_sources, by = "movie_id")
+
+pilot_sources
+```
+
+## 10. Synopsis Preparation
+
+Movie synopses were manually collected from official studio and distributor websites. Promotional language, cast information, and production credits were removed to focus on the storyline.
+
+The synopsis text is stored locally outside the public GitHub repository.
+
+```{r prepare-synopses, eval=FALSE}
+pilot_synopses = readr::read_csv(
+  path.expand("~/ISA401_private/pilot_synopses.csv"),
+  show_col_types = FALSE
+)
+
+pilot_data = pilot_sources |>
+  dplyr::left_join(
+    pilot_synopses,
+    by = "movie_id"
+  )
+
+nrow(pilot_data)
+
+anyDuplicated(pilot_data$movie_id)
+
+sum(is.na(pilot_data$synopsis))
+```
+
+## 11. LLM Structured Text Extraction
+
+Using the structured extraction method demonstrated in Class 12, each movie synopsis is classified according to whether a speculative element is central to the storyline.
+
+The same prompt is used for every movie. Financial information and existing genre classifications are not provided to the LLM.
+
+```{r extract-story-features, eval=FALSE}
+extraction_prompt = paste(
+  "Based only on the provided movie synopsis,",
+  "does the main story depend on a supernatural event,",
+  "futuristic technology, or an invented world?",
+  "Return yes if one is central to the premise,",
+  "no if the synopsis clearly describes a grounded premise,",
+  "or unclear if there is insufficient information.",
+  "Provide a short explanation based only on the synopsis."
+)
+
+results = vector("list", nrow(pilot_data))
+
+for (i in seq_len(nrow(pilot_data))) {
+
+  movie_chat = ellmer::chat_openai(
+    model = "gpt-5.6-luna",
+    params = ellmer::params(reasoning_effort = "none")
+  )
+
+  extracted = movie_chat$chat_structured(
+    paste(extraction_prompt, pilot_data$synopsis[i]),
+    type = ellmer::type_object(
+      speculative_premise = ellmer::type_string(
+        description = "Return yes, no, or unclear."
+      ),
+      explanation = ellmer::type_string(
+        description = "Short explanation based on the synopsis."
+      )
+    )
+  )
+
+  results[[i]] = data.frame(
+    movie_id = pilot_data$movie_id[i],
+    speculative_premise = extracted$speculative_premise,
+    explanation = extracted$explanation
+  )
+
+  Sys.sleep(1)
+}
+
+pilot_results = dplyr::bind_rows(results)
+
+pilot_results
+```
+
+## 12. Pilot Results Validation
+
+The extracted storyline classifications are checked for missing values, duplicate movie IDs, and invalid categories before potential independent review by a teammate.
+
+```{r validate-pilot, eval=FALSE}
+pilot_review = pilot_sources |>
+  dplyr::select(movie_id, title, official_synopsis_url) |>
+  dplyr::left_join(pilot_results, by = "movie_id") |>
+  dplyr::mutate(review_status = "pending_review")
+
+nrow(pilot_review)
+
+anyDuplicated(pilot_review$movie_id)
+
+sum(is.na(pilot_review$speculative_premise))
+
+sum(!pilot_review$speculative_premise %in%
+      c("yes", "no", "unclear"))
+
+table(pilot_review$speculative_premise)
+```
+
+## 13. Export Preliminary Pilot Results
+
+The preliminary results are exported for team review. Independent review is still pending.
+
+```{r export-pilot, eval=FALSE}
+readr::write_csv(
+  pilot_review,
+  here::here(
+    "data",
+    "processed",
+    "movie_synopsis_pilot.csv"
+  )
+)
+```
+
+
+
+
+## 14. Expanded studio acquisition
+The studio source manifest was assembled manually with AI-assisted URL discovery. The private studio_sources.csv snapshot contains 253 IDs and six existing synopses (five pilot films and The Pope’s Exorcist). Use this snapshot as the starting input; the earlier single-page test is not required again. The source manifest is not generated by the script.
+
+```{r studio-input, eval=FALSE}
+library(readr)
+library(dplyr)
+library(rvest)
+library(robotstxt)
+library(stringr)
+library(ellmer)
+
+# Import datasets
+movies = read_csv("data/processed/movie_analysis_253.csv")
+
+dir.create(path.expand("~/ISA401_private"), showWarnings = FALSE, recursive = TRUE)
+
+studio_sources = read_csv(path.expand("~/ISA401_private/studio_sources.csv"))
+```
+
+```{r studio-scrape, eval=FALSE}
+# Identify movies that still need synopses
+remaining = studio_sources |>
+  filter(
+    is.na(studio_synopsis) | studio_synopsis == "",
+    !is.na(studio_url),
+    studio_url != ""
+  )
+
+nrow(remaining)
+
+
+# Bulk collection of studio text
+# Based on Class 10 and Class 12
+
+remaining$extracted_text = NA_character_
+remaining$status = "Not attempted"
+
+for (i in seq_len(nrow(remaining))) {
+  
+  movie_url = remaining$studio_url[i]
+  
+  print(paste(i, remaining$title[i]))
+  
+  tryCatch({
+    
+    allowed = robotstxt::paths_allowed(movie_url)
+    
+    if (isTRUE(allowed)) {
+      
+      page = rvest::read_html(movie_url)
+      
+      paragraphs = page |>
+        rvest::html_elements("p") |>
+        rvest::html_text2()
+      
+      if (length(paragraphs) > 0) {
+        
+        remaining$extracted_text[i] =
+          paste(paragraphs, collapse = "\n")
+        
+        remaining$status[i] = "Needs review"
+        
+      } else {
+        
+        remaining$status[i] = "No text found"
+      }
+      
+    } else {
+      
+      remaining$status[i] = "Permission not confirmed"
+    }
+    
+  }, error = function(e) {
+    
+    remaining$status[i] = "Error"
+    
+  })
+  
+  # Save progress after every movie
+  write_csv(
+    remaining,
+    path.expand("~/ISA401_private/studio_scraping_results.csv")
+  )
+  
+  Sys.sleep(2)
+}
+```
+
+The successful object was originally prepared interactively. Restore it from rows with collected text before structured extraction.
+
+```{r studio-successful, eval=FALSE}
+successful = remaining |> filter(status == "Needs review", !is.na(extracted_text), extracted_text != "")
+```
+
+```{r studio-extraction, eval=FALSE}
+# Class 12 - Bulk Structured LLM Extraction
+
+successful$studio_synopsis = NA_character_
+successful$validation_status = "Not attempted"
+
+for (i in seq_len(nrow(successful))) {
+  
+  print(paste(i, successful$title[i]))
+  
+  tryCatch({
+    
+    chat = ellmer::chat_openai(
+      model = "gpt-5.6-luna",
+      params = ellmer::params(
+        reasoning_effort = "none"
+      )
+    )
+    
+    result = chat$chat_structured(
+      successful$extracted_text[i],
+      
+      type = ellmer::type_object(
+        
+        synopsis = ellmer::type_string(
+          description = paste(
+            "Extract only the original movie plot synopsis.",
+            "Copy the complete synopsis exactly as provided.",
+            "Do not summarize, paraphrase, or rewrite.",
+            "Exclude cast lists, production credits,",
+            "copyright notices and website information.",
+            "If no synopsis exists, return an empty string."
+          )
+        )
+      )
+    )
+    
+    synopsis = result$synopsis
+    
+    if (synopsis == "") {
+      
+      successful$validation_status[i] = "No synopsis found"
+      
+    } else if (grepl(
+      synopsis,
+      successful$extracted_text[i],
+      fixed = TRUE
+    )) {
+      
+      successful$studio_synopsis[i] = synopsis
+      
+      successful$validation_status[i] = "Exact text match"
+      
+    } else {
+      
+      successful$validation_status[i] = "Needs review"
+      
+    }
+    
+  }, error = function(e) {
+    
+    successful$validation_status[i] = "Error"
+    
+  })
+  
+  # Save progress after every movie
+  write_csv(
+    successful,
+    path.expand("~/ISA401_private/studio_synopsis_extracted.csv")
+  )
+  
+  Sys.sleep(1)
+}
+```
+
+```{r studio-combine, eval=FALSE}
+# Combine extracted synopses with original collection
+
+validated = successful |>
+  filter(validation_status == "Exact text match") |>
+  select(movie_id, studio_synopsis)
+
+studio_final = studio_sources |>
+  left_join(
+    validated,
+    by = "movie_id",
+    suffix = c("", "_new")
+  ) |>
+  mutate(
+    studio_synopsis = coalesce(
+      na_if(studio_synopsis, ""),
+      studio_synopsis_new
+    )
+  ) |>
+  select(-studio_synopsis_new)
+
+# Save combined dataset
+
+write_csv(
+  studio_final,
+  path.expand("~/ISA401_private/studio_synopsis_final.csv")
+)
+
+# Check progress
+
+print(nrow(studio_final))
+
+print(sum(
+  !is.na(studio_final$studio_synopsis) &
+    studio_final$studio_synopsis != ""
+))
+```
+
+An exact substring match checks fidelity to collected text, not whether the passage is the correct movie synopsis. Robots checks do not establish reuse rights. Historical collection yielded 89 studio storylines before the nine manual replacement descriptions documented in the final classification R Markdown. The final source counts below are read from the final exported feature file, not the historical collection.
+
+```{r studio-summary}
+features = read_csv("data/processed/movie_synopsis_features.csv", show_col_types = FALSE)
+table(features$synopsis_source, useNA = "always")
+```

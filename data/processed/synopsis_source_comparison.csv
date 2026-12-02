@@ -1,0 +1,6 @@
+movie_id,title,studio_classification,wikipedia_classification,agreement
+1,Barbie,yes,yes,TRUE
+2,Oppenheimer,no,no,TRUE
+3,Past Lives,no,no,TRUE
+9,Dune: Part Two,yes,yes,TRUE
+10,The Substance,unclear,yes,FALSE

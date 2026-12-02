@@ -1,0 +1,584 @@
+---
+title: "Wikipedia Collection and Source Comparison"
+author: "Morgan Tanking"
+date: "2026-12-01"
+output: html_document
+---
+
+```{r setup}
+knitr::opts_chunk$set(echo = TRUE)
+knitr::opts_knit$set(root.dir = here::here())
+library(readr)
+library(dplyr)
+```
+
+Default knitting uses saved public results; acquisition chunks are disabled to avoid network requests and charges. To reproduce acquisition, run the disabled chunks in order from the project root with the private inputs and local API credentials. Live source content and model outputs may change. Never publish raw storyline text or credentials.
+
+## 1. Source coverage and pilot comparison
+Wikipedia supplemented the 164 movies without studio storylines. The five pilot films were compared across sources using the original prompt.
+
+```{r wiki-input, eval=FALSE}
+library(readr)
+library(dplyr)
+library(rvest)
+library(robotstxt)
+library(ellmer)
+library(httr2)
+library(jsonlite)
+library(stringr)
+
+studio_final = readr::read_csv(
+  path.expand("~/ISA401_private/studio_synopsis_final.csv"),
+  show_col_types = FALSE
+)
+
+# Movies with existing studio synopses
+
+available_synopses = studio_final |>
+  filter(
+    !is.na(studio_synopsis),
+    studio_synopsis != ""
+  )
+
+# Movies still needing synopses
+
+missing_movies = studio_final |>
+  filter(
+    is.na(studio_synopsis) |
+      studio_synopsis == ""
+  )
+
+print(nrow(available_synopses))
+print(nrow(missing_movies))
+
+
+# Select five pilot movies for source validation
+
+validation_movies = available_synopses |>
+  filter(movie_id %in% c(1, 2, 3, 9, 10))
+
+wiki_sources = data.frame(
+  movie_id = c(1, 2, 3, 9, 10),
+  wikipedia_url = c(
+    "https://en.wikipedia.org/wiki/Barbie_(film)",
+    "https://en.wikipedia.org/wiki/Oppenheimer_(film)",
+    "https://en.wikipedia.org/wiki/Past_Lives_(film)",
+    "https://en.wikipedia.org/wiki/Dune:_Part_Two",
+    "https://en.wikipedia.org/wiki/The_Substance"
+  )
+)
+
+validation_movies = validation_movies |>
+  left_join(wiki_sources, by = "movie_id")
+```
+
+```{r pilot-wiki-permission, eval=FALSE}
+# Class 10 - Check Wikipedia scraping permission
+
+allowed = robotstxt::paths_allowed(
+  paths = "/wiki/Barbie_(film)",
+  domain = "https://en.wikipedia.org"
+)
+
+print(allowed)
+```
+
+```{r pilot-wiki-plot, eval=FALSE}
+barbie_plot = NA_character_
+if (isTRUE(allowed)) {
+wiki_page = rvest::read_html(
+  "https://en.wikipedia.org/wiki/Barbie_(film)"
+)
+
+wiki_paragraphs = wiki_page |>
+  rvest::html_elements("p") |>
+  rvest::html_text2()
+
+print(head(wiki_paragraphs, 10))
+
+
+
+# Extract Wikipedia plot section only
+
+wiki_plot = wiki_page |>
+  rvest::html_elements(
+    xpath = "//h2[@id='Plot']/following-sibling::p |
+    //section[h2[@id='Plot']]/p |
+    //div[h2[@id='Plot']]/following-sibling::p[
+    preceding-sibling::div[h2][1]/h2/@id='Plot']"
+  ) |>
+  rvest::html_text2()
+
+print(wiki_plot)
+
+length(wiki_plot)
+
+
+# Combine plot paragraphs into one text
+
+barbie_plot = paste(wiki_plot, collapse = "\n")
+
+print(barbie_plot)
+}
+```
+
+```{r pilot-wiki-rest, eval=FALSE}
+# Class 10 and 12 - Collect validation plots
+
+validation_movies$wikipedia_plot = NA_character_
+
+# Preserve the Barbie plot already collected
+
+validation_movies$wikipedia_plot[
+  validation_movies$movie_id == 1
+] = barbie_plot
+
+# Collect the remaining four plots
+
+for (i in which(is.na(validation_movies$wikipedia_plot))) {
+  
+  movie_url = validation_movies$wikipedia_url[i]
+  
+  print(validation_movies$title[i])
+  
+  tryCatch({
+    
+    allowed = robotstxt::paths_allowed(movie_url)
+    
+    if (isTRUE(allowed)) {
+      
+      wiki_page = rvest::read_html(movie_url)
+      
+      wiki_plot = wiki_page |>
+        rvest::html_elements(
+          xpath = "//section[h2[@id='Plot']]/p |
+          //div[h2[@id='Plot']]/following-sibling::p[
+          preceding-sibling::div[h2][1]/h2/@id='Plot']"
+        ) |>
+        rvest::html_text2()
+      
+      if (length(wiki_plot) > 0) {
+        
+        validation_movies$wikipedia_plot[i] =
+          paste(wiki_plot, collapse = "\n")
+        
+      }
+    }
+    
+  }, error = function(e) {
+    
+    print(conditionMessage(e))
+    
+  })
+  
+  Sys.sleep(2)
+}
+```
+
+```{r pilot-compare, eval=FALSE}
+# Class 12 - Source Consistency Validation
+
+extraction_prompt = paste(
+  "Based only on the provided movie synopsis,",
+  "does the main story depend on a supernatural event,",
+  "futuristic technology, or an invented world?",
+  "Return yes if one is central to the premise,",
+  "no if the synopsis clearly describes a grounded premise,",
+  "or unclear if there is insufficient information.",
+  "Provide a short explanation based only on the synopsis."
+)
+
+validation_movies$studio_classification = NA_character_
+validation_movies$wikipedia_classification = NA_character_
+
+for (i in seq_len(nrow(validation_movies))) {
+  
+  print(validation_movies$title[i])
+  
+  # Classify studio synopsis
+  
+  movie_chat = ellmer::chat_openai(
+    model = "gpt-5.6-luna",
+    params = ellmer::params(reasoning_effort = "none")
+  )
+  
+  studio_result = movie_chat$chat_structured(
+    paste(
+      extraction_prompt,
+      validation_movies$studio_synopsis[i]
+    ),
+    type = ellmer::type_object(
+      speculative_premise = ellmer::type_string(
+        description = "Return yes, no, or unclear."
+      ),
+      explanation = ellmer::type_string(
+        description = "Short explanation based on the synopsis."
+      )
+    )
+  )
+  
+  validation_movies$studio_classification[i] =
+    studio_result$speculative_premise
+  
+  Sys.sleep(1)
+  
+  # Classify Wikipedia plot
+  
+  movie_chat = ellmer::chat_openai(
+    model = "gpt-5.6-luna",
+    params = ellmer::params(reasoning_effort = "none")
+  )
+  
+  wiki_result = movie_chat$chat_structured(
+    paste(
+      extraction_prompt,
+      validation_movies$wikipedia_plot[i]
+    ),
+    type = ellmer::type_object(
+      speculative_premise = ellmer::type_string(
+        description = "Return yes, no, or unclear."
+      ),
+      explanation = ellmer::type_string(
+        description = "Short explanation based on the synopsis."
+      )
+    )
+  )
+  
+  validation_movies$wikipedia_classification[i] =
+    wiki_result$speculative_premise
+  
+  Sys.sleep(1)
+}
+
+validation_movies |> select(movie_id, title, studio_classification, wikipedia_classification) |> mutate(agreement = studio_classification == wikipedia_classification) |> write_csv("data/processed/synopsis_source_comparison.csv")
+```
+
+```{r saved-comparison}
+comparison = read_csv("data/processed/synopsis_source_comparison.csv", show_col_types = FALSE)
+comparison
+mean(comparison$agreement)
+```
+
+Four of five agreed; The Substance was unclear from studio text and yes from Wikipedia. This is a small source comparison, not independent accuracy validation.
+## 2. API search and article corrections
+The first search candidate was provisional. Seven candidate titles were corrected; the Good Boy correction did not yield a usable plot.
+
+```{r wiki-search, eval=FALSE}
+# Bulk Wikipedia API Search
+# Preserve original movie IDs
+
+wiki_missing = missing_movies |>
+  select(movie_id, title, release_year)
+
+wiki_missing$wikipedia_title = NA_character_
+wiki_missing$wikipedia_url = NA_character_
+wiki_missing$search_status = "Not attempted"
+
+for (i in which(wiki_missing$search_status == "Not attempted")) {
+  
+  print(paste(i, wiki_missing$title[i]))
+  
+  tryCatch({
+    
+    wiki_response = httr2::request(
+      "https://en.wikipedia.org/w/api.php"
+    ) |>
+      httr2::req_url_query(
+        action = "query",
+        list = "search",
+        srsearch = paste(
+          wiki_missing$title[i],
+          wiki_missing$release_year[i],
+          "film"
+        ),
+        srlimit = 5,
+        format = "json"
+      ) |>
+      httr2::req_user_agent(
+        "ISA401-MovieResearch/1.0 (academic research)"
+      ) |>
+      httr2::req_timeout(20) |>
+      httr2::req_perform() |>
+      httr2::resp_body_json()
+    
+    search_results = wiki_response$query$search
+    
+    if (length(search_results) > 0) {
+      
+      wiki_missing$wikipedia_title[i] =
+        search_results[[1]]$title
+      
+      wiki_missing$wikipedia_url[i] = paste0(
+        "https://en.wikipedia.org/?curid=",
+        search_results[[1]]$pageid
+      )
+      
+      wiki_missing$search_status[i] =
+        "Needs identity review"
+      
+    } else {
+      
+      wiki_missing$search_status[i] =
+        "No results"
+    }
+    
+  }, error = function(e) {
+    
+    wiki_missing$search_status[i] = "Error"
+    
+  })
+  
+  # Save progress after every movie
+  
+  write_csv(
+    wiki_missing,
+    "data/processed/wikipedia_movie_sources.csv"
+  )
+  
+  Sys.sleep(2)
+}
+```
+
+```{r wiki-corrections, eval=FALSE}
+# Correct Wikipedia article candidates
+# Preserve Aliya's original movie IDs
+
+corrections = data.frame(
+  movie_id = c(31, 323, 347, 497, 545, 575, 590),
+  corrected_title = c(
+    "Teenage Mutant Ninja Turtles: Mutant Mayhem",
+    "Miraculous: Ladybug & Cat Noir, The Movie",
+    "The Bricklayer (film)",
+    "Good Boy (2025 American film)",
+    "Winnie-the-Pooh: Blood and Honey",
+    "Project Silence",
+    "Sonic the Hedgehog 3 (film)"
+  )
+)
+
+for (i in seq_len(nrow(corrections))) {
+  
+  row = which(
+    wiki_missing$movie_id == corrections$movie_id[i]
+  )
+  
+  wiki_missing$wikipedia_title[row] =
+    corrections$corrected_title[i]
+  
+  wiki_missing$wikipedia_url[row] = paste0(
+    "https://en.wikipedia.org/wiki/",
+    URLencode(
+      gsub(" ", "_", corrections$corrected_title[i]),
+      reserved = TRUE
+    )
+  )
+  
+  wiki_missing$search_status[row] =
+    "Corrected - needs verification"
+}
+
+# Save updated article candidates
+
+write_csv(
+  wiki_missing,
+  "data/processed/wikipedia_movie_sources.csv"
+)
+```
+
+## 3. Collect and recover storylines
+
+```{r wiki-collect, eval=FALSE}
+# Prepare Wikipedia plot collection
+
+wiki_missing$wikipedia_plot = NA_character_
+wiki_missing$plot_status = "Not attempted"
+wiki_missing$article_heading = NA_character_
+wiki_missing$article_intro = NA_character_
+
+
+
+# Collect Wikipedia plots
+
+for (i in which(wiki_missing$plot_status == "Not attempted")) {
+  
+  print(paste(i, wiki_missing$title[i]))
+  
+  tryCatch({
+    
+    movie_url = wiki_missing$wikipedia_url[i]
+    
+    allowed = robotstxt::paths_allowed(movie_url)
+    
+    if (isTRUE(allowed)) {
+      
+      wiki_page = httr2::request(movie_url) |>
+        httr2::req_user_agent(
+          "ISA401-MovieResearch/1.0 (academic research)"
+        ) |>
+        httr2::req_timeout(20) |>
+        httr2::req_perform() |>
+        httr2::resp_body_html()
+      
+      # Capture article identity information
+      
+      wiki_missing$article_heading[i] = paste(
+        wiki_page |>
+          rvest::html_elements("h1") |>
+          rvest::html_text2(),
+        collapse = " "
+      )
+      
+      wiki_missing$article_intro[i] = paste(
+        wiki_page |>
+          rvest::html_elements(
+            xpath = "//div[@class='mw-parser-output']/p[not(preceding-sibling::div[h2])]"
+          ) |>
+          rvest::html_text2(),
+        collapse = " "
+      )
+      
+      # Extract only the plot section
+      
+      wiki_plot = wiki_page |>
+        rvest::html_elements(
+          xpath = "//h2[@id='Plot']/following-sibling::p |
+          //section[h2[@id='Plot']]/p |
+          //div[h2[@id='Plot']]/following-sibling::p[
+          preceding-sibling::div[h2][1]/h2/@id='Plot']"
+        ) |>
+        rvest::html_text2()
+      
+      if (length(wiki_plot) > 0) {
+        
+        wiki_missing$wikipedia_plot[i] =
+          paste(wiki_plot, collapse = "\n")
+        
+        wiki_missing$plot_status[i] =
+          "Collected - needs verification"
+        
+      } else {
+        
+        wiki_missing$plot_status[i] =
+          "No plot found"
+      }
+      
+    } else {
+      
+      wiki_missing$plot_status[i] =
+        "Permission not confirmed"
+    }
+    
+  }, error = function(e) {
+    
+    wiki_missing$plot_status[i] = "Error"
+    
+    print(conditionMessage(e))
+  })
+  
+  # Save raw text privately
+  
+  write_csv(
+    wiki_missing,
+    path.expand(
+      "~/ISA401_private/wikipedia_plots.csv"
+    )
+  )
+  
+  Sys.sleep(2)
+}
+```
+
+```{r wiki-recover, eval=FALSE}
+# Recover remaining Wikipedia plots
+
+for (i in which(wiki_missing$plot_status %in%
+                c("No plot found", "Not attempted"))) {
+  
+  print(wiki_missing$title[i])
+  
+  tryCatch({
+    
+    movie_url = wiki_missing$wikipedia_url[i]
+    
+    allowed = robotstxt::paths_allowed(movie_url)
+    
+    if (isTRUE(allowed)) {
+      
+      wiki_page = httr2::request(movie_url) |>
+        httr2::req_user_agent(
+          "ISA401-MovieResearch/1.0 (academic research)"
+        ) |>
+        httr2::req_timeout(20) |>
+        httr2::req_perform() |>
+        httr2::resp_body_html()
+      
+      wiki_missing$article_heading[i] = paste(
+        wiki_page |>
+          rvest::html_elements("h1") |>
+          rvest::html_text2(),
+        collapse = " "
+      )
+      
+      wiki_plot = wiki_page |>
+        rvest::html_elements(
+          xpath = "
+          //section[h2[@id='Plot' or
+                       @id='Synopsis' or
+                       @id='Premise' or
+                       @id='Story']]/p |
+          //div[h2]/following-sibling::p[
+            preceding-sibling::div[h2][1]/h2[
+              @id='Plot' or
+              @id='Synopsis' or
+              @id='Premise' or
+              @id='Story'
+            ]
+          ]"
+        ) |>
+        rvest::html_text2()
+      
+      if (length(wiki_plot) > 0) {
+        
+        wiki_missing$wikipedia_plot[i] =
+          paste(wiki_plot, collapse = "\n")
+        
+        wiki_missing$plot_status[i] =
+          "Collected - needs verification"
+        
+      } else {
+        
+        wiki_missing$plot_status[i] =
+          "No plot found"
+      }
+      
+    } else {
+      
+      wiki_missing$plot_status[i] =
+        "Permission not confirmed"
+    }
+    
+  }, error = function(e) {
+    
+    wiki_missing$plot_status[i] = "Error"
+    
+    print(conditionMessage(e))
+  })
+  
+  write_csv(
+    wiki_missing,
+    path.expand(
+      "~/ISA401_private/wikipedia_plots.csv"
+    )
+  )
+  
+  Sys.sleep(2)
+}
+```
+
+Historical collection yielded 161 of 164 storylines. Article headings were reviewed, but introductory text extraction did not reliably work. Six source-identity concerns associated with release-year discrepancies remain flagged; the master release years are unchanged. Three missing Wikipedia plots were subsequently replaced with manually collected promotional descriptions in the final classification R Markdown. The historical selector may include editorial or unrelated paragraphs. Raw Wikipedia text stays private.
+
+```{r saved-wiki-sources}
+wiki_sources = read_csv("data/processed/wikipedia_movie_sources.csv", show_col_types = FALSE)
+nrow(wiki_sources)
+table(wiki_sources$search_status)
+```
