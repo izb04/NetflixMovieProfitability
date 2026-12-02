@@ -1,21 +1,197 @@
 ---
-title: "04 Validate and Summarize"
+title: "04 Validate and Analyze Movie Performance"
 output:
   html_document:
     toc: true
-    code_folding: show
+    code_folding: hide
 ---
 
+## Check the data
+
+We use TMDb-reported revenue divided by production budget. We check which films have both financial figures and a verified U.S. theatrical release in the assigned year.
+
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+knitr::opts_chunk$set(message = FALSE)
+data_dir <- "../data/processed"
+output <- function(data, filename) {
+  write.csv(data, file.path(data_dir, filename), row.names = FALSE, na = "")
+}
+movies <- read.csv(file.path(data_dir, "movies_final.csv"),
+                   na.strings = c("", "NA"))
 ```
 
-## Validation rules
+```{r validation}
+positive_number <- function(value) is.finite(value) & value > 0
 
-## Validation table
+budget_ok <- positive_number(movies$budget)
+revenue_ok <- positive_number(movies$reported_revenue)
+financial_ok <- budget_ok & revenue_ok
+date <- as.Date(movies$us_theatrical_date)
+theatrical_ok <- movies$us_theatrical_verified %in% TRUE &
+  !is.na(date) & format(date, "%Y") == as.character(movies$release_year)
 
-The rows that break each rule.
+stopifnot(
+  !anyNA(movies$movie_id),
+  anyDuplicated(movies$movie_id) == 0,
+  identical(financial_ok, movies$financials_complete),
+  identical(theatrical_ok, movies$us_theatrical_verified),
+  all(is.na(movies$box_office_to_budget_ratio[!financial_ok])),
+  isTRUE(all.equal(movies$box_office_to_budget_ratio[financial_ok],
+                   with(movies, reported_revenue[financial_ok] /
+                          budget[financial_ok]))),
+  all(is.na(movies$speculative_premise) |
+        movies$speculative_premise %in% c("yes", "no", "unclear"))
+)
 
-## Descriptive summaries
+confirmed_rating <- movies$verified_mpa_rating %in%
+  c("G", "PG", "PG-13", "R", "NC-17")
+unclear_synopsis <- is.na(movies$speculative_premise) |
+  movies$speculative_premise == "unclear"
+source_pending <- movies$review_status %in% "Source identity requires confirmation"
 
-Summary statistics, data quality checks, and exploratory charts.
+failed_rules <- list(
+  "Missing or unusable budget" = !budget_ok,
+  "Missing or unusable revenue" = !revenue_ok,
+  "U.S. theatrical release year not verified" = !theatrical_ok,
+  "No verified MPA rating" = financial_ok & !confirmed_rating,
+  "Synopsis label missing or unclear" = financial_ok & unclear_synopsis,
+  "Synopsis source identity needs confirmation" = financial_ok & source_pending,
+  "Synopsis classification needs further review" = financial_ok &
+    movies$review_status %in% "Borderline classification - requires review"
+)
+
+validation <- do.call(rbind, lapply(names(failed_rules), function(rule) {
+  rows <- movies[failed_rules[[rule]], c("movie_id", "title", "release_year")]
+  rows$rule <- rep(rule, nrow(rows))
+  rows
+}))
+knitr::kable(data.frame(rule = names(failed_rules),
+                        rows_flagged = unname(sapply(failed_rules, sum))))
+output(validation, "movie_validation_exceptions.csv")
+
+ready <- financial_ok & theatrical_ok & positive_number(movies$runtime_minutes) &
+  !is.na(movies$genres) & nzchar(movies$genres)
+coverage <- aggregate(cbind(
+  candidates = rep(1L, nrow(movies)),
+  financials_complete = as.integer(financial_ok),
+  theatrical_verified = as.integer(theatrical_ok),
+  financials_and_theatrical = as.integer(financial_ok & theatrical_ok),
+  analysis_movies = as.integer(ready),
+  verified_rating_in_analysis = as.integer(ready & confirmed_rating),
+  clear_synopsis_in_analysis = as.integer(ready & !unclear_synopsis & !source_pending)
+), by = list(release_year = movies$release_year), sum)
+knitr::kable(coverage)
+output(coverage, "movie_coverage_by_year.csv")
+```
+
+## Summarize the films
+
+We summarize the ratio by release year and age rating. A movie can belong to multiple genres.
+
+```{r descriptive}
+analysis <- movies[ready, ]
+analysis$quarter <- factor(quarters(date[ready]))
+analysis$horror <- grepl("Horror", analysis$genres)
+analysis$animation <- grepl("Animation", analysis$genres)
+analysis$drama <- grepl("Drama", analysis$genres)
+analysis$rating_group <- factor(ifelse(
+  confirmed_rating[ready], analysis$verified_mpa_rating, "No verified rating"
+))
+analysis$synopsis_group <- factor(ifelse(
+  unclear_synopsis[ready] | source_pending[ready],
+  "Unclear or unconfirmed", analysis$speculative_premise
+))
+
+ratio_by_year <- aggregate(
+  box_office_to_budget_ratio ~ release_year, data = analysis, median
+)
+knitr::kable(ratio_by_year, digits = 2,
+             col.names = c("Year", "Median revenue-to-budget ratio"))
+
+rating_summary <- aggregate(box_office_to_budget_ratio ~ rating_group,
+                            data = analysis, median)
+rating_summary$movies <- as.integer(table(analysis$rating_group)[
+  as.character(rating_summary$rating_group)
+])
+knitr::kable(rating_summary, digits = 2,
+             col.names = c("MPA rating group", "Median ratio", "Movies"))
+
+plot(analysis$budget, analysis$reported_revenue, log = "xy", pch = 19,
+     col = "#355F82", xlab = "Reported production budget (log scale)",
+     ylab = "TMDb-reported revenue (log scale)")
+abline(0, 1, lty = 2, col = "gray50")
+
+boxplot(box_office_to_budget_ratio ~ release_year, data = analysis,
+        log = "y", col = "#D6E4EF", xlab = "U.S. theatrical release year",
+        ylab = "Revenue-to-budget ratio (log scale)")
+
+dashboard_fields <- c(
+  "movie_id", "title", "release_year", "us_theatrical_date", "quarter",
+  "budget", "reported_revenue", "box_office_to_budget_ratio", "runtime_minutes",
+  "genres", "horror", "animation", "drama", "rating_group",
+  "synopsis_group", "synopsis_source", "source_url", "review_status"
+)
+output(analysis[dashboard_fields], "movies_dashboard.csv")
+```
+
+## Compare predictions
+
+We fit on 2023 films, compare models on 2024 films, and test the best predictor-based model against the median baseline on 2025 films. Mean absolute error (MAE) measures the average miss in ratio points. Lower is better. We leave budget out of the predictors because it is part of the outcome.
+
+```{r model-comparison}
+models <- list(
+  "Runtime" = box_office_to_budget_ratio ~ runtime_minutes,
+  "Release quarter" = box_office_to_budget_ratio ~ quarter,
+  "Genre indicators" = box_office_to_budget_ratio ~ horror + animation + drama,
+  "MPA rating group" = box_office_to_budget_ratio ~ rating_group,
+  "Combined pre-release characteristics" = box_office_to_budget_ratio ~
+    runtime_minutes + quarter + horror + animation + drama + rating_group,
+  "Combined plus synopsis (exploratory)" = box_office_to_budget_ratio ~
+    runtime_minutes + quarter + horror + animation + drama + rating_group + synopsis_group
+)
+mae <- function(actual, predicted) mean(abs(actual - predicted))
+
+train_2023 <- subset(analysis, release_year == 2023)
+validate_2024 <- subset(analysis, release_year == 2024)
+validation_y <- validate_2024$box_office_to_budget_ratio
+validation_mae <- vapply(models, function(formula) {
+  fit <- lm(formula, data = train_2023)
+  mae(validation_y, predict(fit, newdata = validate_2024))
+}, numeric(1))
+validation_scores <- c("Median baseline" = mae(
+  validation_y, median(train_2023$box_office_to_budget_ratio)
+), validation_mae)
+
+primary_models <- validation_mae[seq_len(length(models) - 1)]
+best_primary <- names(which.min(primary_models))
+validation_results <- data.frame(
+  stage = "2024 validation", model = names(validation_scores),
+  movies = nrow(validate_2024), mae = unname(validation_scores)
+)
+knitr::kable(validation_results, digits = 2)
+```
+
+```{r test}
+train <- subset(analysis, release_year %in% c(2023, 2024))
+test <- subset(analysis, release_year == 2025)
+test_y <- test$box_office_to_budget_ratio
+primary_prediction <- predict(lm(models[[best_primary]], data = train),
+                              newdata = test)
+baseline_prediction <- median(train$box_office_to_budget_ratio)
+test_scores <- c(
+  "Median baseline" = mae(test_y, baseline_prediction),
+  setNames(mae(test_y, primary_prediction), best_primary)
+)
+test_results <- data.frame(
+  stage = "2025 test", model = names(test_scores),
+  movies = nrow(test), mae = unname(test_scores)
+)
+knitr::kable(test_results, digits = 2)
+output(rbind(validation_results, test_results), "movie_model_results.csv")
+```
+
+## Interpretation and limits
+
+Among the models with pre-release predictors, **`r best_primary`** had the lowest error on the 2024 validation set. On the `r nrow(test)` films in the 2025 test set, its mean absolute error was **`r sprintf("%.2f", test_results$mae[2])`**, and the median baseline's error was **`r sprintf("%.2f", test_results$mae[1])`**. In 2024, adding the synopsis feature to the combined model changed the error from `r sprintf("%.2f", validation_mae["Combined pre-release characteristics"])` to `r sprintf("%.2f", validation_mae["Combined plus synopsis (exploratory)"])`.
+
+The model comparison describes films with reported financials and a verified U.S. theatrical release in the assigned year. The sample excludes films lacking those records, so the results may not generalize to all theatrical releases. The synopsis model is exploratory because some descriptions may have been published after release. The ratio excludes other costs and revenue splits that affect profit.

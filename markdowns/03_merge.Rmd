@@ -6,20 +6,58 @@ output:
     code_folding: show
 ---
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+## Inputs and keys
+
+We join ratings and synopsis features to the 700 TMDb candidates using `movie_id`. Both sources cover the 253 films with complete financial data.
+
+```{r inputs}
+data_dir <- "../data/processed"
+read_movie_csv <- function(filename) {
+  read.csv(file.path(data_dir, filename), na.strings = c("", "NA"))
+}
+
+candidates <- read_movie_csv("movie_tmdb_700.csv")
+ratings <- read_movie_csv("movie_wikidata.csv")
+synopses <- read_movie_csv("movie_synopsis_features.csv")
+
+for (data in list(candidates, ratings, synopses)) {
+  stopifnot(!anyNA(data$movie_id), anyDuplicated(data$movie_id) == 0)
+}
+
+financial_ids <- candidates$movie_id[which(candidates$financials_complete)]
+stopifnot(
+  !anyNA(candidates$tmdb_id),
+  anyDuplicated(candidates$tmdb_id) == 0,
+  setequal(ratings$movie_id, financial_ids),
+  setequal(synopses$movie_id, financial_ids)
+)
 ```
 
-## Keys
+## Join and check
 
-Which columns link the sources, and how you made them match.
+The left joins keep every candidate, including films without financial data.
 
-## Join
+```{r join}
+with_ratings <- merge(candidates, ratings, by = "movie_id", all.x = TRUE)
+merged <- merge(with_ratings, synopses, by = "movie_id", all.x = TRUE)
 
-## Check the join
+stopifnot(
+  nrow(with_ratings) == nrow(candidates),
+  nrow(merged) == nrow(candidates),
+  identical(merged$movie_id, sort(candidates$movie_id))
+)
 
-Rows before and after each join, and the rows that did not match.
+join_summary <- data.frame(
+  stage = c("TMDb candidates", "After rating join", "After synopsis join"),
+  rows = c(nrow(candidates), nrow(with_ratings), nrow(merged)),
+  rows_matched_to_source = c(nrow(candidates), nrow(ratings), nrow(synopses))
+)
+knitr::kable(join_summary)
+```
 
-## Save the final dataset
+## Save the merged data
 
-Write to `../data/processed/`.
+```{r export}
+write.csv(merged, file.path(data_dir, "movies_final.csv"),
+          row.names = FALSE, na = "")
+```

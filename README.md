@@ -2,28 +2,13 @@
 
 ISA 401 Final Project, Fall 2026, Team [number], Section [A or B]
 
-<!--
-How to use this template (delete this comment block once your team is set up):
-
-1. One teammate clicks "Use this template" > "Create a new repository" on GitHub.
-   Owner: that teammate. Name: something descriptive (for example, ohio-housing-affordability).
-   Visibility: Public.
-2. That teammate opens Settings > Collaborators and adds every other team member.
-3. Every team member clones the new repository in GitHub Desktop (File > Clone repository)
-   to M:\isa401\ and opens project.Rproj in RStudio.
-4. Replace every [bracketed] placeholder below. Keep the headings: they follow the
-   Project page on Canvas, and this README is the index of your final submission.
-
-Never commit API keys. Keep them in a .Renviron file in this folder (already in .gitignore).
--->
-
 ## Submission
 
 | Item | Link |
 |---|---|
 | Dashboard (Tableau Public or Power BI) | [link] |
 | Recorded technical presentation (YouTube, unlisted) | [link] |
-| This repository | [link] |
+| This repository | [GitHub](https://github.com/izb04/NetflixMovieProfitability) |
 
 ## Team
 
@@ -32,159 +17,67 @@ Never commit API keys. Keep them in a .Renviron file in this folder (already in 
 | [First Last] | [for example: the API pulls and the merge] | [https://USERNAME.github.io/portfolio/#...] |
 | [First Last] | [ ] | [ ] |
 | [First Last] | [ ] | [ ] |
-
-Each member adds this project to their own portfolio site, in their own words, with a link
-back to this repository and the dashboard, and updates the Skills section of their portfolio
-and of their `business_intelligence` README with skills they used in this project.
+| [First Last] | [ ] | [ ] |
 
 ## The Question
 
-Which movie characteristics known before release best predict worldwide box-office gross per dollar of production budget?
+Which characteristics known before release help predict TMDb-reported revenue per dollar of production budget for movies released theatrically in the U.S. from 2023 through 2025?
 
-This project examines theatrical movies released between 2023 and 2025 to understand how characteristics such as genre, production budget, runtime, and content rating relate to box-office performance. We measure performance using the box-office-to-budget ratio, calculated as reported worldwide theatrical gross divided by production budget.
-
-Rather than relying on a prepackaged dataset, our team is building an original dataset by collecting and combining information from multiple real-world sources using R. We began with a 20-movie pilot sample consisting of 15 randomly selected movies and five intentionally selected movies to test our data collection process before expanding the analysis.
-
-The ratio is a measure of box-office performance relative to production budget, not actual profitability, because it does not account for marketing, distribution costs, or other expenses.
+Our team built the dataset in R, starting with a 20-movie pilot and expanding to 700 candidates. The outcome divides TMDb-reported revenue by production budget. We compare simple models using runtime, release quarter, genre, and MPA rating. We also test a story feature extracted from synopses as an exploratory addition.
 
 ## Data Sources
 
-At least three real-world sources, collected with at least two methods (web scraping, API,
-LLM extraction from text).
-
-| Source | Link | Method | One row is | Code |
-|---|---|---|---|---|
-| [TMDb] | [	https://developer.themoviedb.org/docs] | [API] | [One theatrical movie] | `markdowns/01_tmbd.Rmd` |
-| [name] | [url] | [ ] | [ ] | [ ] |
-| [name] | [url] | [ ] | [ ] | [ ] |
+| Source | Method | What we collected | Code |
+|---|---|---|---|
+| [TMDb](https://developer.themoviedb.org/docs) | API | Reported budgets, revenue, genre, runtime, and U.S. theatrical release dates | `markdowns/00_movie_selection.Rmd`, `markdowns/01_tmdb.Rmd`, and `markdowns/ISA 401 - Movie Dataset Expansion.Rmd` |
+| [Wikidata](https://www.wikidata.org/) and [MPA Film Ratings](https://www.filmratings.com/) | API and rating verification | U.S. film ratings and verification status | `markdowns/02_wikidata.Rmd` |
+| Studio or distributor pages and [Wikipedia](https://en.wikipedia.org/) | LLM extraction from synopsis text | Whether a speculative element is central to the premise. Source URLs and review status are in the output. | `markdowns/02_synopsis_features.Rmd`, `markdowns/02_wikipedia_collection.Rmd`, and `markdowns/02_synopsis_final.Rmd` |
 
 ## Pipeline
 
-| Step | File | What it does |
-|---|---|---|
-| 0. Movie selection (Aliya) | `markdowns/00_movie_selection.Rmd` | Builds a TMDb candidate pool for 2023–2025, selects 15 random and 5 intentional movies, verifies U.S. theatrical releases, and creates the 20-movie master dataset. |
-| 1. TMDb acquisition (Aliya) | `markdowns/01_tmdb.Rmd` | Uses the TMDb API to collect budgets, revenues, genres, runtimes, and theatrical release dates. Cleans missing financial data and creates `movie_tmdb.csv` and `movie_ids.csv`. |
-| 2. Clean and transform | `markdowns/02_clean.Rmd` | [ ] |
-| 3. Merge | `markdowns/03_merge.Rmd` | [ ] |
-| 4. Validate and summarize | `markdowns/04_validate.Rmd` | [ ] |
-
-Raw files go in `data/raw/`; the cleaned and merged files go in `data/processed/`.
+| Step | What it does |
+|---|---|
+| TMDb selection and expansion | Builds the 700-candidate dataset and records the reported financial and release fields. |
+| Wikidata and synopsis collection | Adds ratings and synopsis features for the 253 movies with complete financials. |
+| `markdowns/03_merge.Rmd` | Checks that input IDs are unique and agree, then left joins the features onto all 700 candidates. |
+| `markdowns/04_validate.Rmd` | Documents coverage and exclusions, summarizes the eligible films, and evaluates the prediction models. |
 
 ## How to Reproduce
 
-
-### Software Requirements
-
-- R version: 4.6.2
-- RStudio
-- Required R packages: `tidyverse`, `httr2`, `jsonlite`, and `knitr`
-- A TMDb API Read Access Token
-
-### API Configuration
-
-1. Clone this GitHub repository and open `project.Rproj` in RStudio.
-2. Obtain a TMDb API Read Access Token from https://www.themoviedb.org/settings/api.
-3. Create a `.Renviron` file in the project root containing:
-
-   `TMDB_TOKEN=your_token_here`
-
-4. Restart the R session.
-5. Confirm the token is available by running `nzchar(Sys.getenv("TMDB_TOKEN"))`. The result should be `TRUE`.
-
-**Security:** Never commit `.Renviron` or API credentials to GitHub. The `.gitignore` file excludes `.Renviron`.
-
-### Run the Data Pipeline
-
-Run the following R Markdown files in this order:
-
-1. `markdowns/00_movie_selection.Rmd`
-   - Retrieves the TMDb candidate pool for 2023–2025.
-   - Selects 15 random and 5 intentional pilot movies.
-   - Validates U.S. theatrical release records.
-   - Creates `data/processed/movie_master.csv`.
-
-2. `markdowns/01_tmdb.Rmd`
-   - Reads the 20-movie master dataset.
-   - Retrieves movie financial and descriptive information using the TMDb API.
-   - Cleans missing financial values and validates release dates.
-   - Creates:
-     - `data/processed/movie_tmdb.csv`
-     - `data/processed/movie_ids.csv`
-     - `data/processed/financial_coverage_summary.csv`
-
-Additional acquisition, merging, and validation steps will be documented by the other team members.
-
-### Pilot Data Quality
-
-The initial pilot includes 20 movies: 15 randomly selected and 5 intentionally selected.
-
-- 15 of 20 movies (75%) have both positive reported budget and revenue values.
-- The random sample has 66.7% financial coverage.
-- The intentional sample has 100% financial coverage.
-- Missing financial values are retained as `NA` rather than treated as actual zeros.
-- All 20 movies remain in the dataset for transparency.
-
-The project uses the box-office-to-budget ratio as a measure of relative theatrical performance, not actual accounting profit.
-
-
-1. R version: [4.x.x]. Packages: [list them, or point to the setup chunk that installs them].
-2. API keys: create a `.Renviron` file in this folder with these names (values are your own):
-   - `[KEY_NAME]=`
-3. Knit the four files in `markdowns/` in order, 01 to 04.
+Open `project.Rproj` in RStudio. Knit `markdowns/03_merge.Rmd`, then `markdowns/04_validate.Rmd`. The three processed input CSVs are included in the repo.
 
 ## The Final Dataset
 
-- File: `data/processed/[name].csv`
-- One row is: [ ]
-- Rows and columns: [ ]
-
-| Column | Type | Description | Source |
-|---|---|---|---|
-| [ ] | [ ] | [ ] | [ ] |
+| File in `data/processed/` | Contents |
+|---|---|
+| `movies_final.csv` | One row per candidate. Retains all 700 records so exclusions can be traced. |
+| `movies_dashboard.csv` | One row per eligible film. Contains 222 films with usable financials and a verified U.S. theatrical release in the assigned year. |
+| `movie_coverage_by_year.csv` | Candidate counts and coverage for financials, theatrical releases, ratings, and synopses by year. |
+| `movie_validation_exceptions.csv` | One row per movie and flagged rule. A movie can appear more than once. |
+| `movie_model_results.csv` | Mean absolute error for the validation and test comparisons. |
 
 ## Data Issues and How We Handled Them
 
-[Missing values, inconsistent formats, duplicate records, mismatched keys: what you found and what you did.]
+The pilot included 15 randomly selected and five handpicked films. Fifteen of the 20 had complete financials. We expanded to 700 candidates, checked title matches and U.S. theatrical release dates, and kept unknown financial values blank.
 
-
-### TMDb Data Quality (Aliya)
-
-Our initial 20-movie pilot identified several data-quality issues:
-
-- **Missing financial information:** Five movies (25%) were missing a usable production budget or reported revenue. These movies were retained in the dataset, with unknown or zero-placeholder financial values converted to `NA`.
-- **Financial coverage:** Fifteen movies (75%) had both a positive budget and positive reported revenue. Coverage was 66.7% for randomly selected movies and 100% for intentionally selected movies.
-- **Theatrical eligibility:** Some initially selected movies did not have qualifying U.S. theatrical release records. These were replaced using a documented randomized replacement queue.
-- **Duplicate prevention:** TMDb identifiers and project `movie_id` values were checked for duplicates. The final pilot contains one row per movie.
-- **Ambiguous titles:** TMDb returned multiple records for *Past Lives (2023)*. We manually verified the correct film (TMDb ID 666277) and documented the match in our R code.
-- **Release-date consistency:** We retrieved U.S. theatrical release dates separately and checked that they matched each movie's assigned release year.
-- **Financial ratios:** The box-office-to-budget ratio was calculated only when both financial values were positive.
-
-TMDb's reported revenue is retained as `reported_revenue` rather than automatically labeled worldwide theatrical gross because the consistency of revenue reporting still requires assessment.
-
-Additional data-quality findings from Wikidata, synopsis extraction, and the final merged dataset will be documented by the team.
-
+Both ratings and synopsis files matched the same 253 financially complete films by `movie_id`. Of those, 222 passed the theatrical release-year check (74 from 2023, 75 from 2024, and 73 from 2025). Of the 222, 202 had a verified rating and 211 had a clear synopsis label with a confirmed source identity. Official synopses provided 86 of the 222 descriptions. Wikipedia provided the other 136.
 
 ## Validation Table
 
-The observations that break an expected rule (impossible values, duplicates, invalid labels or
-codes, failed joins). Produced in `markdowns/04_validate.Rmd`.
+| Check | Rows flagged | How we handled it |
+|---|---:|---|
+| Duplicate movie IDs | 0 | Verified one row per movie before joining. |
+| Missing or unusable budget or revenue | 447 | Kept the films in the merged file and excluded them from analysis. |
+| U.S. theatrical release year not verified | 280 | Kept the films in the merged file and excluded them from analysis. |
+| No verified age rating among financially complete films | 36 | Used a separate group for films without a verified rating. |
+| Synopsis needs review among financially complete films | 14 | Flagged six unclear labels, six unconfirmed source identities, and two borderline classifications. |
 
-| Rule | Rows that break it | What we did |
-|---|---|---|
-| [ ] | [ ] | [ ] |
+The financial and release-year exclusions overlap. The validation CSV identifies the movies flagged by each rule.
 
+## Results
 
-| Rule | Rows that break it | What we did |
-|---|---|---|
-| Production budget must be positive | 5 of 20 | Converted unknown or zero-placeholder budgets to `NA`; retained all movies. |
-| Reported revenue must be positive | 3 of 20 | Converted unknown or zero-placeholder revenues to `NA`; retained all movies. |
-| Both financial values required for ratio | 5 of 20 | Flagged incomplete records and calculated the ratio only for 15 complete movies. |
-| U.S. theatrical release date must exist | 0 of 20 | Retrieved and verified U.S. theatrical release dates using TMDb's release-date endpoint. |
-| Theatrical release year must match assigned year | 0 of 20 | Validated release years against the master dataset. |
-| Duplicate movie IDs | 0 of 20 | Checked uniqueness of `movie_id` and `tmdb_id`. |
-| Ambiguous TMDb title match | 1 title during selection | Manually verified *Past Lives (2023)* and used TMDb ID 666277. |
-
+We fit candidate models on 2023 releases and compared them on 2024 releases. MPA rating group had the lowest validation error among the models using pre-release predictors. On the 73 films from 2025, the median baseline had a mean absolute error of **3.43 ratio points**, and the rating model had an error of **3.77**. Adding the synopsis feature to the combined model raised 2024 validation error from **6.00** to **6.14**.
 
 ## Limitations
 
-[Assumptions, gaps in the data, and what the dataset cannot answer.]
+The analysis applies to movies with reported financials and a verified U.S. theatrical release in the assigned year. TMDb revenue reporting may vary across films. The ratio excludes marketing costs, distribution costs, and how ticket revenue is split. Some synopsis sources may have been published after release, and most labels were not independently reviewed. We treat the synopsis feature as exploratory.

@@ -1,0 +1,10 @@
+"stage","model","movies","mae"
+"2024 validation","Median baseline",75,2.59866289471861
+"2024 validation","Runtime",75,3.36222723631893
+"2024 validation","Release quarter",75,3.83037900359805
+"2024 validation","Genre indicators",75,5.05114794562083
+"2024 validation","MPA rating group",75,2.88384849186947
+"2024 validation","Combined pre-release characteristics",75,5.99519481635848
+"2024 validation","Combined plus synopsis (exploratory)",75,6.14400047141941
+"2025 test","Median baseline",73,3.42621830161467
+"2025 test","MPA rating group",73,3.77123655830422
