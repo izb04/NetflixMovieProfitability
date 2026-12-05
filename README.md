@@ -10,14 +10,15 @@ ISA 401 Final Project, Fall 2026, Team [number], Section [A or B]
 | Recorded technical presentation (YouTube, unlisted) | [link] |
 | This repository | [GitHub](https://github.com/izb04/NetflixMovieProfitability) |
 
-## Team
 
-| Member | What I built | Portfolio project entry |
+## Team Members 
+
+| Team Member | Individual Contributions | Portfolio |
 |---|---|---|
-| [First Last] | [for example: the API pulls and the merge] | [https://USERNAME.github.io/portfolio/#...] |
-| [First Last] | [ ] | [ ] |
-| [First Last] | [ ] | [ ] |
-| [First Last] | [ ] | [ ] |
+| Aliya Merchant | Developed the TMDb API data collection pipeline, expanded the master dataset to 700 movies, cleaned and validated movie data, prepared the analysis dataset, and documented the data collection process. | [Portfolio Project](https://aliyamerchant06.github.io/portfolio/#movie-profitability) |
+| Member 2 | Description of individual contributions | [Portfolio Project](URL) |
+| Member 3 | Description of individual contributions | [Portfolio Project](URL) |
+
 
 ## The Question
 
